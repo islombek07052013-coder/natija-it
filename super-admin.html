@@ -3,159 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natija IT — Super Admin (SaaS Boshqaruvi)</title>
+  <title>Natija IT — Super Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f3f0f8; }
-    .natija-grad { background: linear-gradient(135deg, #5b16c5 0%, #9d2394 55%, #c52b6c 100%); }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0d0b14; color: #f8fafc; }
+    .pro-grad { background: linear-gradient(135deg, #6d28d9 0%, #c026d3 55%, #e11d48 100%); }
   </style>
 </head>
-<body class="min-h-screen text-gray-800">
+<body class="min-h-screen">
 
-  <!-- KIRISH EKRANI -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white max-w-md w-full rounded-3xl shadow-2xl p-8 border border-purple-100 text-center">
-      <div class="w-16 h-16 natija-grad rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold mx-auto mb-4 shadow-lg">N</div>
-      <h1 class="text-2xl font-extrabold text-gray-900">Natija IT</h1>
-      <p class="text-xs text-gray-500 mt-1 mb-6">SaaS Platforma Egasi (Super-Admin) Paneli</p>
-
-      <div class="space-y-3 text-left">
-        <div>
-          <label class="text-xs font-bold text-gray-600 block mb-1">Super-Admin Paroli</label>
-          <input type="password" id="superPassInput" placeholder="Parolni kiriting..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#7421d6]">
-        </div>
-        <button onclick="checkSuperLogin()" class="w-full natija-grad text-white py-3.5 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition">
-          Tizimga kirish 🚀
-        </button>
-      </div>
-      <p class="text-[11px] text-gray-400 mt-4">Standart parol: <b>admin1234</b></p>
+  <div id="saLogin" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-[#171326] border border-white/10 max-w-sm w-full rounded-3xl p-8 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl pro-grad flex items-center justify-center text-white text-2xl font-extrabold mx-auto">N</div>
+      <h1 class="text-xl font-extrabold">Natija IT Super-Admin</h1>
+      <input type="password" id="saPassInput" placeholder="Parol (admin1234)" class="w-full bg-[#100d1b] border border-white/15 rounded-xl px-4 py-3 text-sm text-white">
+      <button onclick="saAuth()" class="w-full pro-grad text-white py-3 rounded-xl font-extrabold text-sm">Kirish</button>
     </div>
   </div>
 
-  <!-- ASOSIY DASHBOARD -->
-  <div id="dashboardScreen" class="hidden pb-12">
-    <header class="natija-grad text-white shadow-lg">
-      <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-xl">N</div>
-          <div>
-            <h1 class="text-xl font-extrabold tracking-tight">Natija IT — Super Admin</h1>
-            <p class="text-xs text-white/80">Multi-tenant QR-Menyu & Dastavka boshqaruvi</p>
-          </div>
+  <div id="saPanel" class="hidden pb-14">
+    <header class="pro-grad text-white shadow-xl">
+      <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-extrabold">Natija IT — Boshqaruv Markazi</h1>
+          <p class="text-xs text-white/80">Barcha restoranlar, tariflar, muddat va kirish ma’lumotlari</p>
         </div>
-        <div class="flex items-center gap-2.5">
-          <a href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-xs font-bold transition">
-            <i class="fa-solid fa-globe mr-1"></i> Asosiy sayt
-          </a>
-          <button onclick="logoutSuper()" class="bg-black/20 hover:bg-black/30 px-4 py-2 rounded-xl text-xs font-bold transition">
-            Chiqish
-          </button>
+        <div class="flex gap-2">
+          <a href="admin.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">Restoran Admin</a>
+          <button onclick="saLogout()" class="bg-black/25 px-3.5 py-2 rounded-xl text-xs font-bold">Chiqish</button>
         </div>
       </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
-      <!-- STATISTIKA -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
-          <div class="text-xs text-gray-400 font-semibold">Jami muassasalar</div>
-          <div id="statTotal" class="text-2xl font-extrabold text-gray-900 mt-1">0</div>
+        <div class="bg-[#171326] border border-white/10 p-4 rounded-2xl">
+          <div class="text-xs text-white/55">Jami restoran</div>
+          <div id="saTotal" class="text-2xl font-extrabold mt-1">0</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
-          <div class="text-xs text-gray-400 font-semibold">Faol obunalar</div>
-          <div id="statActive" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        <div class="bg-[#171326] border border-white/10 p-4 rounded-2xl">
+          <div class="text-xs text-white/55">Faol obuna</div>
+          <div id="saActive" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
-          <div class="text-xs text-gray-400 font-semibold">Bloklangan / Muddati o'tgan</div>
-          <div id="statBlocked" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+        <div class="bg-[#171326] border border-white/10 p-4 rounded-2xl">
+          <div class="text-xs text-white/55">Bloklangan</div>
+          <div id="saBlocked" class="text-2xl font-extrabold text-rose-400 mt-1">0</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
-          <div class="text-xs text-gray-400 font-semibold">Oylik MRR tushum</div>
-          <div id="statRevenue" class="text-xl font-extrabold text-[#7421d6] mt-1">0 so'm</div>
+        <div class="bg-[#171326] border border-white/10 p-4 rounded-2xl">
+          <div class="text-xs text-white/55">Oylik tushum</div>
+          <div id="saRev" class="text-xl font-extrabold text-amber-400 mt-1">0 so'm</div>
         </div>
       </div>
 
-      <!-- YANGI MUASSASA QO'SHISH -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100">
-        <h2 class="text-lg font-extrabold text-gray-900 mb-4 flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-purple-100 text-[#7421d6] flex items-center justify-center text-sm"><i class="fa-solid fa-plus"></i></span>
-          Yangi restoran / kafe ulash
-        </h2>
+      <form id="createShopForm" class="bg-[#171326] border border-white/10 rounded-3xl p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <h2 class="md:col-span-3 text-base font-extrabold">➕ Yangi restoran qo‘shish</h2>
+        <input type="text" id="sName" required oninput="makeSlug()" placeholder="Restoran nomi (Firdavs Kabob)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="sSlug" required placeholder="slug (firdavs-kabob)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="sWifiName" placeholder="Wi-Fi nomi (masalan: Firdavs_WiFi)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="sWifiPass" placeholder="Wi-Fi paroli (yoki Kodsiz)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="sLogin" required placeholder="Admin login (firdavs)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="sPass" required placeholder="Admin parol (12345)" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <select id="sPlan" class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+          <option value="pro">Pro (299 000 so'm/oy)</option>
+          <option value="start">Start (149 000 so'm/oy)</option>
+        </select>
+        <input type="date" id="sExpire" required class="bg-[#100d1b] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <button type="submit" class="pro-grad text-white rounded-xl py-2.5 text-sm font-extrabold">Saqlash</button>
+      </form>
 
-        <form id="addRestForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Muassasa nomi *</label>
-            <input type="text" id="rName" required placeholder="Masalan: Firdavs Kabob" oninput="autoGenerateSlug()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Qisqa havola (Slug) *</label>
-            <input type="text" id="rSlug" required placeholder="firdavs-kabob" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Manzil *</label>
-            <input type="text" id="rAddress" required placeholder="Denov sh., Markaziy ko'cha" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Telefon raqami *</label>
-            <input type="text" id="rPhone" required value="+998 " class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Admin Login *</label>
-            <input type="text" id="rLogin" required placeholder="firdavs" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Admin Parol *</label>
-            <input type="text" id="rPassword" required placeholder="12345" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Tarif rejasi (Cheklovlar bilan)</label>
-            <select id="rPlan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-              <option value="start">Start — 149 000 so'm/oy (Faqat QR-Menyu + Stop-list)</option>
-              <option value="pro" selected>Pro — 299 000 so'm/oy (Dastavka + Xarita + Chek + Bot)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-gray-600 block mb-1">Obuna tugash sanasi</label>
-            <input type="date" id="rExpire" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
-          </div>
-
-          <div class="flex items-end">
-            <button type="submit" id="saveRestBtn" class="w-full natija-grad text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
-              <i class="fa-solid fa-check mr-1"></i> Bazaga qo'shish
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- RO'YXAT -->
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-extrabold text-gray-900">Ulangan muassasalar</h2>
-          <span id="loadingIndicator" class="text-xs text-[#7421d6] font-bold">Yuklanmoqda...</span>
-        </div>
-        <div id="restaurantsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
+      <div id="shopsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </main>
-  </div>
-
-  <!-- QR MODAL -->
-  <div id="qrModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl">
-      <h3 id="qrRestTitle" class="font-extrabold text-lg text-gray-900">Restoran QR</h3>
-      <p class="text-xs text-gray-500 mt-1 mb-4">Mijozlar skanerlab menyuni ochadi</p>
-      <img id="qrImage" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-2xl border-4 border-purple-100 p-2">
-      <div id="qrLinkText" class="text-[11px] text-[#7421d6] font-semibold break-all bg-purple-50 p-2 rounded-xl mt-3"></div>
-      <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="mt-4 w-full bg-gray-900 text-white py-2.5 rounded-xl text-xs font-bold">Yopish</button>
-    </div>
   </div>
 
   <script type="module">
@@ -174,172 +93,110 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const nextMonth = new Date();
-    nextMonth.setDate(nextMonth.getDate() + 30);
-    document.getElementById('rExpire').value = nextMonth.toISOString().split('T')[0];
+    const d30 = new Date();
+    d30.setDate(d30.getDate() + 30);
+    document.getElementById('sExpire').value = d30.toISOString().split('T')[0];
 
-    document.getElementById('addRestForm').addEventListener('submit', async (e) => {
+    document.getElementById('createShopForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('saveRestBtn');
-      btn.disabled = true;
-      btn.innerText = "Saqlanmoqda...";
+      const slug = document.getElementById('sSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const wName = document.getElementById('sWifiName').value.trim() || "Guest_WiFi";
+      const wPass = document.getElementById('sWifiPass').value.trim() || "Kodsiz";
+      const planCode = document.getElementById('sPlan').value;
 
-      const slug = document.getElementById('rSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
-      const planCode = document.getElementById('rPlan').value;
-
-      const data = {
-        name: document.getElementById('rName').value.trim(),
-        slug: slug,
-        address: document.getElementById('rAddress').value.trim(),
-        phone: document.getElementById('rPhone').value.trim(),
-        login: document.getElementById('rLogin').value.trim(),
-        password: document.getElementById('rPassword').value.trim(),
-        planCode: planCode,
+      await setDoc(doc(db, "restaurants", slug), {
+        name: document.getElementById('sName').value.trim(),
+        slug,
+        wifiName: wName,
+        wifiPass: wPass,
+        wifi: `${wName} (${wPass})`,
+        login: document.getElementById('sLogin').value.trim(),
+        password: document.getElementById('sPass').value.trim(),
+        planCode,
         planLabel: planCode === 'pro' ? "Pro (299 000 so'm)" : "Start (149 000 so'm)",
-        expireDate: document.getElementById('rExpire').value,
+        expireDate: document.getElementById('sExpire').value,
         active: true,
         createdAt: new Date().toISOString()
-      };
+      });
 
-      try {
-        await setDoc(doc(db, "restaurants", slug), data);
-        document.getElementById('addRestForm').reset();
-        document.getElementById('rPhone').value = "+998 ";
-        document.getElementById('rExpire').value = nextMonth.toISOString().split('T')[0];
-        alert("✅ Muassasa muvaffaqiyatli qo'shildi!");
-      } catch (err) {
-        alert("❌ Xatolik: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Bazaga qo\'shish';
-      }
+      document.getElementById('createShopForm').reset();
+      document.getElementById('sExpire').value = d30.toISOString().split('T')[0];
+      alert("✅ Restoran qo‘shildi!");
     });
 
-    onSnapshot(collection(db, "restaurants"), (snapshot) => {
-      document.getElementById('loadingIndicator').innerText = "Jonli ulangan 🟢";
+    onSnapshot(collection(db, "restaurants"), (snap) => {
       const list = [];
-      const todayStr = new Date().toISOString().split('T')[0];
+      snap.forEach(d => list.push(d.data()));
 
-      snapshot.forEach(d => {
-        const item = d.data();
-        // Muddati o'tganini avtomatik tekshirish
-        item.isExpired = item.expireDate && item.expireDate < todayStr;
-        list.push(item);
-      });
+      const activeList = list.filter(x => x.active);
+      const rev = activeList.reduce((sum, x) => sum + (x.planCode === 'start' ? 149000 : 299000), 0);
 
-      const activeCount = list.filter(r => r.active && !r.isExpired).length;
-      const blockedCount = list.length - activeCount;
-      let revenue = 0;
-      list.filter(r => r.active && !r.isExpired).forEach(r => {
-        revenue += r.planCode === 'pro' ? 299000 : 149000;
-      });
+      document.getElementById('saTotal').innerText = list.length;
+      document.getElementById('saActive').innerText = activeList.length;
+      document.getElementById('saBlocked').innerText = list.length - activeList.length;
+      document.getElementById('saRev').innerText = rev.toLocaleString() + " so'm";
 
-      document.getElementById('statTotal').innerText = list.length;
-      document.getElementById('statActive').innerText = activeCount;
-      document.getElementById('statBlocked').innerText = blockedCount;
-      document.getElementById('statRevenue').innerText = revenue.toLocaleString() + " so'm";
-
-      const container = document.getElementById('restaurantsList');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="col-span-2 text-center py-8 text-sm text-gray-400">Hozircha restoranlar yo'q. Yuqoridan birinchi restoranni qo'shing!</div>`;
-        return;
-      }
-
-      const baseUrl = window.location.href.replace('super-admin.html', 'index.html');
-
-      container.innerHTML = list.map(r => {
-        const menuUrl = `${baseUrl}?shop=${r.slug}`;
-        const isWorking = r.active && !r.isExpired;
-        return `
-          <div class="border ${isWorking ? 'border-purple-100 bg-[#fcfbfe]' : 'border-rose-200 bg-rose-50/40'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+      const base = window.location.href.replace('super-admin.html', 'index.html');
+      document.getElementById('shopsGrid').innerHTML = list.map(s => `
+        <div class="bg-[#171326] border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="font-extrabold text-base text-gray-900">${r.name}</h3>
-                  <p class="text-xs text-gray-500 mt-0.5"><i class="fa-solid fa-location-dot text-[#7421d6]"></i> ${r.address}</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isWorking ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                  ${!r.active ? 'Bloklangan 🚫' : (r.isExpired ? 'Muddati tugagan ⏳' : 'Faol ✅')}
-                </span>
-              </div>
-
-              <div class="mt-3 bg-white p-3 rounded-xl border border-gray-100 text-xs space-y-1">
-                <div><b>Tarif:</b> <span class="text-[#7421d6] font-bold">${r.planLabel || r.plan}</span></div>
-                <div><b>Muddat:</b> ${r.expireDate} gacha</div>
-                <div><b>Login:</b> <code class="bg-gray-100 px-1.5 py-0.5 rounded">${r.login}</code> | <b>Parol:</b> <code class="bg-gray-100 px-1.5 py-0.5 rounded">${r.password}</code></div>
-              </div>
+              <h3 class="font-extrabold text-base">${s.name}</h3>
+              <p class="text-xs text-white/55">Slug: <code>${s.slug}</code> • Tarif: <b class="text-amber-300">${(s.planCode || 'pro').toUpperCase()}</b></p>
             </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <a href="${menuUrl}" target="_blank" class="flex-1 text-center bg-[#7421d6] text-white py-2 rounded-xl text-xs font-bold hover:opacity-90">
-                <i class="fa-solid fa-eye mr-1"></i> Menyu
-              </a>
-              <button onclick="showQR('${r.name}', '${menuUrl}')" class="px-3 py-2 rounded-xl bg-purple-100 text-[#7421d6] text-xs font-bold">
-                <i class="fa-solid fa-qrcode"></i> QR
-              </button>
-              <button onclick="extend30Days('${r.slug}')" class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold" title="30 kunga uzaytirish">
-                +30 kun
-              </button>
-              <button onclick="toggleStatus('${r.slug}', ${r.active})" class="px-3 py-2 rounded-xl ${r.active ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'} text-xs font-bold">
-                ${r.active ? 'Bloklash' : 'Yoqish'}
-              </button>
-              <button onclick="deleteRest('${r.slug}')" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-600 text-xs font-bold">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${s.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${s.active ? 'Faol' : 'Blok'}
+            </span>
           </div>
-        `;
-      }).join('');
+          <div class="bg-[#100d1b] rounded-xl p-3 text-xs space-y-1 text-white/75">
+            <div>Login: <b>${s.login}</b> | Parol: <b>${s.password}</b></div>
+            <div>Wi-Fi: <b>${s.wifiName || s.wifi || '-'}</b> (${s.wifiPass || '-'})</div>
+            <div>Muddat: <b>${s.expireDate || '-'}</b></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="${base}?shop=${s.slug}&table=9" target="_blank" class="bg-purple-600 text-white px-3 py-2 rounded-xl text-xs font-bold">9-Stol Menyu</a>
+            <button onclick="addMonth('${s.slug}')" class="bg-emerald-500/20 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold">+30 kun</button>
+            <button onclick="flipActive('${s.slug}', ${s.active})" class="bg-amber-500/20 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold">${s.active ? 'Bloklash' : 'Yoqish'}</button>
+            <button onclick="delShop('${s.slug}')" class="bg-rose-500/20 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">O‘chirish</button>
+          </div>
+        </div>
+      `).join('');
     });
 
-    window.toggleStatus = async (slug, currentStatus) => {
-      await updateDoc(doc(db, "restaurants", slug), { active: !currentStatus });
+    window.addMonth = async (slug) => {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + 30);
+      await updateDoc(doc(db, "restaurants", slug), { active: true, expireDate: dt.toISOString().split('T')[0] });
     };
 
-    window.extend30Days = async (slug) => {
-      const d = new Date();
-      d.setDate(d.getDate() + 30);
-      await updateDoc(doc(db, "restaurants", slug), {
-        active: true,
-        expireDate: d.toISOString().split('T')[0]
-      });
-      alert("✅ Obuna bugundan boshlab 30 kunga uzaytirildi!");
+    window.flipActive = async (slug, cur) => {
+      await updateDoc(doc(db, "restaurants", slug), { active: !cur });
     };
 
-    window.deleteRest = async (slug) => {
-      if (confirm("Rostdan ham bu restoranni o'chirmoqchimisiz?")) {
-        await deleteDoc(doc(db, "restaurants", slug));
-      }
+    window.delShop = async (slug) => {
+      if (confirm("O‘chirilsinmi?")) await deleteDoc(doc(db, "restaurants", slug));
     };
   </script>
 
   <script>
-    const SUPER_PASS = "admin1234";
-    if (sessionStorage.getItem('natija_super_auth') === 'true') {
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('dashboardScreen').classList.remove('hidden');
+    if (sessionStorage.getItem('nit_sa') === '1') {
+      document.getElementById('saLogin').classList.add('hidden');
+      document.getElementById('saPanel').classList.remove('hidden');
     }
-    function checkSuperLogin() {
-      if (document.getElementById('superPassInput').value === SUPER_PASS) {
-        sessionStorage.setItem('natija_super_auth', 'true');
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('dashboardScreen').classList.remove('hidden');
-      } else alert("❌ Parol noto'g'ri!");
+    function saAuth() {
+      if (document.getElementById('saPassInput').value === 'admin1234') {
+        sessionStorage.setItem('nit_sa', '1');
+        document.getElementById('saLogin').classList.add('hidden');
+        document.getElementById('saPanel').classList.remove('hidden');
+      } else alert("Parol noto'g'ri!");
     }
-    function logoutSuper() {
-      sessionStorage.removeItem('natija_super_auth');
+    function saLogout() {
+      sessionStorage.removeItem('nit_sa');
       location.reload();
     }
-    function autoGenerateSlug() {
-      const name = document.getElementById('rName').value;
-      document.getElementById('rSlug').value = name.toLowerCase().trim()
-        .replace(/['‘’`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    }
-    function showQR(name, url) {
-      document.getElementById('qrRestTitle').innerText = name;
-      document.getElementById('qrLinkText').innerText = url;
-      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(url)}`;
-      document.getElementById('qrModal').classList.remove('hidden');
+    function makeSlug() {
+      const v = document.getElementById('sName').value;
+      document.getElementById('sSlug').value = v.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
   </script>
 </body>
