@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natija IT — Super Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f3f0f8; }
+    .natija-grad { background: linear-gradient(135deg, #5b16c5 0%, #9d2394 55%, #c52b6c 100%); }
+  </style>
+</head>
+<body class="min-h-screen text-gray-800">
+
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl shadow-2xl p-8 border border-purple-100 text-center">
+      <div class="w-16 h-16 natija-grad rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold mx-auto mb-4 shadow-lg">
+        N
+      </div>
+      <h1 class="text-2xl font-extrabold text-gray-900">Natija IT</h1>
+      <p class="text-xs text-gray-500 mt-1 mb-6">SaaS Platforma Egasi (Super-Admin) Paneli</p>
+
+      <div class="space-y-3 text-left">
+        <div>
+          <label class="text-xs font-bold text-gray-600 block mb-1">Super-Admin Paroli</label>
+          <input type="password" id="superPassInput" placeholder="Parolni kiriting..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#7421d6]">
+        </div>
+        <button onclick="checkSuperLogin()" class="w-full natija-grad text-white py-3.5 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition">
+          Tizimga kirish 🚀
+        </button>
+      </div>
+      <p class="text-[11px] text-gray-400 mt-4">Standart parol: <b>admin1234</b></p>
+    </div>
+  </div>
+
+  <div id="dashboardScreen" class="hidden pb-12">
+    <header class="natija-grad text-white shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-xl">N</div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight">Natija IT — Super Admin</h1>
+            <p class="text-xs text-white/80">Barcha restoranlar va obunalar boshqaruvi</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-xs font-bold transition">
+            <i class="fa-solid fa-globe mr-1"></i> Asosiy sayt
+          </a>
+          <button onclick="logoutSuper()" class="bg-black/20 hover:bg-black/30 px-4 py-2 rounded-xl text-xs font-bold transition">
+            Chiqish
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
+          <div class="text-xs text-gray-400 font-semibold">Jami restoranlar</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-gray-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
+          <div class="text-xs text-gray-400 font-semibold">Faol (To'langan)</div>
+          <div id="statActive" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
+          <div class="text-xs text-gray-400 font-semibold">Bloklangan</div>
+          <div id="statBlocked" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-50">
+          <div class="text-xs text-gray-400 font-semibold">Oylik tushum (taxminiy)</div>
+          <div id="statRevenue" class="text-xl font-extrabold text-[#7421d6] mt-1">0 so'm</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100">
+        <h2 class="text-lg font-extrabold text-gray-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 text-[#7421d6] flex items-center justify-center text-sm"><i class="fa-solid fa-plus"></i></span>
+          Yangi muassasa (Restoran / Kafe) ulash
+        </h2>
+
+        <form id="addRestForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Restoran nomi *</label>
+            <input type="text" id="rName" required placeholder="Masalan: Firdavs Kabob" oninput="autoGenerateSlug()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Qisqa havola (Slug - lotincha) *</label>
+            <input type="text" id="rSlug" required placeholder="firdavs-kabob" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Shahar / Manzil *</label>
+            <input type="text" id="rAddress" required placeholder="Denov sh., Markaziy ko'cha" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Telefon raqami *</label>
+            <input type="text" id="rPhone" required value="+998 " class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Admin Login (Restoran egasiga) *</label>
+            <input type="text" id="rLogin" required placeholder="firdavs" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Admin Parol *</label>
+            <input type="text" id="rPassword" required placeholder="12345" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Tarif rejasi</label>
+            <select id="rPlan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+              <option value="Start (149 000 so'm)">Start — 149 000 so'm/oy (QR Menyu)</option>
+              <option value="Pro (299 000 so'm)" selected>Pro — 299 000 so'm/oy (Dastavka + Xarita + Bot)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-600 block mb-1">Obuna tugash sanasi</label>
+            <input type="date" id="rExpire" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#7421d6]">
+          </div>
+
+          <div class="flex items-end">
+            <button type="submit" id="saveRestBtn" class="w-full natija-grad text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:opacity-95 transition">
+              <i class="fa-solid fa-check mr-1"></i> Bazaga qo'shish
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-purple-100">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-extrabold text-gray-900">Ulangan restoranlar ro'yxati</h2>
+          <span id="loadingIndicator" class="text-xs text-[#7421d6] font-bold">Yuklanmoqda...</span>
+        </div>
+
+        <div id="restaurantsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl">
+      <h3 id="qrRestTitle" class="font-extrabold text-lg text-gray-900">Restoran QR</h3>
+      <p class="text-xs text-gray-500 mt-1 mb-4">Mijozlar kamerani yo'naltirib menyuni ochadi</p>
+      <img id="qrImage" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-2xl border-4 border-purple-100 p-2">
+      <div id="qrLinkText" class="text-[11px] text-[#7421d6] font-semibold break-all bg-purple-50 p-2 rounded-xl mt-3"></div>
+      <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="mt-4 w-full bg-gray-900 text-white py-2.5 rounded-xl text-xs font-bold">
+        Yopish
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
+      authDomain: "natija-it.firebaseapp.com",
+      projectId: "natija-it",
+      storageBucket: "natija-it.firebasestorage.app",
+      messagingSenderId: "629130454981",
+      appId: "1:629130454981:web:b8b0b5f2ea326697414dac"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const nextMonth = new Date();
+    nextMonth.setDate(nextMonth.getDate() + 30);
+    document.getElementById('rExpire').value = nextMonth.toISOString().split('T')[0];
+
+    document.getElementById('addRestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveRestBtn');
+      btn.disabled = true;
+      btn.innerText = "Saqlanmoqda...";
+
+      const slug = document.getElementById('rSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const data = {
+        name: document.getElementById('rName').value.trim(),
+        slug: slug,
+        address: document.getElementById('rAddress').value.trim(),
+        phone: document.getElementById('rPhone').value.trim(),
+        login: document.getElementById('rLogin').value.trim(),
+        password: document.getElementById('rPassword').value.trim(),
+        plan: document.getElementById('rPlan').value,
+        expireDate: document.getElementById('rExpire').value,
+        active: true,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await setDoc(doc(db, "restaurants", slug), data);
+        document.getElementById('addRestForm').reset();
+        document.getElementById('rPhone').value = "+998 ";
+        document.getElementById('rExpire').value = nextMonth.toISOString().split('T')[0];
+        alert("✅ Restoran muvaffaqiyatli qo'shildi!");
+      } catch (err) {
+        alert("❌ Xatolik: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Bazaga qo\'shish';
+      }
+    });
+
+    onSnapshot(collection(db, "restaurants"), (snapshot) => {
+      document.getElementById('loadingIndicator').innerText = "Jonli ulangan 🟢";
+      const list = [];
+      snapshot.forEach(doc => list.push(doc.data()));
+
+      const activeCount = list.filter(r => r.active).length;
+      const blockedCount = list.length - activeCount;
+      let revenue = 0;
+      list.filter(r => r.active).forEach(r => {
+        revenue += r.plan.includes("299") ? 299000 : 149000;
+      });
+
+      document.getElementById('statTotal').innerText = list.length;
+      document.getElementById('statActive').innerText = activeCount;
+      document.getElementById('statBlocked').innerText = blockedCount;
+      document.getElementById('statRevenue').innerText = revenue.toLocaleString() + " so'm";
+
+      const container = document.getElementById('restaurantsList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center py-8 text-sm text-gray-400">Hozircha restoranlar yo'q. Yuqoridan birinchi restoranni qo'shing! 🏪</div>`;
+        return;
+      }
+
+      const baseUrl = window.location.href.replace('super-admin.html', 'index.html');
+
+      container.innerHTML = list.map(r => {
+        const menuUrl = `${baseUrl}?shop=${r.slug}`;
+        return `
+          <div class="border ${r.active ? 'border-purple-100 bg-[#fcfbfe]' : 'border-rose-200 bg-rose-50/40'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-base text-gray-900">${r.name}</h3>
+                  <p class="text-xs text-gray-500 mt-0.5"><i class="fa-solid fa-location-dot text-[#7421d6]"></i> ${r.address}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${r.active ? 'Faol ✅' : 'Bloklangan 🚫'}
+                </span>
+              </div>
+
+              <div class="mt-3 bg-white p-3 rounded-xl border border-gray-100 text-xs space-y-1">
+                <div><b>Tarif:</b> <span class="text-[#7421d6] font-bold">${r.plan}</span></div>
+                <div><b>Muddat:</b> ${r.expireDate} gacha</div>
+                <div><b>Admin Login:</b> <code class="bg-gray-100 px-1.5 py-0.5 rounded">${r.login}</code> | <b>Parol:</b> <code class="bg-gray-100 px-1.5 py-0.5 rounded">${r.password}</code></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${menuUrl}" target="_blank" class="flex-1 text-center bg-[#7421d6] text-white py-2 rounded-xl text-xs font-bold hover:opacity-90">
+                <i class="fa-solid fa-eye mr-1"></i> Menyuni ochish
+              </a>
+              <button onclick="showQR('${r.name}', '${menuUrl}')" class="px-3 py-2 rounded-xl bg-purple-100 text-[#7421d6] text-xs font-bold">
+                <i class="fa-solid fa-qrcode"></i> QR
+              </button>
+              <button onclick="toggleStatus('${r.slug}', ${r.active})" class="px-3 py-2 rounded-xl ${r.active ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} text-xs font-bold">
+                ${r.active ? 'Bloklash' : 'Yoqish'}
+              </button>
+              <button onclick="deleteRest('${r.slug}')" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-600 text-xs font-bold">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    });
+
+    window.toggleStatus = async (slug, currentStatus) => {
+      await updateDoc(doc(db, "restaurants", slug), { active: !currentStatus });
+    };
+
+    window.deleteRest = async (slug) => {
+      if (confirm("Rostdan ham bu restoranni o'chirmoqchimisiz?")) {
+        await deleteDoc(doc(db, "restaurants", slug));
+      }
+    };
+  </script>
+
+  <script>
+    const SUPER_PASS = "admin1234";
+
+    if (sessionStorage.getItem('natija_super_auth') === 'true') {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+    }
+
+    function checkSuperLogin() {
+      const val = document.getElementById('superPassInput').value;
+      if (val === SUPER_PASS) {
+        sessionStorage.setItem('natija_super_auth', 'true');
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('dashboardScreen').classList.remove('hidden');
+      } else {
+        alert("❌ Parol noto'g'ri!");
+      }
+    }
+
+    function logoutSuper() {
+      sessionStorage.removeItem('natija_super_auth');
+      location.reload();
+    }
+
+    function autoGenerateSlug() {
+      const name = document.getElementById('rName').value;
+      const slug = name.toLowerCase().trim()
+        .replace(/['‘’`]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      document.getElementById('rSlug').value = slug;
+    }
+
+    function showQR(name, url) {
+      document.getElementById('qrRestTitle').innerText = name;
+      document.getElementById('qrLinkText').innerText = url;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(url)}`;
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
