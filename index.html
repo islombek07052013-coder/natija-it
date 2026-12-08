@@ -15,39 +15,50 @@
       color: #f8fafc;
       margin: 0;
       -webkit-tap-highlight-color: transparent;
+      transition: background 0.35s ease;
     }
 
-    /* Muassasa yo'nalishiga qarab rang uslublari */
+    /* 1. RESTORAN (Binafsha + Oltin) */
     .theme-restaurant .hero-surface {
-      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.25), transparent 50%),
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.28), transparent 50%),
                   linear-gradient(145deg, #1d1135 0%, #3b1366 55%, #831843 100%);
     }
-    .theme-restaurant .accent-btn {
-      background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
-    }
+    .theme-restaurant .accent-btn { background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); }
     .theme-restaurant .accent-text { color: #fbbf24; }
+    .theme-restaurant .shell-bg { background: #120f1d; }
+    .theme-restaurant .card-surface { background: #191528; border-color: rgba(168, 85, 247, 0.24); }
 
+    /* 2. GO'SHT DO'KONI (Bordo + Qirmizi + Oltin) */
     .theme-butcher .hero-surface {
-      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.22), transparent 50%),
-                  linear-gradient(145deg, #24090d 0%, #5c1119 55%, #881337 100%);
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.25), transparent 50%),
+                  linear-gradient(145deg, #27070b 0%, #680f18 55%, #991b1b 100%);
     }
-    .theme-butcher .accent-btn {
-      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
-    }
+    .theme-butcher .accent-btn { background: linear-gradient(135deg, #dc2626 0%, #d97706 100%); }
     .theme-butcher .accent-text { color: #f59e0b; }
+    .theme-butcher .shell-bg { background: #16090c; }
+    .theme-butcher .card-surface { background: #220e13; border-color: rgba(239, 68, 68, 0.28); }
 
+    /* 3. KAFE (Espresso + Karamel + Krem) */
     .theme-cafe .hero-surface {
-      background: radial-gradient(circle at top right, rgba(253, 230, 138, 0.22), transparent 50%),
-                  linear-gradient(145deg, #1f140d 0%, #452716 55%, #78350f 100%);
+      background: radial-gradient(circle at top right, rgba(253, 230, 138, 0.25), transparent 50%),
+                  linear-gradient(145deg, #1e130c 0%, #4a2915 55%, #92400e 100%);
     }
-    .theme-cafe .accent-btn {
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-    }
+    .theme-cafe .accent-btn { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
     .theme-cafe .accent-text { color: #fde68a; }
+    .theme-cafe .shell-bg { background: #140e0a; }
+    .theme-cafe .card-surface { background: #201610; border-color: rgba(245, 158, 11, 0.26); }
 
-    .gold-action {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    /* 4. YORUG' ZAMONAVIY (Indigo + Pushti + Oltin) */
+    .theme-light .hero-surface {
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.28), transparent 50%),
+                  linear-gradient(145deg, #312e81 0%, #6d28d9 55%, #db2777 100%);
     }
+    .theme-light .accent-btn { background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%); }
+    .theme-light .accent-text { color: #fde047; }
+    .theme-light .shell-bg { background: #101322; }
+    .theme-light .card-surface { background: #171c33; border-color: rgba(129, 140, 248, 0.25); }
+
+    .gold-action { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tab-pane { display: none; }
@@ -60,21 +71,21 @@
 </head>
 <body class="min-h-screen theme-restaurant">
 
-  <!-- LANDING (SHOP PARAMETRSIZ OCHILGANDA) -->
+  <!-- LANDING -->
   <div id="landingBox" class="hidden min-h-screen hero-surface text-white px-4 py-12">
     <div class="max-w-4xl mx-auto text-center space-y-6">
       <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs font-extrabold accent-text">
         <i class="fa-solid fa-crown"></i> NATIJA IT • MULTI-BRAND QR MENU SaaS
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-        Har bir mijozga <span class="accent-text">o‘ziga xos dizayn</span> va tezkor buyurtma tizimi
+        Har bir mijozga <span class="accent-text">o‘ziga xos dizayn</span> va tezkor buyurtma
       </h1>
       <p class="text-sm sm:text-base text-white/75 max-w-2xl mx-auto">
-        Restoran, go‘sht do‘koni yoki kafe — har biri o‘z uslubida ochiladi, har stol alohida QR-kod bilan ishlaydi va buyurtmalar bir zumda adminga tushadi.
+        Restoran, go‘sht do‘koni yoki kafe — Super-Admin’da o‘zgartiring, sayt darhol yangi uslubda ochiladi.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="?shop=firdavs-kabob&table=9" class="gold-action text-gray-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl">
-          🍽 Demo: 9-Stol Menyusi
+        <a href="?shop=firdavs-kabob&table=1" class="gold-action text-gray-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl">
+          🍽 Demo Menyuni Ochish
         </a>
         <a href="admin.html" class="bg-white/10 hover:bg-white/15 border border-white/20 px-6 py-3.5 rounded-2xl font-bold text-sm">
           Restoran Admin
@@ -88,7 +99,7 @@
 
   <!-- BLOKLANGAN EKRAN -->
   <div id="blockedBox" class="hidden min-h-screen flex items-center justify-center p-4">
-    <div class="bg-[#161224] border border-white/10 max-w-sm w-full rounded-3xl p-7 text-center space-y-3">
+    <div class="card-surface border max-w-sm w-full rounded-3xl p-7 text-center space-y-3">
       <div class="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-lock"></i>
       </div>
@@ -100,7 +111,7 @@
 
   <!-- MIJOZ ILOVASI -->
   <div id="appShell" class="hidden flex justify-center min-h-screen">
-    <div class="w-full max-w-[430px] bg-[#120f1d] min-h-screen shadow-2xl relative pb-24 border-x border-white/5">
+    <div class="w-full max-w-[430px] shell-bg min-h-screen shadow-2xl relative pb-24 border-x border-white/5 transition-colors duration-300">
 
       <!-- HEADER -->
       <header class="hero-surface pt-4 pb-6 px-4 rounded-b-[32px] border-b border-white/10">
@@ -129,7 +140,8 @@
           <div class="min-w-0 flex-1">
             <h1 id="brandTitle" class="text-xl font-extrabold truncate tracking-tight">Yuklanmoqda...</h1>
             <p id="brandSubtitle" class="text-xs text-white/75 truncate mt-0.5">Sifatli xizmat va tezkor buyurtma</p>
-            <div class="flex gap-2 mt-2.5">
+
+            <div id="staffButtonsRow" class="flex gap-2 mt-2.5">
               <button onclick="sendStaffAlert('Ofitsiant chaqirildi')" class="gold-action text-gray-950 px-3 py-1.5 rounded-xl text-[11px] font-extrabold shadow active:scale-95 transition">
                 <i class="fa-solid fa-bell mr-1"></i> Ofitsiant
               </button>
@@ -138,6 +150,12 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- AKSIYA / BANNER -->
+        <div id="promoBanner" class="hidden mt-4 bg-black/25 border border-white/15 rounded-2xl px-3.5 py-2 text-xs font-bold accent-text flex items-center gap-2">
+          <i class="fa-solid fa-sparkles shrink-0"></i>
+          <span id="promoBannerText" class="truncate"></span>
         </div>
       </header>
 
@@ -157,7 +175,7 @@
         </button>
 
         <!-- WI-FI KARTOSHKASI -->
-        <button onclick="openWifiDialog()" class="w-full bg-[#191528] hover:bg-[#211c34] border border-white/10 p-4 rounded-2xl flex items-center justify-between text-left active:scale-[0.99] transition">
+        <button id="wifiCardBtn" onclick="openWifiDialog()" class="w-full card-surface hover:brightness-110 border p-4 rounded-2xl flex items-center justify-between text-left active:scale-[0.99] transition">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-wifi"></i>
@@ -173,9 +191,9 @@
         </button>
 
         <!-- MASHHUR POZITSIYALAR -->
-        <div class="pt-2">
+        <div id="popularSection" class="pt-2">
           <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-sm font-extrabold text-white/90">🔥 Tanlangan pozitsiyalar</h3>
+            <h3 class="text-sm font-extrabold text-white/90">🔥 Mashhur pozitsiyalar</h3>
             <button onclick="switchPane('menu')" class="text-xs font-bold accent-text">Barchasi →</button>
           </div>
           <div id="popularCards" class="grid grid-cols-2 gap-3"></div>
@@ -186,7 +204,7 @@
       <main id="pane-menu" class="tab-pane px-4 pt-4">
         <div class="relative mb-3">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-white/40 text-xs"></i>
-          <input type="text" id="searchBox" oninput="drawMenu()" placeholder="Nomi bo‘yicha qidirish..." class="w-full bg-[#191528] border border-white/10 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none">
+          <input type="text" id="searchBox" oninput="drawMenu()" placeholder="Nomi bo‘yicha qidirish..." class="w-full card-surface border rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none">
         </div>
         <div id="catTabs" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3"></div>
         <div id="menuItems" class="space-y-3"></div>
@@ -199,7 +217,7 @@
           <span id="cartStolLabel" class="bg-white/10 accent-text px-3 py-1 rounded-xl text-xs font-extrabold">Stol #1</span>
         </div>
 
-        <div id="emptyBasket" class="bg-[#191528] border border-white/10 rounded-3xl p-8 text-center space-y-3 mt-4">
+        <div id="emptyBasket" class="card-surface border rounded-3xl p-8 text-center space-y-3 mt-4">
           <div class="w-14 h-14 rounded-2xl bg-white/5 accent-text flex items-center justify-center text-2xl mx-auto">
             <i class="fa-solid fa-basket-shopping"></i>
           </div>
@@ -212,18 +230,18 @@
         <div id="filledBasket" class="hidden space-y-4">
           <div id="basketRows" class="space-y-2.5"></div>
 
-          <div class="bg-[#191528] border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="card-surface border rounded-2xl p-4 space-y-3">
             <div>
               <label class="text-xs font-bold text-white/70 block mb-1">Stol raqami</label>
-              <input type="number" id="stolInput" min="1" value="1" class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-extrabold accent-text">
+              <input type="number" id="stolInput" min="1" value="1" class="w-full bg-black/30 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-extrabold accent-text">
             </div>
             <div>
               <label class="text-xs font-bold text-white/70 block mb-1">Qo‘shimcha izoh</label>
-              <input type="text" id="izohInput" placeholder="Masalan: 2 kg maydalangan, tezroq..." class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+              <input type="text" id="izohInput" placeholder="Masalan: 2 kg maydalangan, tezroq..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
             </div>
           </div>
 
-          <div class="bg-[#191528] border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+          <div class="card-surface border rounded-2xl p-4 flex items-center justify-between">
             <span class="text-sm text-white/70 font-semibold">Jami:</span>
             <span id="basketTotal" class="text-lg font-extrabold accent-text">0 so'm</span>
           </div>
@@ -235,7 +253,7 @@
       </main>
 
       <!-- PASTKI MENYU -->
-      <nav class="fixed bottom-0 w-full max-w-[430px] bg-[#161224]/95 backdrop-blur border-t border-white/10 px-4 py-2.5 flex justify-around items-center z-40">
+      <nav class="fixed bottom-0 w-full max-w-[430px] card-surface/95 backdrop-blur border-t border-white/10 px-4 py-2.5 flex justify-around items-center z-40">
         <button onclick="switchPane('home')" id="nb-home" class="nb flex flex-col items-center accent-text">
           <i class="fa-solid fa-house text-base"></i>
           <span class="text-[10px] font-bold mt-1">Asosiy</span>
@@ -257,7 +275,7 @@
 
   <!-- WI-FI MODALI -->
   <div id="wifiDialog" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-[#191528] border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+    <div class="card-surface border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-wifi"></i>
       </div>
@@ -280,7 +298,7 @@
 
   <!-- BUYURTMA TASDIQ MODALI -->
   <div id="doneDialog" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-[#191528] border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-3 shadow-2xl">
+    <div class="card-surface border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-3 shadow-2xl">
       <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-check"></i>
       </div>
@@ -297,7 +315,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
@@ -326,14 +344,15 @@
     if (!slug) {
       document.getElementById('landingBox').classList.remove('hidden');
     } else {
-      bootTenant(slug);
+      bootTenantLive(slug);
     }
 
     function applyThemeAndBrand(t) {
       currentTenant = t;
-      const themeName = ['restaurant', 'butcher', 'cafe'].includes(t.theme) ? t.theme : 'restaurant';
+      const themeName = ['restaurant', 'butcher', 'cafe', 'light'].includes(t.theme) ? t.theme : 'restaurant';
       document.body.className = `min-h-screen theme-${themeName}`;
 
+      document.getElementById('blockedBox').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.title = `${t.name} — Stol #${tableFromUrl} | Natija IT`;
       document.getElementById('brandTitle').innerText = t.name;
@@ -341,16 +360,25 @@
       document.getElementById('hoursBadge').innerText = t.hours || "09:00 - 23:00";
 
       const av = document.getElementById('brandAvatar');
-      if (t.logoUrl) {
-        av.innerHTML = `<img src="${t.logoUrl}" alt="${t.name}" class="w-full h-full object-cover">`;
-      } else {
-        const init = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-        av.innerHTML = init || "NI";
-      }
+      const init = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      av.innerHTML = init || "NI";
 
       document.getElementById('tableBadge').innerText = `Stol #${tableFromUrl}`;
       document.getElementById('cartStolLabel').innerText = `Stol #${tableFromUrl}`;
       document.getElementById('stolInput').value = tableFromUrl;
+
+      // Banner va bloklar holati
+      const banWrap = document.getElementById('promoBanner');
+      if (t.bannerText && t.bannerText.trim()) {
+        document.getElementById('promoBannerText').innerText = t.bannerText.trim();
+        banWrap.classList.remove('hidden');
+      } else {
+        banWrap.classList.add('hidden');
+      }
+
+      document.getElementById('staffButtonsRow').classList.toggle('hidden', t.showStaffButtons === false);
+      document.getElementById('wifiCardBtn').classList.toggle('hidden', t.showWifiCard === false);
+      document.getElementById('popularSection').classList.toggle('hidden', t.showPopularBlock === false);
 
       const net = t.wifiName || (t.wifi ? t.wifi.split('/')[0].trim() : "Guest_WiFi");
       const sec = t.wifiPass || (t.wifi && t.wifi.includes('/') ? t.wifi.split('/')[1].trim() : "Kodsiz");
@@ -359,7 +387,7 @@
       document.getElementById('wdSecret').innerText = `Parol: ${sec}`;
     }
 
-    async function bootTenant(s) {
+    function bootTenantLive(s) {
       const cShop = localStorage.getItem('nit_cs_' + s);
       const cItems = localStorage.getItem('nit_ci_' + s);
       if (cShop) {
@@ -375,25 +403,26 @@
         } catch (_) {}
       }
 
-      const snap = await getDoc(doc(db, "restaurants", s));
-      if (!snap.exists()) {
-        document.getElementById('appShell').classList.add('hidden');
-        document.getElementById('blockedBox').classList.remove('hidden');
-        document.getElementById('blockedTitle').innerText = "Muassasa topilmadi";
-        return;
-      }
+      onSnapshot(doc(db, "restaurants", s), (snap) => {
+        if (!snap.exists()) {
+          document.getElementById('appShell').classList.add('hidden');
+          document.getElementById('blockedBox').classList.remove('hidden');
+          document.getElementById('blockedTitle').innerText = "Muassasa topilmadi";
+          return;
+        }
 
-      const fresh = snap.data();
-      const today = new Date().toISOString().split('T')[0];
-      if (!fresh.active || (fresh.expireDate && fresh.expireDate < today)) {
-        document.getElementById('appShell').classList.add('hidden');
-        document.getElementById('blockedBox').classList.remove('hidden');
-        return;
-      }
+        const fresh = snap.data();
+        const today = new Date().toISOString().split('T')[0];
+        if (!fresh.active || (fresh.expireDate && fresh.expireDate < today)) {
+          document.getElementById('appShell').classList.add('hidden');
+          document.getElementById('blockedBox').classList.remove('hidden');
+          return;
+        }
 
-      localStorage.setItem('nit_cs_' + s, JSON.stringify(fresh));
-      applyThemeAndBrand(fresh);
-      syncBasketBadge();
+        localStorage.setItem('nit_cs_' + s, JSON.stringify(fresh));
+        applyThemeAndBrand(fresh);
+        syncBasketBadge();
+      });
 
       const q = query(collection(db, "dishes"), where("shopSlug", "==", s));
       onSnapshot(q, (qsSnap) => {
@@ -466,7 +495,7 @@
       const cats = ['ALL', ...new Set(items.map(d => d.category))];
       document.getElementById('catTabs').innerHTML = cats.map(c => {
         const isSel = activeCat === c;
-        return `<button onclick="pickCat('${c}')" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap ${isSel ? 'accent-btn text-white shadow' : 'bg-[#191528] text-white/70 border border-white/10'}">${c === 'ALL' ? 'Barchasi' : c}</button>`;
+        return `<button onclick="pickCat('${c}')" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap ${isSel ? 'accent-btn text-white shadow' : 'card-surface text-white/70 border'}">${c === 'ALL' ? 'Barchasi' : c}</button>`;
       }).join('');
     }
 
@@ -485,14 +514,14 @@
 
       const wrap = document.getElementById('menuItems');
       if (!filtered.length) {
-        wrap.innerHTML = `<div class="bg-[#191528] border border-white/10 rounded-2xl p-6 text-center text-xs text-white/50">Hozircha mahsulot/taom yo‘q.</div>`;
+        wrap.innerHTML = `<div class="card-surface border rounded-2xl p-6 text-center text-xs text-white/50">Hozircha mahsulot/taom yo‘q.</div>`;
         return;
       }
 
       wrap.innerHTML = filtered.map(d => {
         const q = basket[d.id] || 0;
         return `
-          <div class="bg-[#191528] border border-white/10 rounded-2xl p-3 flex gap-3 items-center">
+          <div class="card-surface border rounded-2xl p-3 flex gap-3 items-center">
             <img src="${d.img}" loading="lazy" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-white/5">
             <div class="flex-1 min-w-0">
               <div class="flex justify-between gap-2">
@@ -522,7 +551,7 @@
 
     function drawPopular() {
       document.getElementById('popularCards').innerHTML = items.slice(0, 4).map(d => `
-        <div class="bg-[#191528] border border-white/10 rounded-2xl p-2.5 flex flex-col justify-between">
+        <div class="card-surface border rounded-2xl p-2.5 flex flex-col justify-between">
           <div>
             <img src="${d.img}" loading="lazy" class="w-full h-24 object-cover rounded-xl mb-2 bg-white/5">
             <div class="text-xs font-bold text-white truncate">${itemName(d)}</div>
@@ -576,7 +605,7 @@
         const sum = d.price * q;
         total += sum;
         return `
-          <div class="bg-[#191528] border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="card-surface border rounded-2xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-xs font-bold text-white truncate">${itemName(d)}</div>
               <div class="text-xs font-extrabold accent-text mt-0.5">${fmtSum(sum)}</div>
