@@ -3,26 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Natija IT — Smart QR Menu & Order</title>
+  <title>Natija IT — Smart Menu & Order</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0d0b14;
+      background: #090711;
       color: #f8fafc;
+      margin: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    .pro-hero {
-      background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.35), transparent 55%),
-                  linear-gradient(145deg, #1a102e 0%, #2b124c 55%, #461257 100%);
+
+    /* Muassasa yo'nalishiga qarab rang uslublari */
+    .theme-restaurant .hero-surface {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.25), transparent 50%),
+                  linear-gradient(145deg, #1d1135 0%, #3b1366 55%, #831843 100%);
     }
-    .gold-btn {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-    }
-    .violet-btn {
+    .theme-restaurant .accent-btn {
       background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+    }
+    .theme-restaurant .accent-text { color: #fbbf24; }
+
+    .theme-butcher .hero-surface {
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.22), transparent 50%),
+                  linear-gradient(145deg, #24090d 0%, #5c1119 55%, #881337 100%);
+    }
+    .theme-butcher .accent-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+    }
+    .theme-butcher .accent-text { color: #f59e0b; }
+
+    .theme-cafe .hero-surface {
+      background: radial-gradient(circle at top right, rgba(253, 230, 138, 0.22), transparent 50%),
+                  linear-gradient(145deg, #1f140d 0%, #452716 55%, #78350f 100%);
+    }
+    .theme-cafe .accent-btn {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    }
+    .theme-cafe .accent-text { color: #fde68a; }
+
+    .gold-action {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -34,28 +58,28 @@
     }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen theme-restaurant">
 
-  <!-- NATIJA IT LANDING (SHOP PARAMETRSIZ BO'LSA) -->
-  <div id="landingView" class="hidden min-h-screen pro-hero text-white px-4 py-10">
+  <!-- LANDING (SHOP PARAMETRSIZ OCHILGANDA) -->
+  <div id="landingBox" class="hidden min-h-screen hero-surface text-white px-4 py-12">
     <div class="max-w-4xl mx-auto text-center space-y-6">
-      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs font-bold text-amber-300">
-        <i class="fa-solid fa-crown"></i> NATIJA IT • ENTERPRISE QR MENU SaaS
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs font-extrabold accent-text">
+        <i class="fa-solid fa-crown"></i> NATIJA IT • MULTI-BRAND QR MENU SaaS
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-        Restoraningizni <span class="text-amber-400">stolma-stol</span> aqlli buyurtma tizimiga o‘tkazing
+        Har bir mijozga <span class="accent-text">o‘ziga xos dizayn</span> va tezkor buyurtma tizimi
       </h1>
       <p class="text-sm sm:text-base text-white/75 max-w-2xl mx-auto">
-        Har bir stolga alohida QR-kod, bir bosishda Wi-Fi ulanish, ofitsiant chaqirish va 9-stol / 10-stol buyurtmalarini real vaqtda qabul qilish.
+        Restoran, go‘sht do‘koni yoki kafe — har biri o‘z uslubida ochiladi, har stol alohida QR-kod bilan ishlaydi va buyurtmalar bir zumda adminga tushadi.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="?shop=firdavs-kabob&table=9" class="gold-btn text-gray-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl">
+        <a href="?shop=firdavs-kabob&table=9" class="gold-action text-gray-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl">
           🍽 Demo: 9-Stol Menyusi
         </a>
         <a href="admin.html" class="bg-white/10 hover:bg-white/15 border border-white/20 px-6 py-3.5 rounded-2xl font-bold text-sm">
           Restoran Admin
         </a>
-        <a href="super-admin.html" class="violet-btn text-white px-6 py-3.5 rounded-2xl font-bold text-sm shadow-xl">
+        <a href="super-admin.html" class="accent-btn text-white px-6 py-3.5 rounded-2xl font-bold text-sm shadow-xl">
           Super Admin
         </a>
       </div>
@@ -63,53 +87,53 @@
   </div>
 
   <!-- BLOKLANGAN EKRAN -->
-  <div id="blockedView" class="hidden min-h-screen flex items-center justify-center p-4">
+  <div id="blockedBox" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="bg-[#161224] border border-white/10 max-w-sm w-full rounded-3xl p-7 text-center space-y-3">
       <div class="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-lock"></i>
       </div>
-      <h2 id="blockedTitle" class="text-lg font-extrabold">Menyu vaqtincha yopilgan</h2>
-      <p id="blockedMsg" class="text-xs text-white/60">Obuna muddati tugagan yoki vaqtincha to‘xtatilgan.</p>
+      <h2 id="blockedTitle" class="text-lg font-extrabold">Sahifa vaqtincha yopilgan</h2>
+      <p id="blockedDesc" class="text-xs text-white/60">Obuna muddati tugagan yoki vaqtincha to‘xtatilgan.</p>
       <a href="index.html" class="inline-block bg-white/10 px-4 py-2 rounded-xl text-xs font-bold">Bosh sahifa</a>
     </div>
   </div>
 
-  <!-- MIJOZ INTERFEYSI -->
-  <div id="clientApp" class="hidden flex justify-center min-h-screen">
+  <!-- MIJOZ ILOVASI -->
+  <div id="appShell" class="hidden flex justify-center min-h-screen">
     <div class="w-full max-w-[430px] bg-[#120f1d] min-h-screen shadow-2xl relative pb-24 border-x border-white/5">
 
       <!-- HEADER -->
-      <header class="pro-hero pt-4 pb-6 px-4 rounded-b-[32px] border-b border-white/10">
+      <header class="hero-surface pt-4 pb-6 px-4 rounded-b-[32px] border-b border-white/10">
         <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl text-xs font-bold">
-            <span class="text-amber-400"><i class="fa-solid fa-star"></i> 5.0</span>
+          <div class="flex items-center gap-2 bg-black/25 backdrop-blur px-3 py-1.5 rounded-xl text-xs font-bold">
+            <span class="accent-text"><i class="fa-solid fa-star"></i> 5.0</span>
             <span class="opacity-30">|</span>
-            <span id="hoursText">09:00 - 23:00</span>
+            <span id="hoursBadge">09:00 - 23:00</span>
           </div>
 
-          <span id="tablePill" class="bg-amber-400 text-gray-950 px-3 py-1 rounded-xl text-xs font-extrabold shadow">
+          <span id="tableBadge" class="gold-action text-gray-950 px-3 py-1 rounded-xl text-xs font-extrabold shadow">
             Stol #1
           </span>
 
-          <button onclick="cycleLang()" id="langToggle" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase">
+          <button onclick="cycleLang()" id="langBtn" class="bg-black/25 hover:bg-black/35 px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase">
             UZ
           </button>
         </div>
 
         <div class="flex items-center gap-3.5">
-          <div class="w-16 h-16 rounded-2xl violet-btn p-[2px] shrink-0 shadow-lg">
-            <div id="avatarBox" class="w-full h-full rounded-2xl bg-[#161224] flex items-center justify-center font-extrabold text-xl text-amber-300">
-              FK
+          <div class="w-16 h-16 rounded-2xl accent-btn p-[2px] shrink-0 shadow-lg overflow-hidden">
+            <div id="brandAvatar" class="w-full h-full rounded-2xl bg-[#161224] flex items-center justify-center font-extrabold text-xl accent-text overflow-hidden">
+              NI
             </div>
           </div>
           <div class="min-w-0 flex-1">
-            <h1 id="restTitle" class="text-xl font-extrabold truncate tracking-tight">Yuklanmoqda...</h1>
-            <p id="restTagline" class="text-xs text-white/70 truncate mt-0.5">Premium taomlar va tezkor xizmat</p>
+            <h1 id="brandTitle" class="text-xl font-extrabold truncate tracking-tight">Yuklanmoqda...</h1>
+            <p id="brandSubtitle" class="text-xs text-white/75 truncate mt-0.5">Sifatli xizmat va tezkor buyurtma</p>
             <div class="flex gap-2 mt-2.5">
-              <button onclick="sendQuickCall('Ofitsiant chaqirildi')" class="gold-btn text-gray-950 px-3 py-1.5 rounded-xl text-[11px] font-extrabold shadow active:scale-95 transition">
+              <button onclick="sendStaffAlert('Ofitsiant chaqirildi')" class="gold-action text-gray-950 px-3 py-1.5 rounded-xl text-[11px] font-extrabold shadow active:scale-95 transition">
                 <i class="fa-solid fa-bell mr-1"></i> Ofitsiant
               </button>
-              <button onclick="sendQuickCall('Hisob so‘raldi')" class="bg-white/10 hover:bg-white/15 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95 transition">
+              <button onclick="sendStaffAlert('Hisob so‘raldi')" class="bg-black/25 hover:bg-black/35 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95 transition">
                 <i class="fa-solid fa-receipt mr-1"></i> Hisob
               </button>
             </div>
@@ -117,30 +141,30 @@
         </div>
       </header>
 
-      <!-- 1-TAB: ASOSIY (FAQAT ASOSIY TUGMA VA WI-FI) -->
+      <!-- ASOSIY SAHIFA -->
       <main id="pane-home" class="tab-pane active px-4 pt-5 space-y-3.5">
-        <button onclick="switchPane('menu')" class="w-full violet-btn text-white p-4 rounded-2xl shadow-lg flex items-center justify-between active:scale-[0.99] transition">
+        <button onclick="switchPane('menu')" class="w-full accent-btn text-white p-4 rounded-2xl shadow-lg flex items-center justify-between active:scale-[0.99] transition">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl">
+            <div class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center text-xl">
               <i class="fa-solid fa-utensils"></i>
             </div>
             <div class="text-left">
               <div class="font-extrabold text-base">Menyu va Buyurtma</div>
-              <div class="text-xs text-white/80">Taom tanlang va stolga yuboring</div>
+              <div class="text-xs text-white/80">Mahsulot tanlang va buyurtma bering</div>
             </div>
           </div>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
 
-        <!-- WI-FI KARTOSHKASI: BOSGANDA ULASH / NUSXALASH OYNASINI OCHADI -->
-        <button onclick="openWifiModal()" class="w-full bg-[#191528] hover:bg-[#201b33] border border-white/10 p-4 rounded-2xl flex items-center justify-between text-left active:scale-[0.99] transition">
+        <!-- WI-FI KARTOSHKASI -->
+        <button onclick="openWifiDialog()" class="w-full bg-[#191528] hover:bg-[#211c34] border border-white/10 p-4 rounded-2xl flex items-center justify-between text-left active:scale-[0.99] transition">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-wifi"></i>
             </div>
             <div class="min-w-0">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Bepul Wi-Fi • Bosib ulaning</div>
-              <div id="wifiSummary" class="text-sm font-extrabold text-white truncate mt-0.5">Wi-Fi sozlanmoqda...</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Wi-Fi • Bosib ulaning</div>
+              <div id="wifiLine" class="text-sm font-extrabold text-white truncate mt-0.5">Guest_WiFi / Kodsiz</div>
             </div>
           </div>
           <span class="bg-sky-500/15 text-sky-300 text-[11px] font-extrabold px-3 py-1.5 rounded-xl shrink-0">
@@ -148,82 +172,82 @@
           </span>
         </button>
 
-        <!-- TEZKOR MENYU KO'RINISHI -->
+        <!-- MASHHUR POZITSIYALAR -->
         <div class="pt-2">
           <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-sm font-extrabold text-white/90">🔥 Mashhur taomlar</h3>
-            <button onclick="switchPane('menu')" class="text-xs font-bold text-amber-400">Barchasi →</button>
+            <h3 class="text-sm font-extrabold text-white/90">🔥 Tanlangan pozitsiyalar</h3>
+            <button onclick="switchPane('menu')" class="text-xs font-bold accent-text">Barchasi →</button>
           </div>
-          <div id="homePopularGrid" class="grid grid-cols-2 gap-3"></div>
+          <div id="popularCards" class="grid grid-cols-2 gap-3"></div>
         </div>
       </main>
 
-      <!-- 2-TAB: MENYU -->
+      <!-- MENYU -->
       <main id="pane-menu" class="tab-pane px-4 pt-4">
         <div class="relative mb-3">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-white/40 text-xs"></i>
-          <input type="text" id="dishSearch" oninput="renderMenuList()" placeholder="Taom qidirish..." class="w-full bg-[#191528] border border-white/10 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-purple-500">
+          <input type="text" id="searchBox" oninput="drawMenu()" placeholder="Nomi bo‘yicha qidirish..." class="w-full bg-[#191528] border border-white/10 rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none">
         </div>
-        <div id="catBar" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3"></div>
-        <div id="menuList" class="space-y-3"></div>
+        <div id="catTabs" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3"></div>
+        <div id="menuItems" class="space-y-3"></div>
       </main>
 
-      <!-- 3-TAB: SAVATCHA & STOL BUYURTMASI -->
+      <!-- SAVATCHA -->
       <main id="pane-cart" class="tab-pane px-4 pt-4">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-lg font-extrabold">Buyurtma savatchasi</h2>
-          <span id="cartTableTag" class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-xl text-xs font-bold">Stol #1</span>
+          <h2 class="text-lg font-extrabold">Savatcha</h2>
+          <span id="cartStolLabel" class="bg-white/10 accent-text px-3 py-1 rounded-xl text-xs font-extrabold">Stol #1</span>
         </div>
 
-        <div id="cartEmptyState" class="bg-[#191528] border border-white/10 rounded-3xl p-8 text-center space-y-3 mt-4">
-          <div class="w-14 h-14 rounded-2xl bg-white/5 text-amber-400 flex items-center justify-center text-2xl mx-auto">
+        <div id="emptyBasket" class="bg-[#191528] border border-white/10 rounded-3xl p-8 text-center space-y-3 mt-4">
+          <div class="w-14 h-14 rounded-2xl bg-white/5 accent-text flex items-center justify-center text-2xl mx-auto">
             <i class="fa-solid fa-basket-shopping"></i>
           </div>
           <p class="text-sm font-bold text-white/80">Savatcha bo‘sh</p>
-          <button onclick="switchPane('menu')" class="violet-btn text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+          <button onclick="switchPane('menu')" class="accent-btn text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
             Menyuga o‘tish
           </button>
         </div>
 
-        <div id="cartActiveState" class="hidden space-y-4">
-          <div id="cartLines" class="space-y-2.5"></div>
+        <div id="filledBasket" class="hidden space-y-4">
+          <div id="basketRows" class="space-y-2.5"></div>
 
           <div class="bg-[#191528] border border-white/10 rounded-2xl p-4 space-y-3">
             <div>
               <label class="text-xs font-bold text-white/70 block mb-1">Stol raqami</label>
-              <input type="number" id="orderTableInput" min="1" value="1" class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-amber-300">
+              <input type="number" id="stolInput" min="1" value="1" class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-extrabold accent-text">
             </div>
             <div>
-              <label class="text-xs font-bold text-white/70 block mb-1">Izoh (ixtiyoriy)</label>
-              <input type="text" id="orderNoteInput" placeholder="Masalan: achchiqroq, tezroq..." class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+              <label class="text-xs font-bold text-white/70 block mb-1">Qo‘shimcha izoh</label>
+              <input type="text" id="izohInput" placeholder="Masalan: 2 kg maydalangan, tezroq..." class="w-full bg-[#120f1d] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
             </div>
           </div>
 
           <div class="bg-[#191528] border border-white/10 rounded-2xl p-4 flex items-center justify-between">
-            <span class="text-sm text-white/70 font-semibold">Jami summa:</span>
-            <span id="cartGrandTotal" class="text-lg font-extrabold text-amber-400">0 so'm</span>
+            <span class="text-sm text-white/70 font-semibold">Jami:</span>
+            <span id="basketTotal" class="text-lg font-extrabold accent-text">0 so'm</span>
           </div>
 
-          <button onclick="submitTableOrder()" id="submitOrderBtn" class="w-full gold-btn text-gray-950 py-4 rounded-2xl font-extrabold text-base shadow-xl active:scale-[0.99] transition">
-            <i class="fa-solid fa-paper-plane mr-1"></i> Buyurtmani yuborish
+          <button onclick="submitOrder()" id="orderSendBtn" class="w-full gold-action text-gray-950 py-4 rounded-2xl font-extrabold text-base shadow-xl active:scale-[0.99] transition">
+            <i class="fa-solid fa-paper-plane mr-1"></i> Buyurtma berish
           </button>
         </div>
       </main>
 
-      <!-- PASTKI NAVIGATSIYA -->
+      <!-- PASTKI MENYU -->
       <nav class="fixed bottom-0 w-full max-w-[430px] bg-[#161224]/95 backdrop-blur border-t border-white/10 px-4 py-2.5 flex justify-around items-center z-40">
-        <button onclick="switchPane('home')" id="navBtn-home" class="nav-item flex flex-col items-center text-amber-400">
+        <button onclick="switchPane('home')" id="nb-home" class="nb flex flex-col items-center accent-text">
           <i class="fa-solid fa-house text-base"></i>
           <span class="text-[10px] font-bold mt-1">Asosiy</span>
         </button>
-        <button onclick="switchPane('menu')" id="navBtn-menu" class="nav-item flex flex-col items-center text-white/50">
+        <button onclick="switchPane('menu')" id="nb-menu" class="nb flex flex-col items-center text-white/50">
           <i class="fa-solid fa-utensils text-base"></i>
           <span class="text-[10px] font-bold mt-1">Menyu</span>
         </button>
-        <button onclick="switchPane('cart')" id="navBtn-cart" class="nav-item relative flex flex-col items-center text-white/50">
+        <button onclick="switchPane('cart')" id="nb-cart" class="nb relative flex flex-col items-center text-white/50">
           <div class="relative">
             <i class="fa-solid fa-bag-shopping text-base"></i>
-            <span id="cartCountBadge" class="hidden absolute -top-2 -right-2.5 bg-rose-500 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            <span id="basketBadge" class="hidden absolute -top-2 -right-2.5 bg-rose-500 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
           </div>
           <span class="text-[10px] font-bold mt-1">Savatcha</span>
         </button>
@@ -231,41 +255,41 @@
     </div>
   </div>
 
-  <!-- WI-FI ULANISH MODALI -->
-  <div id="wifiModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <!-- WI-FI MODALI -->
+  <div id="wifiDialog" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-[#191528] border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-wifi"></i>
       </div>
       <div>
-        <h3 class="text-base font-extrabold">Wi-Fi ga ulanish</h3>
-        <p id="wifiModalName" class="text-sm font-bold text-amber-300 mt-1"></p>
-        <p id="wifiModalPass" class="text-xs text-white/75 bg-white/5 rounded-xl py-2 px-3 mt-2 font-mono"></p>
+        <h3 class="text-base font-extrabold">Wi-Fi ulanish</h3>
+        <p id="wdNetwork" class="text-sm font-bold accent-text mt-1"></p>
+        <p id="wdSecret" class="text-xs text-white/80 bg-white/5 rounded-xl py-2 px-3 mt-2 font-mono"></p>
       </div>
-      <button onclick="copyWifiAndGuide()" class="w-full violet-btn text-white py-3 rounded-xl text-xs font-extrabold shadow">
-        <i class="fa-solid fa-copy mr-1"></i> Parolni nusxalab ulanish
+      <button onclick="copyWifiAction()" class="w-full accent-btn text-white py-3 rounded-xl text-xs font-extrabold shadow">
+        <i class="fa-solid fa-copy mr-1"></i> Nusxalash va ulanish
       </button>
       <p class="text-[10px] text-white/45 leading-relaxed">
-        Brauzer xavfsizligi sababli telefon sozlamalaridagi Wi-Fi ro‘yxatidan tarmoqni tanlab, nusxalangan parolni qo‘ying.
+        Brauzer cheklovi sababli qurilmani kodsiz avtomatik ulab bo‘lmaydi — nusxalangan parol bilan telefon Wi-Fi ro‘yxatidan darhol ulanishingiz mumkin.
       </p>
-      <button onclick="document.getElementById('wifiModal').classList.add('hidden')" class="w-full bg-white/10 py-2 rounded-xl text-xs font-bold">
+      <button onclick="document.getElementById('wifiDialog').classList.add('hidden')" class="w-full bg-white/10 py-2 rounded-xl text-xs font-bold">
         Yopish
       </button>
     </div>
   </div>
 
   <!-- BUYURTMA TASDIQ MODALI -->
-  <div id="orderDoneModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="doneDialog" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-[#191528] border border-white/15 max-w-xs w-full rounded-3xl p-6 text-center space-y-3 shadow-2xl">
       <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
         <i class="fa-solid fa-check"></i>
       </div>
       <h3 class="text-lg font-extrabold">Buyurtma yuborildi!</h3>
-      <p id="orderDoneSummary" class="text-xs text-white/70"></p>
-      <a id="tgDirectLink" href="#" target="_blank" class="w-full bg-[#24A1DE] text-white py-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
+      <p id="doneText" class="text-xs text-white/70"></p>
+      <a id="tgSendBtn" href="#" target="_blank" class="w-full bg-[#24A1DE] text-white py-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
         <i class="fa-brands fa-telegram text-base"></i> Telegramga yuborish
       </a>
-      <button onclick="document.getElementById('orderDoneModal').classList.add('hidden'); switchPane('menu');" class="w-full bg-white/10 py-2.5 rounded-xl text-xs font-bold">
+      <button onclick="document.getElementById('doneDialog').classList.add('hidden'); switchPane('menu');" class="w-full bg-white/10 py-2.5 rounded-xl text-xs font-bold">
         Menyuga qaytish
       </button>
     </div>
@@ -287,66 +311,74 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const params = new URLSearchParams(window.location.search);
-    const shopSlug = params.get('shop');
-    const urlTable = Number(params.get('table')) || 1;
+    const qs = new URLSearchParams(window.location.search);
+    const slug = qs.get('shop');
+    const tableFromUrl = Number(qs.get('table')) || 1;
 
-    let shopData = null;
-    let dishes = [];
-    let cart = JSON.parse(localStorage.getItem('nit_cart_' + (shopSlug || 'demo'))) || {};
-    let currentCat = 'ALL';
-    const langs = ['uz', 'ru', 'en'];
-    let langPos = 0;
-    let lang = 'uz';
+    let currentTenant = null;
+    let items = [];
+    let basket = JSON.parse(localStorage.getItem('nit_b_' + (slug || 'demo'))) || {};
+    let activeCat = 'ALL';
+    const langList = ['uz', 'ru', 'en'];
+    let lIndex = 0;
+    let curLang = 'uz';
 
-    if (!shopSlug) {
-      document.getElementById('landingView').classList.remove('hidden');
+    if (!slug) {
+      document.getElementById('landingBox').classList.remove('hidden');
     } else {
-      loadShop(shopSlug);
+      bootTenant(slug);
     }
 
-    function paintShop(s) {
-      shopData = s;
-      document.getElementById('clientApp').classList.remove('hidden');
-      document.title = `${s.name} — Stol #${urlTable} | Natija IT`;
-      document.getElementById('restTitle').innerText = s.name;
-      document.getElementById('restTagline').innerText = s.subtitle || "Mazali taomlar va tezkor xizmat";
-      document.getElementById('hoursText').innerText = s.hours || "09:00 - 23:00";
+    function applyThemeAndBrand(t) {
+      currentTenant = t;
+      const themeName = ['restaurant', 'butcher', 'cafe'].includes(t.theme) ? t.theme : 'restaurant';
+      document.body.className = `min-h-screen theme-${themeName}`;
 
-      const initials = s.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('avatarBox').innerText = initials || "NI";
+      document.getElementById('appShell').classList.remove('hidden');
+      document.title = `${t.name} — Stol #${tableFromUrl} | Natija IT`;
+      document.getElementById('brandTitle').innerText = t.name;
+      document.getElementById('brandSubtitle').innerText = t.subtitle || "Tezkor xizmat va buyurtma";
+      document.getElementById('hoursBadge').innerText = t.hours || "09:00 - 23:00";
 
-      document.getElementById('tablePill').innerText = `Stol #${urlTable}`;
-      document.getElementById('cartTableTag').innerText = `Stol #${urlTable}`;
-      document.getElementById('orderTableInput').value = urlTable;
+      const av = document.getElementById('brandAvatar');
+      if (t.logoUrl) {
+        av.innerHTML = `<img src="${t.logoUrl}" alt="${t.name}" class="w-full h-full object-cover">`;
+      } else {
+        const init = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        av.innerHTML = init || "NI";
+      }
 
-      const wifiName = s.wifiName || s.wifi || "Restoran_WiFi";
-      const wifiPass = s.wifiPass || "kodsiz / mehmon";
-      document.getElementById('wifiSummary').innerText = `${wifiName} (${wifiPass})`;
-      document.getElementById('wifiModalName').innerText = `Tarmoq: ${wifiName}`;
-      document.getElementById('wifiModalPass').innerText = `Parol: ${wifiPass}`;
+      document.getElementById('tableBadge').innerText = `Stol #${tableFromUrl}`;
+      document.getElementById('cartStolLabel').innerText = `Stol #${tableFromUrl}`;
+      document.getElementById('stolInput').value = tableFromUrl;
+
+      const net = t.wifiName || (t.wifi ? t.wifi.split('/')[0].trim() : "Guest_WiFi");
+      const sec = t.wifiPass || (t.wifi && t.wifi.includes('/') ? t.wifi.split('/')[1].trim() : "Kodsiz");
+      document.getElementById('wifiLine').innerText = `${net} • ${sec}`;
+      document.getElementById('wdNetwork').innerText = `Tarmoq: ${net}`;
+      document.getElementById('wdSecret').innerText = `Parol: ${sec}`;
     }
 
-    async function loadShop(slug) {
-      const cached = localStorage.getItem('nit_shop_' + slug);
-      const cachedDishes = localStorage.getItem('nit_dishes_' + slug);
-      if (cached) {
+    async function bootTenant(s) {
+      const cShop = localStorage.getItem('nit_cs_' + s);
+      const cItems = localStorage.getItem('nit_ci_' + s);
+      if (cShop) {
         try {
-          paintShop(JSON.parse(cached));
-          if (cachedDishes) {
-            dishes = JSON.parse(cachedDishes);
-            renderCats();
-            renderMenuList();
-            renderPopular();
+          applyThemeAndBrand(JSON.parse(cShop));
+          if (cItems) {
+            items = JSON.parse(cItems);
+            drawCats();
+            drawMenu();
+            drawPopular();
           }
-          updateBadge();
+          syncBasketBadge();
         } catch (_) {}
       }
 
-      const snap = await getDoc(doc(db, "restaurants", slug));
+      const snap = await getDoc(doc(db, "restaurants", s));
       if (!snap.exists()) {
-        document.getElementById('clientApp').classList.add('hidden');
-        document.getElementById('blockedView').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('blockedBox').classList.remove('hidden');
         document.getElementById('blockedTitle').innerText = "Muassasa topilmadi";
         return;
       }
@@ -354,131 +386,131 @@
       const fresh = snap.data();
       const today = new Date().toISOString().split('T')[0];
       if (!fresh.active || (fresh.expireDate && fresh.expireDate < today)) {
-        document.getElementById('clientApp').classList.add('hidden');
-        document.getElementById('blockedView').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('blockedBox').classList.remove('hidden');
         return;
       }
 
-      localStorage.setItem('nit_shop_' + slug, JSON.stringify(fresh));
-      paintShop(fresh);
-      updateBadge();
+      localStorage.setItem('nit_cs_' + s, JSON.stringify(fresh));
+      applyThemeAndBrand(fresh);
+      syncBasketBadge();
 
-      const q = query(collection(db, "dishes"), where("shopSlug", "==", slug));
-      onSnapshot(q, (qs) => {
-        dishes = [];
-        qs.forEach(d => {
-          const item = d.data();
-          if (item.available !== false) dishes.push({ id: d.id, ...item });
+      const q = query(collection(db, "dishes"), where("shopSlug", "==", s));
+      onSnapshot(q, (qsSnap) => {
+        items = [];
+        qsSnap.forEach(d => {
+          const val = d.data();
+          if (val.available !== false) items.push({ id: d.id, ...val });
         });
-        localStorage.setItem('nit_dishes_' + slug, JSON.stringify(dishes));
-        renderCats();
-        renderMenuList();
-        renderPopular();
+        localStorage.setItem('nit_ci_' + s, JSON.stringify(items));
+        drawCats();
+        drawMenu();
+        drawPopular();
       });
     }
 
     window.cycleLang = () => {
-      langPos = (langPos + 1) % langs.length;
-      lang = langs[langPos];
-      document.getElementById('langToggle').innerText = lang.toUpperCase();
-      currentCat = 'ALL';
-      renderCats();
-      renderMenuList();
-      renderPopular();
-      renderCartView();
+      lIndex = (lIndex + 1) % langList.length;
+      curLang = langList[lIndex];
+      document.getElementById('langBtn').innerText = curLang.toUpperCase();
+      activeCat = 'ALL';
+      drawCats();
+      drawMenu();
+      drawPopular();
+      drawBasket();
     };
 
-    function dishTitle(d) {
-      if (lang === 'ru') return d.name_ru || d.name_uz;
-      if (lang === 'en') return d.name_en || d.name_uz;
+    function itemName(d) {
+      if (curLang === 'ru') return d.name_ru || d.name_uz;
+      if (curLang === 'en') return d.name_en || d.name_uz;
       return d.name_uz;
     }
 
-    function money(n) {
+    function fmtSum(n) {
       return Number(n || 0).toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
     }
 
-    window.openWifiModal = () => {
-      document.getElementById('wifiModal').classList.remove('hidden');
+    window.openWifiDialog = () => {
+      document.getElementById('wifiDialog').classList.remove('hidden');
     };
 
-    window.copyWifiAndGuide = async () => {
-      const pass = shopData?.wifiPass || shopData?.wifi || "";
+    window.copyWifiAction = async () => {
+      const secret = currentTenant?.wifiPass || "";
       try {
-        if (pass && navigator.clipboard) await navigator.clipboard.writeText(pass);
+        if (secret && navigator.clipboard) await navigator.clipboard.writeText(secret);
       } catch (_) {}
-      alert(`✅ Wi-Fi ma'lumoti tayyor (${shopData?.wifiName || 'Wi-Fi'}). Endi telefon Wi-Fi sozlamasidan ulaning!`);
+      alert("✅ Wi-Fi ma'lumoti nusxalandi! Endi telefon Wi-Fi sozlamasidan ulaning.");
     };
 
-    window.sendQuickCall = async (reason) => {
-      if (!shopData) return;
-      const tNum = Number(document.getElementById('orderTableInput').value) || urlTable;
+    window.sendStaffAlert = async (msgText) => {
+      if (!currentTenant) return;
+      const st = Number(document.getElementById('stolInput').value) || tableFromUrl;
       await addDoc(collection(db, "orders"), {
-        shopSlug: shopData.slug,
-        orderCode: "STOL-" + tNum,
-        tableNumber: tNum,
+        shopSlug: currentTenant.slug,
+        orderCode: "STOL-" + st,
+        tableNumber: st,
         date: new Date().toLocaleString('uz-UZ'),
-        customerName: `${tNum}-stol`,
-        customerPhone: reason,
-        orderType: `${tNum}-stol`,
+        customerName: `${st}-stol`,
+        customerPhone: msgText,
+        orderType: `${st}-stol`,
         payment: "-",
-        items: [{ name: `${tNum}-stol: ${reason}`, qty: 1, total: 0 }],
+        items: [{ name: `${st}-stol: ${msgText}`, qty: 1, total: 0 }],
         total: 0,
         status: "Yangi",
         createdAt: new Date().toISOString()
       });
-      alert(`✅ ${tNum}-stol uchun "${reason}" xabari adminga yuborildi!`);
+      alert(`✅ ${st}-stol bo‘yicha "${msgText}" yuborildi!`);
     };
 
-    function renderCats() {
-      const cats = ['ALL', ...new Set(dishes.map(d => d.category))];
-      document.getElementById('catBar').innerHTML = cats.map(c => {
-        const active = currentCat === c;
-        return `<button onclick="setCat('${c}')" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap ${active ? 'violet-btn text-white shadow' : 'bg-[#191528] text-white/70 border border-white/10'}">${c === 'ALL' ? 'Barchasi' : c}</button>`;
+    function drawCats() {
+      const cats = ['ALL', ...new Set(items.map(d => d.category))];
+      document.getElementById('catTabs').innerHTML = cats.map(c => {
+        const isSel = activeCat === c;
+        return `<button onclick="pickCat('${c}')" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap ${isSel ? 'accent-btn text-white shadow' : 'bg-[#191528] text-white/70 border border-white/10'}">${c === 'ALL' ? 'Barchasi' : c}</button>`;
       }).join('');
     }
 
-    window.setCat = (c) => {
-      currentCat = c;
-      renderCats();
-      renderMenuList();
+    window.pickCat = (c) => {
+      activeCat = c;
+      drawCats();
+      drawMenu();
     };
 
-    function renderMenuList() {
-      const qVal = (document.getElementById('dishSearch')?.value || '').toLowerCase();
-      const list = dishes.filter(d => {
-        const t = dishTitle(d).toLowerCase();
-        return (currentCat === 'ALL' || d.category === currentCat) && t.includes(qVal);
+    function drawMenu() {
+      const term = (document.getElementById('searchBox')?.value || '').toLowerCase();
+      const filtered = items.filter(d => {
+        const n = itemName(d).toLowerCase();
+        return (activeCat === 'ALL' || d.category === activeCat) && n.includes(term);
       });
 
-      const box = document.getElementById('menuList');
-      if (!list.length) {
-        box.innerHTML = `<div class="bg-[#191528] border border-white/10 rounded-2xl p-6 text-center text-xs text-white/50">Taomlar hali qo‘shilmagan.</div>`;
+      const wrap = document.getElementById('menuItems');
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="bg-[#191528] border border-white/10 rounded-2xl p-6 text-center text-xs text-white/50">Hozircha mahsulot/taom yo‘q.</div>`;
         return;
       }
 
-      box.innerHTML = list.map(d => {
-        const qty = cart[d.id] || 0;
+      wrap.innerHTML = filtered.map(d => {
+        const q = basket[d.id] || 0;
         return `
           <div class="bg-[#191528] border border-white/10 rounded-2xl p-3 flex gap-3 items-center">
             <img src="${d.img}" loading="lazy" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-white/5">
             <div class="flex-1 min-w-0">
               <div class="flex justify-between gap-2">
-                <h4 class="font-bold text-sm text-white truncate">${dishTitle(d)}</h4>
+                <h4 class="font-bold text-sm text-white truncate">${itemName(d)}</h4>
                 <span class="text-[10px] text-white/45 shrink-0">${d.weight || ''}</span>
               </div>
               <p class="text-[11px] text-white/55 line-clamp-1 mt-0.5">${d.desc || ''}</p>
               <div class="flex items-center justify-between mt-2.5">
-                <span class="text-sm font-extrabold text-amber-400">${money(d.price)}</span>
-                ${qty === 0 ? `
-                  <button onclick="updateQty('${d.id}', 1)" class="violet-btn text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">
+                <span class="text-sm font-extrabold accent-text">${fmtSum(d.price)}</span>
+                ${q === 0 ? `
+                  <button onclick="changeQty('${d.id}', 1)" class="accent-btn text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">
                     + Qo‘shish
                   </button>
                 ` : `
                   <div class="flex items-center gap-2 bg-white/10 px-2 py-1 rounded-xl">
-                    <button onclick="updateQty('${d.id}', -1)" class="w-6 h-6 rounded-lg bg-white/15 font-extrabold">-</button>
-                    <span class="text-xs font-extrabold">${qty}</span>
-                    <button onclick="updateQty('${d.id}', 1)" class="w-6 h-6 rounded-lg violet-btn font-extrabold">+</button>
+                    <button onclick="changeQty('${d.id}', -1)" class="w-6 h-6 rounded-lg bg-white/15 font-extrabold">-</button>
+                    <span class="text-xs font-extrabold">${q}</span>
+                    <button onclick="changeQty('${d.id}', 1)" class="w-6 h-6 rounded-lg accent-btn font-extrabold">+</button>
                   </div>
                 `}
               </div>
@@ -488,155 +520,155 @@
       }).join('');
     }
 
-    function renderPopular() {
-      document.getElementById('homePopularGrid').innerHTML = dishes.slice(0, 4).map(d => `
+    function drawPopular() {
+      document.getElementById('popularCards').innerHTML = items.slice(0, 4).map(d => `
         <div class="bg-[#191528] border border-white/10 rounded-2xl p-2.5 flex flex-col justify-between">
           <div>
             <img src="${d.img}" loading="lazy" class="w-full h-24 object-cover rounded-xl mb-2 bg-white/5">
-            <div class="text-xs font-bold text-white truncate">${dishTitle(d)}</div>
+            <div class="text-xs font-bold text-white truncate">${itemName(d)}</div>
           </div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-xs font-extrabold text-amber-400">${money(d.price)}</span>
-            <button onclick="updateQty('${d.id}', 1)" class="w-7 h-7 rounded-lg violet-btn text-white text-xs font-extrabold">+</button>
+            <span class="text-xs font-extrabold accent-text">${fmtSum(d.price)}</span>
+            <button onclick="changeQty('${d.id}', 1)" class="w-7 h-7 rounded-lg accent-btn text-white text-xs font-extrabold">+</button>
           </div>
         </div>
       `).join('');
     }
 
-    window.updateQty = (id, delta) => {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      localStorage.setItem('nit_cart_' + shopSlug, JSON.stringify(cart));
-      updateBadge();
-      renderMenuList();
-      if (document.getElementById('pane-cart').classList.contains('active')) renderCartView();
+    window.changeQty = (id, delta) => {
+      basket[id] = (basket[id] || 0) + delta;
+      if (basket[id] <= 0) delete basket[id];
+      localStorage.setItem('nit_b_' + slug, JSON.stringify(basket));
+      syncBasketBadge();
+      drawMenu();
+      if (document.getElementById('pane-cart').classList.contains('active')) drawBasket();
     };
 
-    function updateBadge() {
-      const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
-      const badge = document.getElementById('cartCountBadge');
-      if (totalItems > 0) {
-        badge.innerText = totalItems;
-        badge.classList.remove('hidden');
+    function syncBasketBadge() {
+      const count = Object.values(basket).reduce((a, b) => a + b, 0);
+      const el = document.getElementById('basketBadge');
+      if (count > 0) {
+        el.innerText = count;
+        el.classList.remove('hidden');
       } else {
-        badge.classList.add('hidden');
+        el.classList.add('hidden');
       }
     }
 
-    function renderCartView() {
-      const tNum = Number(document.getElementById('orderTableInput').value) || urlTable;
-      document.getElementById('cartTableTag').innerText = `Stol #${tNum}`;
+    function drawBasket() {
+      const st = Number(document.getElementById('stolInput').value) || tableFromUrl;
+      document.getElementById('cartStolLabel').innerText = `Stol #${st}`;
 
-      const ids = Object.keys(cart).filter(id => dishes.some(d => d.id === id));
+      const ids = Object.keys(basket).filter(id => items.some(d => d.id === id));
       if (!ids.length) {
-        document.getElementById('cartEmptyState').classList.remove('hidden');
-        document.getElementById('cartActiveState').classList.add('hidden');
+        document.getElementById('emptyBasket').classList.remove('hidden');
+        document.getElementById('filledBasket').classList.add('hidden');
         return;
       }
 
-      document.getElementById('cartEmptyState').classList.add('hidden');
-      document.getElementById('cartActiveState').classList.remove('hidden');
+      document.getElementById('emptyBasket').classList.add('hidden');
+      document.getElementById('filledBasket').classList.remove('hidden');
 
       let total = 0;
-      document.getElementById('cartLines').innerHTML = ids.map(id => {
-        const d = dishes.find(x => x.id === id);
-        const q = cart[id];
-        const lineSum = d.price * q;
-        total += lineSum;
+      document.getElementById('basketRows').innerHTML = ids.map(id => {
+        const d = items.find(x => x.id === id);
+        const q = basket[id];
+        const sum = d.price * q;
+        total += sum;
         return `
           <div class="bg-[#191528] border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${dishTitle(d)}</div>
-              <div class="text-xs font-extrabold text-amber-400 mt-0.5">${money(lineSum)}</div>
+              <div class="text-xs font-bold text-white truncate">${itemName(d)}</div>
+              <div class="text-xs font-extrabold accent-text mt-0.5">${fmtSum(sum)}</div>
             </div>
             <div class="flex items-center gap-2 bg-white/10 px-2 py-1 rounded-xl shrink-0">
-              <button onclick="updateQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-white/15 font-extrabold">-</button>
+              <button onclick="changeQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-white/15 font-extrabold">-</button>
               <span class="text-xs font-extrabold">${q}</span>
-              <button onclick="updateQty('${id}', 1)" class="w-6 h-6 rounded-lg violet-btn font-extrabold">+</button>
+              <button onclick="changeQty('${id}', 1)" class="w-6 h-6 rounded-lg accent-btn font-extrabold">+</button>
             </div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('cartGrandTotal').innerText = money(total);
+      document.getElementById('basketTotal').innerText = fmtSum(total);
     }
 
-    window.submitTableOrder = async () => {
-      const btn = document.getElementById('submitOrderBtn');
-      const tNum = Number(document.getElementById('orderTableInput').value) || urlTable;
-      const note = document.getElementById('orderNoteInput').value.trim();
-      const ids = Object.keys(cart).filter(id => dishes.some(d => d.id === id));
+    window.submitOrder = async () => {
+      const btn = document.getElementById('orderSendBtn');
+      const st = Number(document.getElementById('stolInput').value) || tableFromUrl;
+      const note = document.getElementById('izohInput').value.trim();
+      const ids = Object.keys(basket).filter(id => items.some(d => d.id === id));
       if (!ids.length) return;
 
       btn.disabled = true;
       btn.innerText = "Yuborilmoqda...";
 
       let total = 0;
-      const items = ids.map(id => {
-        const d = dishes.find(x => x.id === id);
-        const q = cart[id];
-        const lineTotal = d.price * q;
-        total += lineTotal;
-        return { name: d.name_uz, qty: q, total: lineTotal };
+      const orderItems = ids.map(id => {
+        const d = items.find(x => x.id === id);
+        const q = basket[id];
+        const line = d.price * q;
+        total += line;
+        return { name: d.name_uz, qty: q, total: line };
       });
 
-      const code = "STOL" + tNum + "-" + Math.floor(100 + Math.random() * 900);
+      const code = "STOL" + st + "-" + Math.floor(100 + Math.random() * 900);
 
       try {
         await addDoc(collection(db, "orders"), {
-          shopSlug: shopData.slug,
+          shopSlug: currentTenant.slug,
           orderCode: code,
-          tableNumber: tNum,
+          tableNumber: st,
           date: new Date().toLocaleString('uz-UZ'),
-          customerName: `${tNum}-stol`,
-          customerPhone: note || `${tNum}-stoldan buyurtma`,
-          orderType: `${tNum}-stol`,
+          customerName: `${st}-stol`,
+          customerPhone: note || `${st}-stoldan buyurtma`,
+          orderType: `${st}-stol`,
           addressNote: note,
           payment: "Stolda",
-          items,
+          items: orderItems,
           total,
           status: "Yangi",
           createdAt: new Date().toISOString()
         });
 
-        let tgText = `🍽 *${tNum}-STOLDAN BUYURTMA (${code})*\n🏪 ${shopData.name}\n\n`;
-        items.forEach(i => tgText += `• ${i.name} × ${i.qty} = ${money(i.total)}\n`);
-        tgText += `\n💰 *JAMI: ${money(total)}*`;
-        if (note) tgText += `\n📝 Izoh: ${note}`;
+        let msg = `🍽 *${st}-STOL BUYURTMASI (${code})*\n🏪 ${currentTenant.name}\n\n`;
+        orderItems.forEach(i => msg += `• ${i.name} × ${i.qty} = ${fmtSum(i.total)}\n`);
+        msg += `\n💰 *JAMI: ${fmtSum(total)}*`;
+        if (note) msg += `\n📝 Izoh: ${note}`;
 
-        document.getElementById('tgDirectLink').href = shopData.telegram
-          ? `https://t.me/${shopData.telegram}?text=${encodeURIComponent(tgText)}`
-          : `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(tgText)}`;
+        document.getElementById('tgSendBtn').href = currentTenant.telegram
+          ? `https://t.me/${currentTenant.telegram}?text=${encodeURIComponent(msg)}`
+          : `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(msg)}`;
 
-        document.getElementById('orderDoneSummary').innerText = `${tNum}-stol buyurtmasi (${money(total)}) adminga yuborildi.`;
-        document.getElementById('orderDoneModal').classList.remove('hidden');
+        document.getElementById('doneText').innerText = `${st}-stol buyurtmasi (${fmtSum(total)}) adminga yuborildi.`;
+        document.getElementById('doneDialog').classList.remove('hidden');
 
-        cart = {};
-        localStorage.setItem('nit_cart_' + shopSlug, JSON.stringify(cart));
-        updateBadge();
-        renderMenuList();
-        renderCartView();
-      } catch (err) {
-        alert("Xatolik: " + err.message);
+        basket = {};
+        localStorage.setItem('nit_b_' + slug, JSON.stringify(basket));
+        syncBasketBadge();
+        drawMenu();
+        drawBasket();
+      } catch (e) {
+        alert("Xatolik: " + e.message);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Buyurtmani yuborish';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Buyurtma berish';
       }
     };
 
-    window.switchPane = (name) => {
+    window.switchPane = (pane) => {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.getElementById('pane-' + name)?.classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(b => {
-        b.classList.remove('text-amber-400');
+      document.getElementById('pane-' + pane)?.classList.add('active');
+      document.querySelectorAll('.nb').forEach(b => {
+        b.classList.remove('accent-text');
         b.classList.add('text-white/50');
       });
-      const activeNav = document.getElementById('navBtn-' + name);
-      if (activeNav) {
-        activeNav.classList.remove('text-white/50');
-        activeNav.classList.add('text-amber-400');
+      const act = document.getElementById('nb-' + pane);
+      if (act) {
+        act.classList.remove('text-white/50');
+        act.classList.add('accent-text');
       }
-      if (name === 'cart') renderCartView();
+      if (pane === 'cart') drawBasket();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   </script>
