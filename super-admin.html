@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natija IT — Super Admin Design & Features Studio</title>
+  <title>Natija IT — Super Admin Code & Design Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,6 +14,10 @@
       background: #090711;
       color: #f8fafc;
       margin: 0;
+    }
+    .code-area {
+      font-family: 'JetBrains Mono', monospace;
+      tab-size: 2;
     }
     .studio-top {
       background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.25), transparent 45%),
@@ -27,8 +31,6 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(12px);
     }
-
-    /* Jonli maket uslublari */
     .prev-restaurant { background: linear-gradient(145deg, #1d1135 0%, #3b1366 55%, #831843 100%); color: #fff; }
     .prev-butcher { background: linear-gradient(145deg, #27070b 0%, #680f18 55%, #991b1b 100%); color: #fff; }
     .prev-cafe { background: linear-gradient(145deg, #1e130c 0%, #4a2915 55%, #92400e 100%); color: #fff; }
@@ -59,16 +61,16 @@
     <header class="studio-top text-white shadow-xl border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">SaaS Design & Features Studio</span>
-          <h1 class="text-xl font-extrabold mt-1.5">Natija IT — Boshqaruv va Dizayn Markazi</h1>
-          <p class="text-xs text-white/75">Kod yozmasdan dizayn uslubi va qo‘shimcha funksiyalarni boshqaring</p>
+          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">SaaS Code & Design Studio</span>
+          <h1 class="text-xl font-extrabold mt-1.5">Natija IT — Boshqaruv, Dizayn va Kod Markazi</h1>
+          <p class="text-xs text-white/75">Muassasa yaratish, dizayn va HTML/CSS kodlarni shu yerda o‘zgartirish</p>
         </div>
         <div class="flex gap-2">
           <a href="admin.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
-            Restoran Admin
+            Oddiy Admin
           </a>
           <a href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
-            Bosh sahifa
+            Mijoz Sayti
           </a>
           <button onclick="doSaLogout()" class="bg-black/30 hover:bg-black/40 px-3.5 py-2 rounded-xl text-xs font-bold">
             Chiqish
@@ -98,10 +100,8 @@
         </div>
       </div>
 
-      <!-- CHAPDA FORMA + O'NGDA JONLI DIZAYN KONSTRUKTORI -->
+      <!-- CHAPDA FORMA + O'NGDA JONLI DIZAYN KO'RINISHI -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- CHAP/MARKAZ (7 ustun) -->
         <form id="tenantCreateForm" oninput="syncLivePreview()" class="lg:col-span-7 panel-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <h2 class="sm:col-span-2 text-base font-extrabold flex items-center gap-2">
             <i class="fa-solid fa-sliders text-amber-400"></i> Yangi muassasa, dizayn va funksiyalar
@@ -165,7 +165,6 @@
             <input type="date" id="fExpire" required class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
-          <!-- QO'SHIMCHA FUNKSIYALAR VA BLOKLAR (YOQISH / O'CHIRISH) -->
           <div class="sm:col-span-2 bg-[#0d0a17] border border-white/10 rounded-2xl p-4 space-y-3">
             <div class="text-xs font-extrabold text-amber-300">Qo‘shimcha funksiyalar va bloklar (Yoqish / O‘chirish)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold text-white/85">
@@ -203,7 +202,7 @@
           </div>
         </form>
 
-        <!-- O'NG TOMON (5 ustun): JONLI DIZAYN KO'RINISHI -->
+        <!-- O'NG TOMON: JONLI DIZAYN KO'RINISHI -->
         <div class="lg:col-span-5 panel-card rounded-3xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">
@@ -262,8 +261,46 @@
             </div>
           </div>
         </div>
-
       </div>
+
+      <!-- SUPER-ADMIN ICHIDAGI JONLI KOD MUHARRIRI (MIJOZ SAYTI, ODDIY ADMIN VA SUPER-ADMIN KODLARI) -->
+      <section class="panel-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-code text-amber-400"></i> Sayt Kodlari Muharriri (Mijoz Sayti • Oddiy Admin • Super Admin)
+            </h2>
+            <p class="text-xs text-white/60 mt-0.5">
+              Shu yerda HTML/CSS kodni o‘zgartirib saqlasangiz, rasm/sahifadagi ko‘rinish va funksiyalar o‘sha kod bo‘yicha o‘zgaradi.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchCodeTarget('index')" id="ctab-index" class="ctab cta-grad text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">
+              Mijoz Sayti (index.html)
+            </button>
+            <button onclick="switchCodeTarget('admin')" id="ctab-admin" class="ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold">
+              Oddiy Admin (admin.html)
+            </button>
+            <button onclick="switchCodeTarget('super')" id="ctab-super" class="ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold">
+              Super Admin (super-admin.html)
+            </button>
+          </div>
+        </div>
+
+        <textarea id="codeEditorBox" rows="12" class="code-area w-full bg-[#07050e] border border-white/15 rounded-2xl p-4 text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="codeStatusMsg" class="text-xs text-white/55">Tanlangan fayl kodi yuklandi</span>
+          <div class="flex gap-2">
+            <button onclick="resetCodeTarget()" class="bg-white/10 hover:bg-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
+              Standart holatga qaytarish
+            </button>
+            <button onclick="saveCodeTarget()" class="cta-grad text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow-lg">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Kodni saqlash va qo‘llash
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- MUASSASALAR RO'YXATI -->
       <div id="tenantsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -327,7 +364,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
@@ -340,6 +377,85 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    const DEFAULT_SNIPPETS = {
+      index: `<!-- Mijoz sayti (index.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .hero-surface { border-bottom-left-radius: 36px; border-bottom-right-radius: 36px; }\n</style>`,
+      admin: `<!-- Oddiy admin (admin.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .top-banner { letter-spacing: 0.2px; }\n</style>`,
+      super: `<!-- Super-Admin (super-admin.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .studio-top { border-bottom-width: 2px; }\n</style>`
+    };
+
+    let activeCodeKey = 'index';
+    let savedCodeMap = { ...DEFAULT_SNIPPETS };
+
+    async function loadSavedCodes() {
+      try {
+        const snap = await getDoc(doc(db, "site_code_overrides", "global"));
+        if (snap.exists()) {
+          savedCodeMap = { ...DEFAULT_SNIPPETS, ...snap.data() };
+        }
+      } catch (_) {}
+      const localSuper = localStorage.getItem('nit_super_custom_code');
+      if (localSuper) savedCodeMap.super = localSuper;
+      document.getElementById('codeEditorBox').value = savedCodeMap[activeCodeKey] || '';
+    }
+
+    window.switchCodeTarget = (key) => {
+      activeCodeKey = key;
+      document.querySelectorAll('.ctab').forEach(b => {
+        b.className = 'ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold';
+      });
+      const activeBtn = document.getElementById('ctab-' + key);
+      if (activeBtn) activeBtn.className = 'ctab cta-grad text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow';
+      document.getElementById('codeEditorBox').value = savedCodeMap[key] || '';
+      document.getElementById('codeStatusMsg').innerText = `Tahrirlanmoqda: ${key}`;
+    };
+
+    window.saveCodeTarget = async () => {
+      const val = document.getElementById('codeEditorBox').value;
+      savedCodeMap[activeCodeKey] = val;
+      try {
+        await setDoc(doc(db, "site_code_overrides", "global"), {
+          [activeCodeKey]: val,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
+
+      if (activeCodeKey === 'super') {
+        localStorage.setItem('nit_super_custom_code', val);
+        applySuperCustomCode(val);
+      }
+      document.getElementById('codeStatusMsg').innerText = `✅ "${activeCodeKey}" kodi saqlandi va qo‘llandi!`;
+    };
+
+    window.resetCodeTarget = async () => {
+      const defVal = DEFAULT_SNIPPETS[activeCodeKey];
+      savedCodeMap[activeCodeKey] = defVal;
+      document.getElementById('codeEditorBox').value = defVal;
+      try {
+        await setDoc(doc(db, "site_code_overrides", "global"), {
+          [activeCodeKey]: defVal,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
+      if (activeCodeKey === 'super') {
+        localStorage.removeItem('nit_super_custom_code');
+      }
+      document.getElementById('codeStatusMsg').innerText = `↩ "${activeCodeKey}" standart holatga qaytdi`;
+    };
+
+    function applySuperCustomCode(rawHtml) {
+      let host = document.getElementById('superCustomInjectHost');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'superCustomInjectHost';
+        document.body.appendChild(host);
+      }
+      host.innerHTML = rawHtml || '';
+    }
+
+    loadSavedCodes().then(() => {
+      if (savedCodeMap.super) applySuperCustomCode(savedCodeMap.super);
+    });
 
     const next30 = new Date();
     next30.setDate(next30.getDate() + 30);
