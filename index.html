@@ -81,7 +81,7 @@
         Har bir mijozga <span class="accent-text">o‘ziga xos dizayn</span> va tezkor buyurtma
       </h1>
       <p class="text-sm sm:text-base text-white/75 max-w-2xl mx-auto">
-        Restoran, go‘sht do‘koni yoki kafe — Super-Admin’da o‘zgartiring, sayt darhol yangi uslubda ochiladi.
+        Restoran, go‘sht do‘koni yoki kafe — Super-Admin’da o‘zgartiring, sayt darhol yangi uslub va funksiyalar bilan ishlaydi.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a href="?shop=firdavs-kabob&table=1" class="gold-action text-gray-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl">
@@ -202,7 +202,7 @@
 
       <!-- MENYU -->
       <main id="pane-menu" class="tab-pane px-4 pt-4">
-        <div class="relative mb-3">
+        <div id="searchBoxWrap" class="relative mb-3">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-white/40 text-xs"></i>
           <input type="text" id="searchBox" oninput="drawMenu()" placeholder="Nomi bo‘yicha qidirish..." class="w-full card-surface border rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none">
         </div>
@@ -235,7 +235,7 @@
               <label class="text-xs font-bold text-white/70 block mb-1">Stol raqami</label>
               <input type="number" id="stolInput" min="1" value="1" class="w-full bg-black/30 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-extrabold accent-text">
             </div>
-            <div>
+            <div id="noteInputWrap">
               <label class="text-xs font-bold text-white/70 block mb-1">Qo‘shimcha izoh</label>
               <input type="text" id="izohInput" placeholder="Masalan: 2 kg maydalangan, tezroq..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
             </div>
@@ -367,7 +367,7 @@
       document.getElementById('cartStolLabel').innerText = `Stol #${tableFromUrl}`;
       document.getElementById('stolInput').value = tableFromUrl;
 
-      // Banner va bloklar holati
+      // Banner va qo'shimcha funksiyalar holati
       const banWrap = document.getElementById('promoBanner');
       if (t.bannerText && t.bannerText.trim()) {
         document.getElementById('promoBannerText').innerText = t.bannerText.trim();
@@ -376,9 +376,19 @@
         banWrap.classList.add('hidden');
       }
 
+      const langAllowed = t.enableLangSwitch !== false;
+      document.getElementById('langBtn').classList.toggle('hidden', !langAllowed);
+      if (!langAllowed && curLang !== 'uz') {
+        curLang = 'uz';
+        lIndex = 0;
+        document.getElementById('langBtn').innerText = 'UZ';
+      }
+
       document.getElementById('staffButtonsRow').classList.toggle('hidden', t.showStaffButtons === false);
       document.getElementById('wifiCardBtn').classList.toggle('hidden', t.showWifiCard === false);
       document.getElementById('popularSection').classList.toggle('hidden', t.showPopularBlock === false);
+      document.getElementById('searchBoxWrap').classList.toggle('hidden', t.enableSearch === false);
+      document.getElementById('noteInputWrap').classList.toggle('hidden', t.enableOrderNote === false);
 
       const net = t.wifiName || (t.wifi ? t.wifi.split('/')[0].trim() : "Guest_WiFi");
       const sec = t.wifiPass || (t.wifi && t.wifi.includes('/') ? t.wifi.split('/')[1].trim() : "Kodsiz");
@@ -421,6 +431,9 @@
 
         localStorage.setItem('nit_cs_' + s, JSON.stringify(fresh));
         applyThemeAndBrand(fresh);
+        drawCats();
+        drawMenu();
+        drawPopular();
         syncBasketBadge();
       });
 
@@ -439,6 +452,7 @@
     }
 
     window.cycleLang = () => {
+      if (currentTenant && currentTenant.enableLangSwitch === false) return;
       lIndex = (lIndex + 1) % langList.length;
       curLang = langList[lIndex];
       document.getElementById('langBtn').innerText = curLang.toUpperCase();
@@ -460,6 +474,7 @@
     }
 
     window.openWifiDialog = () => {
+      if (currentTenant && currentTenant.showWifiCard === false) return;
       document.getElementById('wifiDialog').classList.remove('hidden');
     };
 
@@ -472,7 +487,7 @@
     };
 
     window.sendStaffAlert = async (msgText) => {
-      if (!currentTenant) return;
+      if (!currentTenant || currentTenant.showStaffButtons === false) return;
       const st = Number(document.getElementById('stolInput').value) || tableFromUrl;
       await addDoc(collection(db, "orders"), {
         shopSlug: currentTenant.slug,
@@ -506,7 +521,8 @@
     };
 
     function drawMenu() {
-      const term = (document.getElementById('searchBox')?.value || '').toLowerCase();
+      const searchAllowed = currentTenant?.enableSearch !== false;
+      const term = searchAllowed ? (document.getElementById('searchBox')?.value || '').toLowerCase() : '';
       const filtered = items.filter(d => {
         const n = itemName(d).toLowerCase();
         return (activeCat === 'ALL' || d.category === activeCat) && n.includes(term);
@@ -625,7 +641,9 @@
     window.submitOrder = async () => {
       const btn = document.getElementById('orderSendBtn');
       const st = Number(document.getElementById('stolInput').value) || tableFromUrl;
-      const note = document.getElementById('izohInput').value.trim();
+      const note = currentTenant?.enableOrderNote !== false
+        ? (document.getElementById('izohInput')?.value || '').trim()
+        : '';
       const ids = Object.keys(basket).filter(id => items.some(d => d.id === id));
       if (!ids.length) return;
 
@@ -702,4 +720,4 @@
     };
   </script>
 </body>
-</html>
+</html>b
