@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FIRDAV KABOB — Admin Kabinet</title>
+  <title>Natija IT — Boshqaruv Kabineti</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,8 +67,8 @@
             <button onclick="toggleSound()" id="soundToggleBtn" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
               <i class="fa-solid fa-volume-high mr-1"></i> Ovoz: Yoqilgan (O‘g‘il bola)
             </button>
-            <button onclick="testMaleVoice()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-2 rounded-xl text-xs font-bold">
-              Ovozni tekshirish
+            <button onclick="testVoiceAlerts()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-2 rounded-xl text-xs font-bold">
+              Ovozni sinash
             </button>
             <a id="liveMenuHeaderLink" href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
               Jonli menyu
@@ -101,7 +101,7 @@
       <!-- 1. BUYURTMALAR -->
       <section id="sec-orders" class="panel-card rounded-3xl p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold">Stollardan kelgan buyurtma va chaqiruvlar</h2>
+          <h2 class="text-base font-extrabold">Stol va uydan kelgan buyurtmalar</h2>
           <span class="text-xs font-bold text-emerald-400">• Real vaqt</span>
         </div>
         <div id="ordersContainer" class="space-y-3">
@@ -130,7 +130,6 @@
 
             <input type="text" id="dUnit" placeholder="Birlik / vazn (masalan: 1 six)" class="bg-[#0d0a17] border border-white/15 rounded-xl px-4 py-3 text-xs text-white">
 
-            <!-- RASM HAVOLASI YOKI GALEREYADAN TANLASH -->
             <div class="space-y-2">
               <input type="text" id="dImg" placeholder="Rasm havolasi (https://...) yoki galereyadan tanlang" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-4 py-3 text-xs text-white">
               <div class="flex items-center gap-2">
@@ -246,14 +245,14 @@
     function pickMaleVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      const femaleHints = ["female", "woman", "girl", "zira", "samantha", "victoria", "karen", "moira", "tessa", "svetlana", "irina", "elena", "anna", "maria"];
-      const maleHints = ["male", "man", "boy", "david", "mark", "daniel", "arthur", "george", "james", "dmitry", "pavel", "maksim", "nikolay", "ivan", "alexander"];
+      const femaleWords = ["female", "woman", "girl", "zira", "samantha", "victoria", "karen", "moira", "tessa", "svetlana", "irina", "elena", "anna", "maria"];
+      const maleWords = ["male", "man", "boy", "david", "mark", "daniel", "arthur", "george", "james", "dmitry", "pavel", "maksim", "nikolay", "ivan", "alexander"];
 
-      const nonFemale = voices.filter((v) => !femaleHints.some((h) => (v.name || "").toLowerCase().includes(h)));
-      const explicitMale = nonFemale.find((v) => maleHints.some((h) => (v.name || "").toLowerCase().includes(h)));
-      if (explicitMale) return explicitMale;
-      if (nonFemale.length) return nonFemale[0];
-      return voices[0] || null;
+      const nonFemale = voices.filter((v) => !femaleWords.some((w) => (v.name || "").toLowerCase().includes(w)));
+      return nonFemale.find((v) => maleWords.some((w) => (v.name || "").toLowerCase().includes(w)))
+        || nonFemale[0]
+        || voices[0]
+        || null;
     }
 
     if ("speechSynthesis" in window) {
@@ -261,7 +260,7 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    function speakMaleOrder(phrase) {
+    function speakPhraseMale(phrase) {
       if (!soundEnabled || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
@@ -269,18 +268,25 @@
         const chosen = pickMaleVoice();
         if (chosen) {
           utter.voice = chosen;
-          utter.lang = chosen.lang || "ru-RU";
+          utter.lang = chosen.lang || "uz-UZ";
         } else {
-          utter.lang = "ru-RU";
+          utter.lang = "uz-UZ";
         }
-        utter.pitch = 0.85;
-        utter.rate = 0.98;
+        utter.pitch = 0.82;
+        utter.rate = 0.96;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
 
-    window.testMaleVoice = () => {
-      speakMaleOrder("1-stolga buyurtma");
+    function speakOrderAlert(ord) {
+      const isHome = ord.orderType === "home" || ord.isHomeOrder === true || !ord.tableNumber;
+      const phrase = isHome ? "zakaz" : `${ord.tableNumber}-stolga`;
+      speakPhraseMale(phrase);
+    }
+
+    window.testVoiceAlerts = () => {
+      speakPhraseMale("1-stolga");
+      setTimeout(() => speakPhraseMale("zakaz"), 1300);
     };
 
     window.toggleSound = () => {
@@ -389,8 +395,7 @@
         if (!firstOrdersLoad) {
           list.forEach((ord) => {
             if (!knownOrderIds.has(ord.id)) {
-              const tblNum = ord.tableNumber ? `${ord.tableNumber}-stolga` : "Stolga";
-              speakMaleOrder(`${tblNum} buyurtma`);
+              speakOrderAlert(ord);
             }
           });
         }
@@ -404,22 +409,26 @@
         }
 
         box.innerHTML = list.map((ord) => {
-          const tableText = ord.tableNumber ? `${ord.tableNumber}-stol` : (ord.orderType || "Stol");
+          const isHome = ord.orderType === "home" || ord.isHomeOrder === true || !ord.tableNumber;
+          const badgeLabel = isHome ? "Uydan zakaz" : `${ord.tableNumber}-stol`;
           const itemsLine = formatOrderSummary(ord.items);
           const totalSum = Number(ord.total || 0).toLocaleString("uz-UZ");
           const status = ord.status || "Yangi";
           const isNew = status === "Yangi";
+          const addrInfo = isHome
+            ? `Manzil: <b class="text-sky-300">${ord.deliveryAddress || "-"}</b> • Tel: <b class="text-white">${ord.customerPhone || "-"}</b>`
+            : `Stol: <b class="text-amber-300">${badgeLabel}</b>`;
 
           return `
             <div class="bg-[#0d0a17] border ${isNew ? "border-amber-400/50" : "border-white/10"} rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-1 min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="bg-amber-400 text-gray-950 text-xs font-extrabold px-2.5 py-0.5 rounded-lg">${tableText}</span>
+                  <span class="${isHome ? "bg-sky-400" : "bg-amber-400"} text-gray-950 text-xs font-extrabold px-2.5 py-0.5 rounded-lg">${badgeLabel}</span>
                   <span class="text-sm font-extrabold text-white">${itemsLine}</span>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isNew ? "bg-amber-400/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300"}">${status}</span>
                 </div>
                 <div class="text-xs text-white/65">
-                  Qaysi stolga: <b class="text-amber-300">${tableText}</b> • Buyurtma: <b class="text-white">${itemsLine}</b>
+                  ${addrInfo} • Buyurtma: <b class="text-white">${itemsLine}</b>
                 </div>
                 <div class="text-xs text-white/55">
                   Summa: <b class="text-emerald-400">${totalSum} so'm</b> • ${ord.date || ""}
@@ -430,7 +439,7 @@
                 <button onclick="acceptOrder('${ord.id}')" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 px-3.5 py-2 rounded-xl text-xs font-extrabold">
                   ✓ Qabul qilindi
                 </button>
-                ${ord.tableNumber ? `<button onclick="freeTableByNum('${ord.tableNumber}')" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 px-3 py-2 rounded-xl text-xs font-bold">Stolni bo‘shatish</button>` : ""}
+                ${!isHome && ord.tableNumber ? `<button onclick="freeTableByNum('${ord.tableNumber}')" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 px-3 py-2 rounded-xl text-xs font-bold">Stolni bo‘shatish</button>` : ""}
                 <button onclick="removeOrder('${ord.id}')" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">
                   <i class="fa-solid fa-trash"></i>
                 </button>
