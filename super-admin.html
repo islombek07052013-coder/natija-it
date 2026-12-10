@@ -278,118 +278,86 @@
     let activeShopSlug = "";
 
     function buildStarterHtmlForShop(shop) {
-      const palette = {
+      const paletteMap = {
         restaurant: { bg1: "#1d1135", bg2: "#3b1366", bg3: "#831843", accent: "#fbbf24", btn: "linear-gradient(135deg,#7c3aed,#db2777)" },
         butcher:    { bg1: "#27070b", bg2: "#680f18", bg3: "#991b1b", accent: "#f59e0b", btn: "linear-gradient(135deg,#dc2626,#d97706)" },
         cafe:       { bg1: "#1e130c", bg2: "#4a2915", bg3: "#92400e", accent: "#fde68a", btn: "linear-gradient(135deg,#d97706,#b45309)" },
         light:      { bg1: "#312e81", bg2: "#6d28d9", bg3: "#db2777", accent: "#fde047", btn: "linear-gradient(135deg,#4f46e5,#ec4899)" }
-      }[shop.theme || "restaurant"];
+      };
+      const pal = paletteMap[shop.theme || "restaurant"] || paletteMap.restaurant;
+      const safeName = (shop.name || "Muassasa").replace(/</g, "&lt;");
+      const safeSub = (shop.subtitle || "Tezkor xizmat va buyurtma").replace(/</g, "&lt;");
+      const safeWifi = (shop.wifi || "Guest_WiFi / Kodsiz").replace(/</g, "&lt;");
+      const bannerHtml = shop.bannerText
+        ? `<div style="margin-top:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;color:${pal.accent}">✨ ${shop.bannerText.replace(/</g, "&lt;")}</div>`
+        : "";
 
-      return `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${shop.name} — Jonli Menyu</title>
-  <script src="https://cdn.tailwindcss.com"><\/script>
-  <style>
-    body { background: #0b0914; color: #fff; font-family: sans-serif; margin: 0; }
-    .hero-box { background: linear-gradient(145deg, ${palette.bg1} 0\%,${palette.bg2} 55%, ${palette.bg3} 100\%); } .main-btn { background:${palette.btn}; }
-    .gold-txt { color: ${palette.accent}; }
-  </style>
-</head>
-<body>
-  <div class="max-w-[430px] mx-auto min-h-screen bg-[#131020] pb-20">
-    <header class="hero-box p-5 rounded-b-3xl shadow-xl">
-      <div class="flex justify-between items-center text-xs font-bold mb-3">
-        <span class="bg-black/30 px-3 py-1 rounded-xl">★ 5.0 • 09:00 - 23:00</span>
-        <span class="bg-amber-400 text-black px-3 py-1 rounded-xl font-extrabold" id="tblBadge">Stol #1</span>
-      </div>
-      <h1 class="text-2xl font-extrabold">${shop.name}</h1>
-      <p class="text-xs text-white/80 mt-1">${shop.subtitle || "Tezkor xizmat va buyurtma"}</p>
-      ${shop.bannerText ? `<div class="mt-3 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold gold-txt">✨ ${shop.bannerText}</div>` : ""}
-    </header>
-
-    <main class="p-4 space-y-4">
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex justify-between items-center">
-        <div>
-          <div class="text-[10px] text-sky-400 font-bold uppercase">Wi-Fi tarmoq</div>
-          <div class="text-sm font-extrabold">${shop.wifi || "Guest_WiFi / Kodsiz"}</div>
-        </div>
-        <span class="bg-sky-500/20 text-sky-300 text-xs font-bold px-3 py-1.5 rounded-xl">Ulanish</span>
-      </div>
-
-      <h2 class="text-sm font-extrabold gold-txt">🔥 Menyu ro‘yxati</h2>
-      <div id="liveDishesList" class="space-y-3 text-xs text-white/70">Taomlar yuklanmoqda...</div>
-    </main>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const app = initializeApp({
-      apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
-      authDomain: "natija-it.firebaseapp.com",
-      projectId: "natija-it",
-      storageBucket: "natija-it.firebasestorage.app",
-      messagingSenderId: "629130454981",
-      appId: "1:629130454981:web:b8b0b5f2ea326697414dac"
-    });
-    const db = getFirestore(app);
-    const qs = new URLSearchParams(location.search);
-    const tableNum = Number(qs.get("table")) || 1;
-    document.getElementById("tblBadge").innerText = "Stol #" + tableNum;
-
-    onSnapshot(query(collection(db, "dishes"), where("shopSlug", "==", "${shop.slug}")), (snap) => {
-      const box = document.getElementById("liveDishesList");
-      const arr = [];
-      snap.forEach(d => { if (d.data().available !== false) arr.push({ id: d.id, ...d.data() }); });
-      if (!arr.length) {
-        box.innerHTML = '<div class="p-4 rounded-2xl bg-white/5 text-center">Admin paneldan taom/mahsulot qo‘shing</div>';
-        return;
-      }
-      box.innerHTML = arr.map(item => \`
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="\${item.img}" class="w-16 h-16 rounded-xl object-cover bg-white/10 shrink-0">
-            <div class="min-w-0">
-              <div class="font-bold text-sm text-white truncate">\${item.name_uz}</div>
-              <div class="gold-txt font-extrabold text-xs mt-1">\${Number(item.price).toLocaleString()} so'm</div>
-            </div>
-          </div>
-          <button onclick="quickOrder('\${item.name_uz.replace(/'/g, "")}', \${item.price})" class="main-btn text-white px-3.5 py-2 rounded-xl font-extrabold text-xs shrink-0">
-            Buyurtma
-          </button>
-        </div>
-      \`).join("");
-    });
-
-    window.quickOrder = async (dishName, price) => {
-      await addDoc(collection(db, "orders"), {
-        shopSlug: "${shop.slug}",
-        orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900),
-        tableNumber: tableNum,
-        date: new Date().toLocaleString("uz-UZ"),
-        customerName: tableNum + "-stol",
-        customerPhone: tableNum + "-stoldan buyurtma",
-        orderType: tableNum + "-stol",
-        payment: "Stolda",
-        items: [{ name: dishName, qty: 1, total: price }],
-        total: price,
-        status: "Yangi",
-        createdAt: new Date().toISOString()
-      });
-      alert("✅ " + dishName + " (" + tableNum + "-stol) adminga yuborildi!");
-    };
-  <\/script>
-</body>
-</html>`;
+      return [
+        "<!DOCTYPE html>",
+        '<html lang="uz">',
+        "<head>",
+        '  <meta charset="UTF-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        `  <title>${safeName} — Jonli Menyu</title>`,
+        "  <style>",
+        "    * { box-sizing: border-box; }",
+        "    body { margin: 0; font-family: sans-serif; background: #0b0914; color: #fff; }",
+        "    .wrap { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #131020; padding-bottom: 32px; }",
+        `    .hero { background: linear-gradient(145deg, ${pal.bg1} 0%, ${pal.bg2} 55%, ${pal.bg3} 100%); padding: 20px; border-radius: 0 0 28px 28px; }`,
+        "    .top-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 12px; }",
+        `    .stol { background: ${pal.accent}; color: #111; padding: 4px 10px; border-radius: 10px; font-weight: 800; }`,
+        "    h1 { margin: 0; font-size: 22px; font-weight: 800; }",
+        "    .sub { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.8); }",
+        "    .content { padding: 16px; }",
+        "    .wifi-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }",
+        `    .sec-title { font-size: 13px; font-weight: 800; color: ${pal.accent}; margin-bottom: 10px; }`,
+        "    .dish-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }",
+        "    .dish-img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,0.1); }",
+        `    .btn-ord { background: ${pal.btn}; color: #fff; border: 0; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }`,
+        "  </style>",
+        "</head>",
+        "<body>",
+        '  <div class="wrap">',
+        '    <header class="hero">',
+        '      <div class="top-row"><span>★ 5.0 • 09:00 - 23:00</span><span class="stol" id="tblBadge">Stol #1</span></div>',
+        `      <h1>${safeName}</h1>`,
+        `      <p class="sub">${safeSub}</p>`,
+        `      ${bannerHtml}`,
+        "    </header>",
+        '    <main class="content">',
+        `      <div class="wifi-box"><div><div style="font-size:10px;color:#38bdf8;font-weight:800">WI-FI</div><div style="font-size:13px;font-weight:700">${safeWifi}</div></div><span style="font-size:11px;color:#7dd3fc;font-weight:700">Ulanish</span></div>`,
+        '      <div class="sec-title">🔥 Menyu ro‘yxati</div>',
+        '      <div id="liveDishesList" style="font-size:12px;color:rgba(255,255,255,0.7)">Taomlar yuklanmoqda...</div>',
+        "    </main>",
+        "  </div>",
+        '  <script type="module">',
+        '    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";',
+        '    import { getFirestore, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";',
+        '    const app = initializeApp({ apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8", authDomain: "natija-it.firebaseapp.com", projectId: "natija-it", storageBucket: "natija-it.firebasestorage.app", messagingSenderId: "629130454981", appId: "1:629130454981:web:b8b0b5f2ea326697414dac" });',
+        "    const db = getFirestore(app);",
+        "    const tableNum = Number(new URLSearchParams(location.search).get('table')) || 1;",
+        "    document.getElementById('tblBadge').innerText = 'Stol #' + tableNum;",
+        `    onSnapshot(query(collection(db, "dishes"), where("shopSlug", "==", "${shop.slug}")), (snap) => {`,
+        "      const arr = [];",
+        "      snap.forEach(d => { if (d.data().available !== false) arr.push(d.data()); });",
+        '      const box = document.getElementById("liveDishesList");',
+        '      if (!arr.length) { box.innerHTML = "<div style=\\"padding:14px;text-align:center;opacity:0.7\\">Admin paneldan taom qo‘shing</div>"; return; }',
+        "      box.innerHTML = arr.map(it => '<div class=\"dish-card\"><div style=\"display:flex;align-items:center;gap:10px;min-width:0\"><img class=\"dish-img\" src=\"' + (it.img || '') + '\"><div style=\"min-width:0\"><div style=\"font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">' + it.name_uz + '</div><div style=\"font-size:12px;font-weight:800;margin-top:3px\">' + Number(it.price).toLocaleString() + ' so\'m</div></div></div><button class=\"btn-ord\" onclick=\"sendQuick(\'' + String(it.name_uz).replace(/'/g, '') + '\',' + Number(it.price) + ')\">Buyurtma</button></div>').join('');",
+        "    });",
+        "    window.sendQuick = async (name, price) => {",
+        `      await addDoc(collection(db, "orders"), { shopSlug: "${shop.slug}", orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900), tableNumber: tableNum, date: new Date().toLocaleString("uz-UZ"), customerName: tableNum + "-stol", customerPhone: tableNum + "-stoldan buyurtma", orderType: tableNum + "-stol", payment: "Stolda", items: [{ name, qty: 1, total: price }], total: price, status: "Yangi", createdAt: new Date().toISOString() });`,
+        '      alert("✅ Buyurtma yuborildi: " + name);',
+        "    };",
+        "  </" + "script>",
+        "</body>",
+        "</html>"
+      ].join("\n");
     }
 
     document.getElementById('tenantCreateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const slug = document.getElementById('fSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      if (!slug) return alert("Slug kiriting!");
       const theme = document.getElementById('fTheme').value;
       const planCode = document.getElementById('fPlan').value;
       const wifiRaw = document.getElementById('fWifi').value.trim() || "Guest_WiFi / Kodsiz";
@@ -417,20 +385,34 @@
       const generatedHtml = buildStarterHtmlForShop(newShopObj);
       newShopObj.customHtml = generatedHtml;
 
-      await setDoc(doc(db, "restaurants", slug), newShopObj);
+      try {
+        await setDoc(doc(db, "restaurants", slug), newShopObj);
+        allShopsMap[slug] = newShopObj;
+        activeShopSlug = slug;
 
-      activeShopSlug = slug;
-      document.getElementById('shopHtmlEditor').value = generatedHtml;
-      document.getElementById('shopCodeStatus').innerText = `✅ "${title}" (${slug}) yaratildi va kodi ochildi!`;
+        const sel = document.getElementById('codeShopSelect');
+        if (![...sel.options].some(o => o.value === slug)) {
+          const opt = document.createElement('option');
+          opt.value = slug;
+          opt.textContent = `${title} (${slug})`;
+          sel.appendChild(opt);
+        }
+        sel.value = slug;
 
-      const base = window.location.href.replace('super-admin.html', 'index.html');
-      document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
-      document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
+        document.getElementById('shopHtmlEditor').value = generatedHtml;
+        document.getElementById('shopCodeStatus').innerText = `✅ "${title}" (${slug}) yaratildi va uning kodi ochildi!`;
 
-      document.getElementById('tenantCreateForm').reset();
-      document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
-      syncLivePreview();
-      document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
+        const base = window.location.href.replace('super-admin.html', 'index.html');
+        document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
+        document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
+
+        document.getElementById('tenantCreateForm').reset();
+        document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
+        syncLivePreview();
+        document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        alert("Saqlashda xatolik: " + err.message);
+      }
     });
 
     onSnapshot(collection(db, "restaurants"), (snap) => {
@@ -470,7 +452,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold bg-white/10 text-amber-300 px-2.5 py-0.5 rounded-full">
-                ${(s.theme \vert{}\vert{} 'restaurant').toUpperCase()} •${(s.planCode || 'pro').toUpperCase()}
+                ${(s.theme || 'restaurant').toUpperCase()} • ${(s.planCode || 'pro').toUpperCase()}
               </span>
               <h3 class="font-extrabold text-base mt-1">${s.name}</h3>
               <p class="text-xs text-white/55">Slug: <code>${s.slug}</code></p>
@@ -481,8 +463,8 @@
           </div>
 
           <div class="bg-[#0d0a17] rounded-xl p-3 text-xs space-y-1 text-white/75">
-            <div>Login: <b>${s.login}</b> \vert{} Parol: <b>${s.password}</b></div>
-            <div>Wi-Fi: <b>${s.wifi \vert{}\vert{} '-'}</b> \vert{} Muddat: <b>${s.expireDate || '-'}</b></div>
+            <div>Login: <b>${s.login || '-'}</b> | Parol: <b>${s.password || '-'}</b></div>
+            <div>Wi-Fi: <b>${s.wifi || '-'}</b> | Muddat: <b>${s.expireDate || '-'}</b></div>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -493,7 +475,7 @@
               Jonli menyu
             </a>
             <button onclick="add30d('${s.slug}')" class="bg-emerald-500/20 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold">+30 kun</button>
-            <button onclick="flipActiveTenant('${s.slug}',${s.active})" class="bg-white/10 text-white px-3 py-2 rounded-xl text-xs font-bold">
+            <button onclick="flipActiveTenant('${s.slug}', ${s.active})" class="bg-white/10 text-white px-3 py-2 rounded-xl text-xs font-bold">
               ${s.active ? 'Bloklash' : 'Yoqish'}
             </button>
             <button onclick="removeTenant('${s.slug}')" class="bg-rose-500/20 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">
@@ -540,6 +522,7 @@
         customHtml: newHtml,
         codeUpdatedAt: new Date().toISOString()
       });
+      if (allShopsMap[activeShopSlug]) allShopsMap[activeShopSlug].customHtml = newHtml;
       document.getElementById('shopCodeStatus').innerText = `✅ Saqlandi! "${activeShopSlug}" jonli menyusi yangi kod bilan ishlaydi.`;
       alert("✅ Kod saqlandi! Endi jonli menyu shu yangi kod bilan ochiladi.");
     };
