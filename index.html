@@ -22,23 +22,19 @@
     .foodee-purple {
       background: linear-gradient(135deg, #6d28d9 0%, #7e22ce 100%);
     }
-    .foodee-pink {
-      background: linear-gradient(135deg, #db2777 0%, #c026d3 100%);
-    }
     .hide-sb::-webkit-scrollbar { display: none; }
     .hide-sb { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <!-- AGAR ?shop=... KIRITILMAGAN BO'LSA LANDING -->
   <div id="landingBox" class="hidden min-h-screen foodee-grad text-white px-4 py-12 flex items-center justify-center">
     <div class="max-w-xl mx-auto text-center space-y-5">
       <div class="inline-flex items-center gap-2 bg-white/15 px-4 py-1.5 rounded-full text-xs font-extrabold">
         <i class="fa-solid fa-crown text-amber-300"></i> NATIJA IT • SMART QR MENU SaaS
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-        Har bir restoran uchun alohida jonli menyu va kod boshqaruvi
+        Har bir restoran uchun alohida jonli menyu va stol QR tizimi
       </h1>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a href="?shop=firdav-kabob&table=1" class="bg-white text-purple-900 font-extrabold px-6 py-3 rounded-2xl text-sm shadow-lg">
@@ -54,7 +50,6 @@
     </div>
   </div>
 
-  <!-- BLOKLANGAN YOKI TOPILMAGAN -->
   <div id="blockedBox" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-purple-100 max-w-sm w-full rounded-3xl p-7 text-center space-y-3 shadow-xl">
       <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
@@ -66,7 +61,6 @@
     </div>
   </div>
 
-  <!-- STANDART FOODEE USLUBIDAGI ILOVA (MAXSUS KOD SAQLANMAGAN BO'LSA) -->
   <div id="appShell" class="hidden max-w-[430px] mx-auto min-h-screen bg-[#f9f8fc] shadow-2xl pb-24 relative">
     <header class="foodee-grad text-white px-4 pt-3.5 pb-4 shadow-md">
       <div class="flex items-center justify-between gap-2 mb-3.5">
@@ -157,7 +151,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, collection, query, where, onSnapshot, addDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
@@ -171,7 +165,7 @@
 
     const qs = new URLSearchParams(window.location.search);
     const slug = qs.get("shop");
-    const tableNum = Number(qs.get("table")) || 1;
+    const tableCode = qs.get("table") || "1";
 
     let currentLang = "uz";
     let dishes = [];
@@ -180,9 +174,9 @@
     let appliedHash = "";
 
     const DICT = {
-      uz: { table: "Stol #" + tableNum, waiter: "Ofitsiant", bill: "Hisob", catTitle: "Kategoriyalar", allDishes: "Barcha taomlar", allCat: "Barchasi", add: "+ Qo‘shish", cartHeading: "Savatcha", cartEmpty: "Savatcha bo‘sh", cartTotal: "Jami:", checkout: "Buyurtma berish", currency: "so'm", bnavHome: "Asosiy", bnavMenu: "Menyu", bnavCart: "Savatcha", sent: "Yuborildi!" },
-      ru: { table: "Стол #" + tableNum, waiter: "Официант", bill: "Счёт", catTitle: "Категории", allDishes: "Все блюда", allCat: "Все", add: "+ Добавить", cartHeading: "Корзина", cartEmpty: "Корзина пуста", cartTotal: "Итого:", checkout: "Оформить заказ", currency: "сум", bnavHome: "Главная", bnavMenu: "Меню", bnavCart: "Корзина", sent: "Отправлено!" },
-      en: { table: "Table #" + tableNum, waiter: "Waiter", bill: "Bill", catTitle: "Categories", allDishes: "All dishes", allCat: "All", add: "+ Add", cartHeading: "Cart", cartEmpty: "Cart is empty", cartTotal: "Total:", checkout: "Place order", currency: "UZS", bnavHome: "Home", bnavMenu: "Menu", bnavCart: "Cart", sent: "Sent!" }
+      uz: { table: "Stol #" + tableCode, waiter: "Ofitsiant", bill: "Hisob", catTitle: "Kategoriyalar", allDishes: "Barcha taomlar", allCat: "Barchasi", add: "+ Qo‘shish", cartHeading: "Savatcha", cartEmpty: "Savatcha bo‘sh", cartTotal: "Jami:", checkout: "Buyurtma berish", currency: "so'm", bnavHome: "Asosiy", bnavMenu: "Menyu", bnavCart: "Savatcha", sent: "Yuborildi!" },
+      ru: { table: "Стол #" + tableCode, waiter: "Официант", bill: "Счёт", catTitle: "Категории", allDishes: "Все блюда", allCat: "Все", add: "+ Добавить", cartHeading: "Корзина", cartEmpty: "Корзина пуста", cartTotal: "Итого:", checkout: "Оформить заказ", currency: "сум", bnavHome: "Главная", bnavMenu: "Меню", bnavCart: "Корзина", sent: "Отправлено!" },
+      en: { table: "Table #" + tableCode, waiter: "Waiter", bill: "Bill", catTitle: "Categories", allDishes: "All dishes", allCat: "All", add: "+ Add", cartHeading: "Cart", cartEmpty: "Cart is empty", cartTotal: "Total:", checkout: "Place order", currency: "UZS", bnavHome: "Home", bnavMenu: "Menu", bnavCart: "Cart", sent: "Sent!" }
     };
     const tr = (k) => DICT[currentLang]?.[k] || DICT.uz[k] || k;
     const fmt = (n) => Number(n || 0).toLocaleString("uz-UZ").replace(/,/g, " ") + " " + tr("currency");
@@ -336,10 +330,10 @@
     window.callStaff = async (kind) => {
       const msg = kind === "bill" ? tr("bill") : tr("waiter");
       await addDoc(collection(db, "orders"), {
-        shopSlug: slug, orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900),
-        tableNumber: tableNum, date: new Date().toLocaleString("uz-UZ"),
-        customerName: tableNum + "-stol", customerPhone: msg, orderType: tableNum + "-stol",
-        payment: "-", items: [{ name: tableNum + "-stol: " + msg, qty: 1, total: 0 }],
+        shopSlug: slug, orderCode: "STOL" + tableCode + "-" + Math.floor(100 + Math.random() * 900),
+        tableNumber: tableCode, date: new Date().toLocaleString("uz-UZ"),
+        customerName: tableCode + "-stol", customerPhone: msg, orderType: tableCode + "-stol",
+        payment: "-", items: [{ name: tableCode + "-stol: " + msg, qty: 1, total: 0 }],
         total: 0, status: "Yangi", createdAt: new Date().toISOString()
       });
       alert("✅ " + tr("table") + ": " + msg + " — " + tr("sent"));
@@ -356,12 +350,18 @@
         return { name: d.name_uz, qty: cart[id], total: line };
       });
       await addDoc(collection(db, "orders"), {
-        shopSlug: slug, orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900),
-        tableNumber: tableNum, date: new Date().toLocaleString("uz-UZ"),
-        customerName: tableNum + "-stol", customerPhone: tableNum + "-stoldan buyurtma",
-        orderType: tableNum + "-stol", payment: "Stolda", items, total: sum,
+        shopSlug: slug, orderCode: "STOL" + tableCode + "-" + Math.floor(100 + Math.random() * 900),
+        tableNumber: tableCode, date: new Date().toLocaleString("uz-UZ"),
+        customerName: tableCode + "-stol", customerPhone: tableCode + "-stoldan buyurtma",
+        orderType: tableCode + "-stol", payment: "Stolda", items, total: sum,
         status: "Yangi", createdAt: new Date().toISOString()
       });
+      try {
+        await updateDoc(doc(db, "tables", slug + "__" + tableCode), {
+          status: "occupied",
+          updatedAt: new Date().toISOString()
+        });
+      } catch (_) {}
       cart = {};
       document.getElementById("cartCountBadge").classList.add("hidden");
       paintAll();
