@@ -31,10 +31,6 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(12px);
     }
-    .prev-restaurant { background: linear-gradient(145deg, #1d1135 0%, #3b1366 55%, #831843 100%); color: #fff; }
-    .prev-butcher { background: linear-gradient(145deg, #27070b 0%, #680f18 55%, #991b1b 100%); color: #fff; }
-    .prev-cafe { background: linear-gradient(145deg, #1e130c 0%, #4a2915 55%, #92400e 100%); color: #fff; }
-    .prev-light { background: linear-gradient(145deg, #312e81 0%, #6d28d9 55%, #db2777 100%); color: #fff; }
   </style>
 </head>
 <body class="min-h-screen">
@@ -61,15 +57,15 @@
     <header class="studio-top text-white shadow-xl border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">SaaS Multi-Tenant Code Studio</span>
+          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">Foodee + Multi-Tenant Code Studio</span>
           <h1 class="text-xl font-extrabold mt-1.5">Natija IT — Boshqaruv va Har Bir Restoran Kodi</h1>
-          <p class="text-xs text-white/75">Yangi restoran oching — uning HTML/CSS kodi shu yerda ochiladi, o‘zgartirsangiz jonli menyuda yangilanadi</p>
+          <p class="text-xs text-white/75">Yangi restoran oching — uning Foodee + Xarita + Profil + 3 tilli kodi darhol ochiladi</p>
         </div>
         <div class="flex gap-2">
           <a href="admin.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
             Restoran Admin
           </a>
-          <a id="topLiveMenuBtn" href="index.html?shop=firdavs-kabob&table=1" target="_blank" class="bg-amber-400 text-gray-950 px-3.5 py-2 rounded-xl text-xs font-extrabold">
+          <a id="topLiveMenuBtn" href="index.html?shop=firdav-kabob&table=1" target="_blank" class="bg-amber-400 text-gray-950 px-3.5 py-2 rounded-xl text-xs font-extrabold">
             Jonli Menyuni Ochish
           </a>
           <button onclick="doSaLogout()" class="bg-black/30 hover:bg-black/40 px-3.5 py-2 rounded-xl text-xs font-bold">
@@ -100,119 +96,50 @@
         </div>
       </div>
 
-      <!-- CHAPDA YANGI RESTORAN + O'NGDA JONLI KO'RINISH -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <form id="tenantCreateForm" oninput="syncLivePreview()" class="lg:col-span-7 panel-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <h2 class="sm:col-span-2 text-base font-extrabold flex items-center gap-2">
-            <i class="fa-solid fa-plus-circle text-amber-400"></i> Yangi restoran / muassasa ochish
-          </h2>
+      <!-- YANGI RESTORAN OCHISH -->
+      <form id="tenantCreateForm" class="panel-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <h2 class="sm:col-span-3 text-base font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle text-amber-400"></i> Yangi restoran / muassasa ochish
+        </h2>
 
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Muassasa nomi *</label>
-            <input type="text" id="fTitle" required oninput="makeSlugFromTitle(); syncLivePreview();" placeholder="Masalan: Rayhon Kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Manzil kodi (Slug) *</label>
-            <input type="text" id="fSlug" required placeholder="rayhon-kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Dizayn uslubi *</label>
-            <select id="fTheme" onchange="syncLivePreview()" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-              <option value="restaurant">🍽 Restoran (Binafsha + Oltin)</option>
-              <option value="butcher">🥩 Go‘sht do‘koni (Bordo + Oltin)</option>
-              <option value="cafe">☕ Kafe (Espresso + Krem)</option>
-              <option value="light">✨ Yorug‘ Zamonaviy (Indigo + Pushti)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Qisqa shior</label>
-            <input type="text" id="fTagline" placeholder="Issiq kaboblar va tezkor buyurtma" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Aksiya / Banner yozuvi</label>
-            <input type="text" id="fBanner" placeholder="Bugun 10% chegirma" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Wi-Fi nomi va paroli</label>
-            <input type="text" id="fWifi" placeholder="Guest_WiFi / Kodsiz" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Admin Login *</label>
-            <input type="text" id="fLogin" required placeholder="rayhon" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Admin Parol *</label>
-            <input type="text" id="fPass" required placeholder="12345" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Tarif</label>
-            <select id="fPlan" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-              <option value="pro">Pro (299 000 so'm/oy)</option>
-              <option value="start">Start (149 000 so'm/oy)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-white/65 block mb-1">Obuna tugash sanasi *</label>
-            <input type="date" id="fExpire" required class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-          </div>
-
-          <div class="sm:col-span-2 flex justify-end pt-1">
-            <button type="submit" class="w-full sm:w-auto cta-grad text-white px-8 py-3 rounded-xl font-extrabold text-sm shadow-lg">
-              Restoranni yaratish va kodini ochish
-            </button>
-          </div>
-        </form>
-
-        <!-- O'NG TOMON: JONLI KO'RINISH -->
-        <div class="lg:col-span-5 panel-card rounded-3xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">
-              <i class="fa-solid fa-eye mr-1"></i> Jonli ko‘rinish
-            </span>
-            <span id="prevStyleTag" class="text-[11px] bg-white/10 px-2.5 py-0.5 rounded-full font-bold">RESTAURANT</span>
-          </div>
-
-          <div class="max-w-[330px] mx-auto rounded-[28px] overflow-hidden border border-white/15 bg-[#120f1d] shadow-2xl">
-            <div id="prevHeader" class="prev-restaurant p-4 space-y-3">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span class="bg-black/25 px-2.5 py-1 rounded-lg">★ 5.0 • 09:00-23:00</span>
-                <span class="bg-amber-400 text-gray-950 px-2.5 py-1 rounded-lg font-extrabold">Stol #1</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <div id="prevAvatar" class="w-12 h-12 rounded-2xl bg-black/30 border border-white/20 flex items-center justify-center font-extrabold text-base text-amber-300 shrink-0">
-                  RK
-                </div>
-                <div class="min-w-0">
-                  <div id="prevName" class="font-extrabold text-base truncate">Rayhon Kabob</div>
-                  <div id="prevTag" class="text-[11px] text-white/80 truncate">Issiq kaboblar va tezkor buyurtma</div>
-                </div>
-              </div>
-              <div id="prevBannerBox" class="hidden bg-black/25 border border-white/15 rounded-xl px-3 py-1.5 text-[11px] font-bold text-amber-200 truncate"></div>
-            </div>
-            <div class="p-3.5 space-y-2.5 text-xs">
-              <div class="bg-white/10 rounded-xl p-3 font-extrabold flex items-center justify-between">
-                <span>Menyu va Buyurtma</span>
-                <span>→</span>
-              </div>
-              <div class="bg-sky-500/10 border border-sky-400/20 rounded-xl p-2.5 flex items-center justify-between">
-                <span class="text-[11px] font-bold text-sky-300 truncate" id="prevWifiText">Guest_WiFi / Kodsiz</span>
-                <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded-md font-bold">Ulanish</span>
-              </div>
-            </div>
-          </div>
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Muassasa nomi *</label>
+          <input type="text" id="fTitle" required oninput="makeSlugFromTitle()" placeholder="Masalan: Rayhon Kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
         </div>
-      </div>
 
-      <!-- HAR BIR RESTORANNING SHAXSIY HTML/CSS KODI MUHARRIRI -->
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Manzil kodi (Slug) *</label>
+          <input type="text" id="fSlug" required placeholder="rayhon-kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Qisqa shior</label>
+          <input type="text" id="fTagline" placeholder="Cho‘g‘da pishgan sara kaboblar" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Admin Login *</label>
+          <input type="text" id="fLogin" required placeholder="rayhon" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Admin Parol *</label>
+          <input type="text" id="fPass" required placeholder="12345" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-white/65 block mb-1">Obuna tugash sanasi *</label>
+          <input type="date" id="fExpire" required class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        </div>
+
+        <div class="sm:col-span-3 flex justify-end pt-1">
+          <button type="submit" class="w-full sm:w-auto cta-grad text-white px-8 py-3 rounded-xl font-extrabold text-sm shadow-lg">
+            Restoranni yaratish va Foodee kodini ochish
+          </button>
+        </div>
+      </form>
+
+      <!-- TANLANGAN RESTORAN HTML / CSS KODI MUHARRIRI -->
       <section class="panel-card rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -220,7 +147,7 @@
               <i class="fa-solid fa-code text-amber-400"></i> Tanlangan Restoran HTML / CSS Kodi
             </h2>
             <p class="text-xs text-white/60 mt-0.5">
-              Yangi restoran ochganingizda shu yerda uning o‘z kodi ko‘rinadi. Kodni o‘zgartirib saqlasangiz, jonli menyu darhol o‘sha kod bilan ishlaydi.
+              Har bir restoranning o‘z kodi shu yerda saqlanadi. O‘zgartirib saqlasangiz, jonli menyu darhol yangilanadi.
             </p>
           </div>
 
@@ -234,13 +161,13 @@
           </div>
         </div>
 
-        <textarea id="shopHtmlEditor" rows="18" class="code-area w-full bg-[#07050e] border border-white/15 rounded-2xl p-4 text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-amber-400" placeholder="Yangi restoran oching yoki ro'yxatdan tanlang — uning HTML/CSS kodi shu yerda ko'rinadi..."></textarea>
+        <textarea id="shopHtmlEditor" rows="18" class="code-area w-full bg-[#07050e] border border-white/15 rounded-2xl p-4 text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-amber-400" placeholder="Restoran tanlang yoki yangi restoran oching..."></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <span id="shopCodeStatus" class="text-xs text-white/60">Restoran tanlanmagan</span>
           <div class="flex gap-2">
-            <button onclick="regenerateShopDefaultCode()" class="bg-white/10 hover:bg-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
-              Shablon kodini qayta yaratish
+            <button onclick="regenerateFoodeeTemplate()" class="bg-white/10 hover:bg-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
+              Foodee + Xarita + Profil shablonini yaratish
             </button>
             <button onclick="saveShopCustomCode()" class="cta-grad text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow-lg">
               <i class="fa-solid fa-floppy-disk mr-1"></i> Kodni saqlash va jonli menyuga qo‘llash
@@ -258,279 +185,335 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
+    const app = initializeApp({
       apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
       authDomain: "natija-it.firebaseapp.com",
       projectId: "natija-it",
       storageBucket: "natija-it.firebasestorage.app",
       messagingSenderId: "629130454981",
       appId: "1:629130454981:web:b8b0b5f2ea326697414dac"
-    };
-
-    const app = initializeApp(firebaseConfig);
+    });
     const db = getFirestore(app);
 
     const next30 = new Date();
     next30.setDate(next30.getDate() + 30);
-    document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
+    document.getElementById("fExpire").value = next30.toISOString().split("T")[0];
 
     let allShopsMap = {};
     let activeShopSlug = "";
 
-    function buildStarterHtmlForShop(shop) {
-      const paletteMap = {
-        restaurant: { bg1: "#1d1135", bg2: "#3b1366", bg3: "#831843", accent: "#fbbf24", btn: "linear-gradient(135deg,#7c3aed,#db2777)" },
-        butcher:    { bg1: "#27070b", bg2: "#680f18", bg3: "#991b1b", accent: "#f59e0b", btn: "linear-gradient(135deg,#dc2626,#d97706)" },
-        cafe:       { bg1: "#1e130c", bg2: "#4a2915", bg3: "#92400e", accent: "#fde68a", btn: "linear-gradient(135deg,#d97706,#b45309)" },
-        light:      { bg1: "#312e81", bg2: "#6d28d9", bg3: "#db2777", accent: "#fde047", btn: "linear-gradient(135deg,#4f46e5,#ec4899)" }
-      };
-      const pal = paletteMap[shop.theme || "restaurant"] || paletteMap.restaurant;
-      const safeName = (shop.name || "Muassasa").replace(/</g, "&lt;");
-      const safeSub = (shop.subtitle || "Tezkor xizmat va buyurtma").replace(/</g, "&lt;");
-      const safeWifi = (shop.wifi || "Guest_WiFi / Kodsiz").replace(/</g, "&lt;");
-      const bannerHtml = shop.bannerText
-        ? `<div style="margin-top:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;color:${pal.accent}">✨ ${shop.bannerText.replace(/</g, "&lt;")}</div>`
-        : "";
+    function buildFoodeeFullHtml(shop) {
+      const safeName = (shop.name || "Restoran").replace(/</g, "&lt;");
+      const safeSub = (shop.subtitle || "Sifatli xizmat va tezkor buyurtma").replace(/</g, "&lt;");
+      const initials = (shop.name || "FK").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "FK";
+      const slugVal = shop.slug;
 
       return [
         "<!DOCTYPE html>",
         '<html lang="uz">',
         "<head>",
         '  <meta charset="UTF-8">',
-        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        `  <title>${safeName} — Jonli Menyu</title>`,
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">',
+        `  <title>${safeName} — Foodee Katalog</title>`,
+        '  <script src="https://cdn.tailwindcss.com"></' + "script>",
+        '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">',
+        '  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
+        '  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">',
+        '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></' + "script>",
         "  <style>",
         "    * { box-sizing: border-box; }",
-        "    body { margin: 0; font-family: sans-serif; background: #0b0914; color: #fff; }",
-        "    .wrap { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #131020; padding-bottom: 32px; }",
-        `    .hero { background: linear-gradient(145deg, ${pal.bg1} 0%, ${pal.bg2} 55%, ${pal.bg3} 100%); padding: 20px; border-radius: 0 0 28px 28px; }`,
-        "    .top-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 12px; }",
-        `    .stol { background: ${pal.accent}; color: #111; padding: 4px 10px; border-radius: 10px; font-weight: 800; }`,
-        "    h1 { margin: 0; font-size: 22px; font-weight: 800; }",
-        "    .sub { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.8); }",
-        "    .content { padding: 16px; }",
-        "    .wifi-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }",
-        `    .sec-title { font-size: 13px; font-weight: 800; color: ${pal.accent}; margin-bottom: 10px; }`,
-        "    .dish-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }",
-        "    .dish-img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,0.1); }",
-        `    .btn-ord { background: ${pal.btn}; color: #fff; border: 0; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }`,
+        "    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f3f0f8; color: #18181b; margin: 0; }",
+        "    .foodee-grad { background: linear-gradient(135deg, #5b21b6 0%, #7e22ce 50%, #be185d 100%); }",
+        "    .foodee-purple { background: linear-gradient(135deg, #6d28d9 0%, #7e22ce 100%); }",
+        "    .foodee-pink { background: linear-gradient(135deg, #db2777 0%, #c026d3 100%); }",
+        "    .hide-sb::-webkit-scrollbar { display: none; }",
+        "    #mapBox { height: 240px; width: 100%; border-radius: 16px; z-index: 1; }",
         "  </style>",
         "</head>",
-        "<body>",
-        '  <div class="wrap">',
-        '    <header class="hero">',
-        '      <div class="top-row"><span>★ 5.0 • 09:00 - 23:00</span><span class="stol" id="tblBadge">Stol #1</span></div>',
-        `      <h1>${safeName}</h1>`,
-        `      <p class="sub">${safeSub}</p>`,
-        `      ${bannerHtml}`,
+        '<body class="min-h-screen">',
+        '  <div class="max-w-[430px] mx-auto min-h-screen bg-[#f9f8fc] shadow-2xl pb-24 relative">',
+        '    <header class="foodee-grad text-white px-4 pt-3.5 pb-4 shadow-md">',
+        '      <div class="flex items-center justify-between gap-2 mb-3.5">',
+        '        <button onclick="switchTab(\'home\')" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-bars"></i></button>',
+        '        <div class="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl text-xs font-extrabold"><span>★ 5.0</span><span class="opacity-40">|</span><span id="tblBadge">Stol #1</span></div>',
+        '        <div class="flex items-center bg-black/25 rounded-xl p-0.5 text-[11px] font-extrabold">',
+        '          <button onclick="setLang(\'uz\')" id="l-uz" class="px-2.5 py-1 rounded-lg bg-white text-purple-900">UZ</button>',
+        '          <button onclick="setLang(\'ru\')" id="l-ru" class="px-2.5 py-1 rounded-lg text-white/80">RU</button>',
+        '          <button onclick="setLang(\'en\')" id="l-en" class="px-2.5 py-1 rounded-lg text-white/80">EN</button>',
+        "        </div>",
+        "      </div>",
+        '      <div class="flex items-center gap-3">',
+        `        <div class="w-14 h-14 rounded-full bg-white text-purple-900 flex items-center justify-center font-extrabold text-lg border-4 border-white/30 shadow shrink-0">${initials}</div>`,
+        '        <div class="min-w-0 flex-1">',
+        `          <h1 class="text-base font-extrabold tracking-tight truncate">${safeName}</h1>`,
+        `          <p id="subTitleTxt" class="text-[11px] text-white/85 truncate mt-0.5">${safeSub}</p>`,
+        '          <div class="flex gap-1.5 mt-2">',
+        '            <button onclick="callStaff(\'waiter\')" class="bg-white text-purple-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold shadow"><i class="fa-solid fa-bell mr-1 text-purple-700"></i><span id="waiterTxt">Ofitsiant</span></button>',
+        '            <button onclick="callStaff(\'bill\')" class="bg-white/15 text-white border border-white/20 px-2.5 py-1 rounded-lg text-[10px] font-bold"><i class="fa-solid fa-receipt mr-1"></i><span id="billTxt">Hisob</span></button>',
+        "          </div>",
+        "        </div>",
+        "      </div>",
         "    </header>",
-        '    <main class="content">',
-        `      <div class="wifi-box"><div><div style="font-size:10px;color:#38bdf8;font-weight:800">WI-FI</div><div style="font-size:13px;font-weight:700">${safeWifi}</div></div><span style="font-size:11px;color:#7dd3fc;font-weight:700">Ulanish</span></div>`,
-        '      <div class="sec-title">🔥 Menyu ro‘yxati</div>',
-        '      <div id="liveDishesList" style="font-size:12px;color:rgba(255,255,255,0.7)">Taomlar yuklanmoqda...</div>',
+        '    <main id="tab-home" class="p-4 space-y-3.5">',
+        '      <div class="bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden">',
+        '        <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">',
+        '          <h2 id="catTitleTxt" class="font-extrabold text-sm text-gray-900">Kategoriyalar</h2>',
+        '          <button onclick="openMenuCategory(\'ALL\')" id="allDishesBtn" class="text-xs font-bold text-purple-700 border border-purple-200 px-3 py-1 rounded-lg">Barcha taomlar</button>',
+        "        </div>",
+        '        <div id="catalogList" class="divide-y divide-gray-100"></div>',
+        "      </div>",
+        '      <button onclick="openMenuCategory(\'ALL\')" class="w-full foodee-pink text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between font-extrabold text-xs"><span id="quickOrderBtnTxt"><i class="fa-solid fa-utensils mr-2"></i>Menyu va tezkor buyurtma</span><i class="fa-solid fa-arrow-right"></i></button>',
         "    </main>",
+        '    <main id="tab-menu" class="hidden p-4 space-y-3">',
+        '      <div class="flex items-center justify-between">',
+        '        <button onclick="switchTab(\'home\')" class="text-xs font-extrabold text-purple-800 flex items-center gap-1.5"><i class="fa-solid fa-arrow-left"></i> <span id="backCatTxt">Katalog</span></button>',
+        '        <span id="activeCatBadge" class="text-xs font-extrabold text-purple-700 bg-purple-50 px-3 py-1 rounded-lg">Barchasi</span>',
+        "      </div>",
+        '      <div id="menuChips" class="flex gap-2 overflow-x-auto hide-sb pb-1"></div>',
+        '      <div id="dishesContainer" class="space-y-2.5"></div>',
+        "    </main>",
+        '    <main id="tab-cart" class="hidden p-4 space-y-3">',
+        '      <h2 id="cartHeadingTxt" class="text-base font-extrabold text-gray-900">Savatcha</h2>',
+        '      <div id="cartEmptyState" class="bg-white rounded-2xl p-6 text-center text-xs text-gray-500 border border-gray-100">Savatcha bo‘sh</div>',
+        '      <div id="cartFilledState" class="hidden space-y-3">',
+        '        <div id="cartLines" class="space-y-2"></div>',
+        '        <div class="bg-white rounded-2xl p-3.5 border border-purple-100 text-xs space-y-1">',
+        '          <div id="clientSummaryLine" class="text-gray-700 font-bold">Mehmon • Stol #1</div>',
+        '          <div id="mapSummaryLine" class="text-purple-700 font-semibold truncate">Manzil belgilanmagan</div>',
+        "        </div>",
+        '        <div class="bg-white rounded-2xl p-4 border border-purple-100 flex items-center justify-between shadow-sm">',
+        '          <span id="cartTotalLbl" class="text-sm font-bold text-gray-700">Jami:</span>',
+        '          <span id="cartTotalAmount" class="text-base font-extrabold text-purple-800">0 so\'m</span>',
+        "        </div>",
+        '        <button onclick="checkoutOrder()" id="checkoutBtn" class="w-full foodee-purple text-white py-3.5 rounded-xl font-extrabold text-sm shadow-md">Buyurtma berish</button>',
+        "      </div>",
+        "    </main>",
+        '    <main id="tab-map" class="hidden p-4 space-y-3">',
+        '      <div class="bg-white rounded-2xl p-4 border border-purple-100 shadow-sm space-y-3">',
+        '        <div class="flex items-center justify-between"><h2 id="mapHeadingTxt" class="text-sm font-extrabold text-gray-900">Xaritada manzilni belgilash</h2><button onclick="locateMe()" class="text-xs font-extrabold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-location-crosshairs mr-1"></i><span id="myLocTxt">Mening joyim</span></button></div>',
+        '        <div id="mapBox"></div>',
+        '        <input type="text" id="mapAddressInput" placeholder="Xaritani bosing yoki manzil kiriting..." class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-gray-900">',
+        '        <div class="flex items-center justify-between text-[11px] text-gray-500"><span id="coordsTxt">Lat: 41.3111, Lng: 69.2797</span><button onclick="saveMapLocation()" class="foodee-purple text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow"><span id="saveMapBtnTxt">Manzilni saqlash</span></button></div>',
+        "      </div>",
+        "    </main>",
+        '    <main id="tab-profile" class="hidden p-4 space-y-3">',
+        '      <div class="bg-white rounded-2xl p-4 border border-purple-100 shadow-sm space-y-3">',
+        '        <h2 id="profileHeadingTxt" class="text-sm font-extrabold text-gray-900">Mijoz Profili</h2>',
+        '        <input type="text" id="profNameInput" placeholder="Ism familiya" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-gray-900">',
+        '        <input type="tel" id="profPhoneInput" placeholder="+998 90 123 45 67" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-gray-900">',
+        '        <input type="text" id="profNoteInput" placeholder="Stol / Manzil izohi" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-gray-900">',
+        '        <button onclick="saveProfileData()" class="w-full foodee-purple text-white py-3 rounded-xl text-xs font-extrabold shadow-md"><span id="saveProfBtnTxt">Profilni saqlash</span></button>',
+        "      </div>",
+        "    </main>",
+        '    <nav class="fixed bottom-0 w-full max-w-[430px] bg-white border-t border-gray-200 px-2 py-2 flex justify-around items-center z-40">',
+        '      <button onclick="switchTab(\'home\')" id="bnav-home" class="flex flex-col items-center text-purple-700"><i class="fa-solid fa-house text-base"></i><span id="bnavHomeTxt" class="text-[10px] font-bold mt-1">Asosiy</span></button>',
+        '      <button onclick="switchTab(\'menu\')" id="bnav-menu" class="flex flex-col items-center text-gray-400"><i class="fa-solid fa-utensils text-base"></i><span id="bnavMenuTxt" class="text-[10px] font-bold mt-1">Menyu</span></button>',
+        '      <button onclick="switchTab(\'cart\')" id="bnav-cart" class="relative flex flex-col items-center text-gray-400"><div class="relative"><i class="fa-solid fa-cart-shopping text-base"></i><span id="cartCountBadge" class="hidden absolute -top-2 -right-2.5 bg-pink-600 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span></div><span id="bnavCartTxt" class="text-[10px] font-bold mt-1">Savatcha</span></button>',
+        '      <button onclick="switchTab(\'map\')" id="bnav-map" class="flex flex-col items-center text-gray-400"><i class="fa-solid fa-location-dot text-base"></i><span id="bnavMapTxt" class="text-[10px] font-bold mt-1">Xarita</span></button>',
+        '      <button onclick="switchTab(\'profile\')" id="bnav-profile" class="flex flex-col items-center text-gray-400"><i class="fa-solid fa-user text-base"></i><span id="bnavProfTxt" class="text-[10px] font-bold mt-1">Profil</span></button>',
+        "    </nav>",
         "  </div>",
         '  <script type="module">',
         '    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";',
         '    import { getFirestore, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";',
         '    const app = initializeApp({ apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8", authDomain: "natija-it.firebaseapp.com", projectId: "natija-it", storageBucket: "natija-it.firebasestorage.app", messagingSenderId: "629130454981", appId: "1:629130454981:web:b8b0b5f2ea326697414dac" });',
         "    const db = getFirestore(app);",
-        "    const tableNum = Number(new URLSearchParams(location.search).get('table')) || 1;",
-        "    document.getElementById('tblBadge').innerText = 'Stol #' + tableNum;",
-        `    onSnapshot(query(collection(db, "dishes"), where("shopSlug", "==", "${shop.slug}")), (snap) => {`,
-        "      const arr = [];",
-        "      snap.forEach(d => { if (d.data().available !== false) arr.push(d.data()); });",
-        '      const box = document.getElementById("liveDishesList");',
-        '      if (!arr.length) { box.innerHTML = "<div style=\\"padding:14px;text-align:center;opacity:0.7\\">Admin paneldan taom qo‘shing</div>"; return; }',
-        "      box.innerHTML = arr.map(it => '<div class=\"dish-card\"><div style=\"display:flex;align-items:center;gap:10px;min-width:0\"><img class=\"dish-img\" src=\"' + (it.img || '') + '\"><div style=\"min-width:0\"><div style=\"font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">' + it.name_uz + '</div><div style=\"font-size:12px;font-weight:800;margin-top:3px\">' + Number(it.price).toLocaleString() + ' so\'m</div></div></div><button class=\"btn-ord\" onclick=\"sendQuick(\'' + String(it.name_uz).replace(/'/g, '') + '\',' + Number(it.price) + ')\">Buyurtma</button></div>').join('');",
-        "    });",
-        "    window.sendQuick = async (name, price) => {",
-        `      await addDoc(collection(db, "orders"), { shopSlug: "${shop.slug}", orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900), tableNumber: tableNum, date: new Date().toLocaleString("uz-UZ"), customerName: tableNum + "-stol", customerPhone: tableNum + "-stoldan buyurtma", orderType: tableNum + "-stol", payment: "Stolda", items: [{ name, qty: 1, total: price }], total: price, status: "Yangi", createdAt: new Date().toISOString() });`,
-        '      alert("✅ Buyurtma yuborildi: " + name);',
+        `    const SHOP_SLUG = "${slugVal}";`,
+        "    const tableNum = Number(new URLSearchParams(window.location.search).get('table')) || 1;",
+        "    let currentLang = 'uz', dishes = [], selectedCategory = 'ALL', cart = {}, leafletMap = null, mapMarker = null;",
+        "    let profile = JSON.parse(localStorage.getItem('fk_prof_' + SHOP_SLUG) || 'null') || { name: '', phone: '', note: '', lat: 41.3111, lng: 69.2797, address: '' };",
+        "    const DICT = {",
+        "      uz: { table: 'Stol #' + tableNum, waiter: 'Ofitsiant', bill: 'Hisob', catTitle: 'Kategoriyalar', allDishes: 'Barcha taomlar', quickOrder: 'Menyu va tezkor buyurtma', backCat: 'Katalog', allCat: 'Barchasi', add: '+ Qo‘shish', cartHeading: 'Savatcha', cartEmpty: 'Savatcha bo‘sh', cartTotal: 'Jami:', checkout: 'Buyurtma berish', currency: 'so\\'m', mapHeading: 'Xaritada manzilni belgilash', myLoc: 'Mening joyim', saveMap: 'Manzilni saqlash', profHeading: 'Mijoz Profili', saveProf: 'Profilni saqlash', bnavHome: 'Asosiy', bnavMenu: 'Menyu', bnavCart: 'Savatcha', bnavMap: 'Xarita', bnavProf: 'Profil', sent: 'Yuborildi!', noAddr: 'Manzil belgilanmagan', guest: 'Mehmon' },",
+        "      ru: { table: 'Стол #' + tableNum, waiter: 'Официант', bill: 'Счёт', catTitle: 'Категории', allDishes: 'Все блюда', quickOrder: 'Меню и быстрый заказ', backCat: 'Каталог', allCat: 'Все', add: '+ Добавить', cartHeading: 'Корзина', cartEmpty: 'Корзина пуста', cartTotal: 'Итого:', checkout: 'Оформить заказ', currency: 'сум', mapHeading: 'Отметить адрес на карте', myLoc: 'Моё место', saveMap: 'Сохранить адрес', profHeading: 'Профиль клиента', saveProf: 'Сохранить профиль', bnavHome: 'Главная', bnavMenu: 'Меню', bnavCart: 'Корзина', bnavMap: 'Карта', bnavProf: 'Профиль', sent: 'Отправлено!', noAddr: 'Адрес не отмечен', guest: 'Гость' },",
+        "      en: { table: 'Table #' + tableNum, waiter: 'Waiter', bill: 'Bill', catTitle: 'Categories', allDishes: 'All dishes', quickOrder: 'Menu & quick order', backCat: 'Catalog', allCat: 'All', add: '+ Add', cartHeading: 'Cart', cartEmpty: 'Cart is empty', cartTotal: 'Total:', checkout: 'Place order', currency: 'UZS', mapHeading: 'Pin location on map', myLoc: 'My location', saveMap: 'Save location', profHeading: 'Customer Profile', saveProf: 'Save profile', bnavHome: 'Home', bnavMenu: 'Menu', bnavCart: 'Cart', bnavMap: 'Map', bnavProf: 'Profile', sent: 'Sent!', noAddr: 'No address pinned', guest: 'Guest' }",
         "    };",
+        "    const tr = (k) => DICT[currentLang]?.[k] || DICT.uz[k] || k;",
+        "    const fmt = (n) => Number(n || 0).toLocaleString('uz-UZ').replace(/,/g, ' ') + ' ' + tr('currency');",
+        "    const dishTitle = (d) => currentLang === 'ru' ? (d.name_ru || d.name_uz || '') : (currentLang === 'en' ? (d.name_en || d.name_uz || '') : (d.name_uz || ''));",
+        "    window.setLang = (l) => { currentLang = l; ['uz','ru','en'].forEach(c => document.getElementById('l-' + c).className = c === currentLang ? 'px-2.5 py-1 rounded-lg bg-white text-purple-900' : 'px-2.5 py-1 rounded-lg text-white/80'); renderAll(); };",
+        "    function renderAll() {",
+        "      document.getElementById('tblBadge').innerText = tr('table'); document.getElementById('waiterTxt').innerText = tr('waiter'); document.getElementById('billTxt').innerText = tr('bill'); document.getElementById('catTitleTxt').innerText = tr('catTitle'); document.getElementById('allDishesBtn').innerText = tr('allDishes'); document.getElementById('quickOrderBtnTxt').innerHTML = '<i class=\"fa-solid fa-utensils mr-2\"></i>' + tr('quickOrder'); document.getElementById('backCatTxt').innerText = tr('backCat'); document.getElementById('cartHeadingTxt').innerText = tr('cartHeading'); document.getElementById('cartEmptyState').innerText = tr('cartEmpty'); document.getElementById('cartTotalLbl').innerText = tr('cartTotal'); document.getElementById('checkoutBtn').innerText = tr('checkout'); document.getElementById('mapHeadingTxt').innerText = tr('mapHeading'); document.getElementById('myLocTxt').innerText = tr('myLoc'); document.getElementById('saveMapBtnTxt').innerText = tr('saveMap'); document.getElementById('profileHeadingTxt').innerText = tr('profHeading'); document.getElementById('saveProfBtnTxt').innerText = tr('saveProf'); document.getElementById('bnavHomeTxt').innerText = tr('bnavHome'); document.getElementById('bnavMenuTxt').innerText = tr('bnavMenu'); document.getElementById('bnavCartTxt').innerText = tr('bnavCart'); document.getElementById('bnavMapTxt').innerText = tr('bnavMap'); document.getElementById('bnavProfTxt').innerText = tr('bnavProf');",
+        "      const cats = [...new Set(dishes.map(d => d.category).filter(Boolean))];",
+        "      document.getElementById('catalogList').innerHTML = cats.map(c => '<button onclick=\"openMenuCategory(\\'' + String(c).replace(/'/g, '') + '\\')\" class=\"w-full px-4 py-3.5 flex items-center justify-between text-left\"><span class=\"flex items-center gap-3 text-xs font-bold text-gray-800\"><i class=\"fa-solid fa-utensils text-purple-600\"></i>' + c + '</span><i class=\"fa-solid fa-chevron-right text-xs text-gray-400\"></i></button>').join('');",
+        "      const allCats = ['ALL', ...cats]; document.getElementById('activeCatBadge').innerText = selectedCategory === 'ALL' ? tr('allCat') : selectedCategory;",
+        "      document.getElementById('menuChips').innerHTML = allCats.map(c => '<button onclick=\"openMenuCategory(\\'' + String(c).replace(/'/g, '') + '\\')\" class=\"px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap ' + (selectedCategory === c ? 'foodee-purple text-white shadow' : 'bg-white text-gray-700 border border-gray-200') + '\">' + (c === 'ALL' ? tr('allCat') : c) + '</button>').join('');",
+        "      const list = dishes.filter(d => selectedCategory === 'ALL' || d.category === selectedCategory);",
+        "      document.getElementById('dishesContainer').innerHTML = list.map(d => { const q = cart[d.id] || 0; return '<div class=\"bg-white rounded-2xl p-3 border border-purple-100 shadow-sm flex items-center gap-3\"><img src=\"' + (d.img || '') + '\" class=\"w-20 h-20 rounded-xl object-cover shrink-0 bg-gray-100\"><div class=\"flex-1 min-w-0\"><div class=\"font-extrabold text-sm text-gray-900 truncate\">' + dishTitle(d) + '</div><div class=\"flex items-center justify-between mt-2.5\"><span class=\"text-sm font-extrabold text-purple-800\">' + fmt(d.price) + '</span>' + (q === 0 ? '<button onclick=\"editQty(\\'' + d.id + '\\', 1)\" class=\"foodee-purple text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow\">' + tr('add') + '</button>' : '<div class=\"flex items-center gap-2 bg-purple-50 px-2 py-1 rounded-xl\"><button onclick=\"editQty(\\'' + d.id + '\\', -1)\" class=\"w-6 h-6 rounded-lg bg-white font-extrabold\">-</button><span class=\"text-xs font-extrabold\">' + q + '</span><button onclick=\"editQty(\\'' + d.id + '\\', 1)\" class=\"w-6 h-6 rounded-lg foodee-purple text-white font-extrabold\">+</button></div>') + '</div></div></div>'; }).join('');",
+        "      const ids = Object.keys(cart).filter(id => dishes.some(d => d.id === id));",
+        "      document.getElementById('cartEmptyState').classList.toggle('hidden', ids.length > 0); document.getElementById('cartFilledState').classList.toggle('hidden', ids.length === 0);",
+        "      let sum = 0; document.getElementById('cartLines').innerHTML = ids.map(id => { const d = dishes.find(x => x.id === id); const line = Number(d.price || 0) * cart[id]; sum += line; return '<div class=\"bg-white rounded-2xl p-3 border border-gray-100 flex items-center justify-between\"><span class=\"text-xs font-bold\">' + dishTitle(d) + ' × ' + cart[id] + '</span><span class=\"text-xs font-extrabold text-purple-800\">' + fmt(line) + '</span></div>'; }).join('');",
+        "      document.getElementById('cartTotalAmount').innerText = fmt(sum);",
+        "      document.getElementById('clientSummaryLine').innerText = (profile.name || tr('guest')) + (profile.phone ? ' • ' + profile.phone : '') + ' • ' + tr('table');",
+        "      document.getElementById('mapSummaryLine').innerText = profile.address ? '📍 ' + profile.address : '📍 ' + tr('noAddr');",
+        "    }",
+        "    window.switchTab = (t) => { ['home','menu','cart','map','profile'].forEach(k => { document.getElementById('tab-' + k).classList.toggle('hidden', k !== t); document.getElementById('bnav-' + k).className = k === t ? 'relative flex flex-col items-center text-purple-700' : 'relative flex flex-col items-center text-gray-400'; }); if (t === 'map') setTimeout(initMapOnce, 80); if (t === 'profile') { document.getElementById('profNameInput').value = profile.name || ''; document.getElementById('profPhoneInput').value = profile.phone || ''; document.getElementById('profNoteInput').value = profile.note || ''; } };",
+        "    window.openMenuCategory = (c) => { selectedCategory = c; switchTab('menu'); renderAll(); };",
+        "    window.editQty = (id, delta) => { cart[id] = (cart[id] || 0) + delta; if (cart[id] <= 0) delete cart[id]; const cnt = Object.values(cart).reduce((a,b) => a+b, 0); const b = document.getElementById('cartCountBadge'); b.innerText = cnt; b.classList.toggle('hidden', cnt === 0); renderAll(); };",
+        "    function initMapOnce() { if (leafletMap) { leafletMap.invalidateSize(); return; } if (!window.L) return; const lat = Number(profile.lat) || 41.3111, lng = Number(profile.lng) || 69.2797; leafletMap = L.map('mapBox').setView([lat, lng], 14); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(leafletMap); mapMarker = L.marker([lat, lng], { draggable: true }).addTo(leafletMap); document.getElementById('mapAddressInput').value = profile.address || ''; leafletMap.on('click', e => { mapMarker.setLatLng(e.latlng); profile.lat = e.latlng.lat; profile.lng = e.latlng.lng; document.getElementById('coordsTxt').innerText = 'Lat: ' + profile.lat.toFixed(4) + ', Lng: ' + profile.lng.toFixed(4); }); }",
+        "    window.locateMe = () => { navigator.geolocation?.getCurrentPosition(p => { profile.lat = p.coords.latitude; profile.lng = p.coords.longitude; if (leafletMap && mapMarker) { leafletMap.setView([profile.lat, profile.lng], 16); mapMarker.setLatLng([profile.lat, profile.lng]); } document.getElementById('coordsTxt').innerText = 'Lat: ' + profile.lat.toFixed(4) + ', Lng: ' + profile.lng.toFixed(4); }); };",
+        "    window.saveMapLocation = () => { profile.address = document.getElementById('mapAddressInput').value.trim(); localStorage.setItem('fk_prof_' + SHOP_SLUG, JSON.stringify(profile)); renderAll(); alert('✅ ' + tr('sent')); };",
+        "    window.saveProfileData = () => { profile.name = document.getElementById('profNameInput').value.trim(); profile.phone = document.getElementById('profPhoneInput').value.trim(); profile.note = document.getElementById('profNoteInput').value.trim(); localStorage.setItem('fk_prof_' + SHOP_SLUG, JSON.stringify(profile)); renderAll(); alert('✅ ' + tr('sent')); };",
+        "    window.callStaff = async (kind) => { const msg = kind === 'bill' ? tr('bill') : tr('waiter'); await addDoc(collection(db, 'orders'), { shopSlug: SHOP_SLUG, orderCode: 'STOL' + tableNum + '-' + Math.floor(100 + Math.random()*900), tableNumber: tableNum, date: new Date().toLocaleString('uz-UZ'), customerName: profile.name || (tableNum + '-stol'), customerPhone: profile.phone || msg, orderType: tableNum + '-stol', payment: '-', items: [{ name: tableNum + '-stol: ' + msg, qty: 1, total: 0 }], total: 0, status: 'Yangi', createdAt: new Date().toISOString() }); alert('✅ ' + tr('table') + ': ' + msg); };",
+        "    window.checkoutOrder = async () => { const ids = Object.keys(cart).filter(id => dishes.some(d => d.id === id)); if (!ids.length) return; let sum = 0; const items = ids.map(id => { const d = dishes.find(x => x.id === id); const line = Number(d.price || 0) * cart[id]; sum += line; return { name: d.name_uz, qty: cart[id], total: line }; }); await addDoc(collection(db, 'orders'), { shopSlug: SHOP_SLUG, orderCode: 'STOL' + tableNum + '-' + Math.floor(100 + Math.random()*900), tableNumber: tableNum, date: new Date().toLocaleString('uz-UZ'), customerName: profile.name || (tableNum + '-stol'), customerPhone: profile.phone || (tableNum + '-stoldan buyurtma'), customerAddress: profile.address || profile.note || '', location: { lat: profile.lat, lng: profile.lng }, orderType: tableNum + '-stol', payment: 'Stolda', items, total: sum, status: 'Yangi', createdAt: new Date().toISOString() }); cart = {}; document.getElementById('cartCountBadge').classList.add('hidden'); renderAll(); alert('✅ ' + fmt(sum) + ' — ' + tr('sent')); switchTab('home'); };",
+        "    onSnapshot(query(collection(db, 'dishes'), where('shopSlug', '==', SHOP_SLUG)), snap => { dishes = []; snap.forEach(d => { if (d.data().available !== false) dishes.push({ id: d.id, ...d.data() }); }); renderAll(); });",
+        "    renderAll();",
         "  </" + "script>",
         "</body>",
         "</html>"
       ].join("\n");
     }
 
-    document.getElementById('tenantCreateForm').addEventListener('submit', async (e) => {
+    document.getElementById("tenantCreateForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const slug = document.getElementById('fSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const slug = document.getElementById("fSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
       if (!slug) return alert("Slug kiriting!");
-      const theme = document.getElementById('fTheme').value;
-      const planCode = document.getElementById('fPlan').value;
-      const wifiRaw = document.getElementById('fWifi').value.trim() || "Guest_WiFi / Kodsiz";
-      const title = document.getElementById('fTitle').value.trim();
-      const subtitle = document.getElementById('fTagline').value.trim() || "Sifatli xizmat va tezkor buyurtma";
-      const bannerText = document.getElementById('fBanner').value.trim();
+      const title = document.getElementById("fTitle").value.trim();
+      const subtitle = document.getElementById("fTagline").value.trim() || "Sifatli xizmat va tezkor buyurtma";
 
       const newShopObj = {
         name: title,
         slug,
-        theme,
+        theme: "restaurant",
         subtitle,
-        bannerText,
-        wifiName: wifiRaw.split('/')[0].trim(),
-        wifiPass: wifiRaw.split('/')[1]?.trim() || "Kodsiz",
-        wifi: wifiRaw,
-        login: document.getElementById('fLogin').value.trim(),
-        password: document.getElementById('fPass').value.trim(),
-        planCode,
-        expireDate: document.getElementById('fExpire').value,
+        login: document.getElementById("fLogin").value.trim(),
+        password: document.getElementById("fPass").value.trim(),
+        planCode: "pro",
+        expireDate: document.getElementById("fExpire").value,
         active: true,
         createdAt: new Date().toISOString()
       };
 
-      const generatedHtml = buildStarterHtmlForShop(newShopObj);
+      const generatedHtml = buildFoodeeFullHtml(newShopObj);
       newShopObj.customHtml = generatedHtml;
 
-      try {
-        await setDoc(doc(db, "restaurants", slug), newShopObj);
-        allShopsMap[slug] = newShopObj;
-        activeShopSlug = slug;
+      await setDoc(doc(db, "restaurants", slug), newShopObj);
+      allShopsMap[slug] = newShopObj;
+      activeShopSlug = slug;
 
-        const sel = document.getElementById('codeShopSelect');
-        if (![...sel.options].some(o => o.value === slug)) {
-          const opt = document.createElement('option');
-          opt.value = slug;
-          opt.textContent = `${title} (${slug})`;
-          sel.appendChild(opt);
-        }
-        sel.value = slug;
-
-        document.getElementById('shopHtmlEditor').value = generatedHtml;
-        document.getElementById('shopCodeStatus').innerText = `✅ "${title}" (${slug}) yaratildi va uning kodi ochildi!`;
-
-        const base = window.location.href.replace('super-admin.html', 'index.html');
-        document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
-        document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
-
-        document.getElementById('tenantCreateForm').reset();
-        document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
-        syncLivePreview();
-        document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
-      } catch (err) {
-        alert("Saqlashda xatolik: " + err.message);
+      const sel = document.getElementById("codeShopSelect");
+      if (![...sel.options].some((o) => o.value === slug)) {
+        const opt = document.createElement("option");
+        opt.value = slug;
+        opt.textContent = `${title} (${slug})`;
+        sel.appendChild(opt);
       }
+      sel.value = slug;
+
+      document.getElementById("shopHtmlEditor").value = generatedHtml;
+      document.getElementById("shopCodeStatus").innerText = `✅ "${title}" (${slug}) yaratildi va Foodee kodi ochildi!`;
+
+      const base = window.location.href.replace("super-admin.html", "index.html");
+      document.getElementById("editorOpenLiveLink").href = `${base}?shop=${slug}&table=1`;
+      document.getElementById("topLiveMenuBtn").href = `${base}?shop=${slug}&table=1`;
+
+      document.getElementById("tenantCreateForm").reset();
+      document.getElementById("fExpire").value = next30.toISOString().split("T")[0];
+      document.getElementById("shopHtmlEditor").scrollIntoView({ behavior: "smooth" });
     });
 
     onSnapshot(collection(db, "restaurants"), (snap) => {
       const items = [];
       allShopsMap = {};
-      snap.forEach(d => {
+      snap.forEach((d) => {
         const val = d.data();
         items.push(val);
         allShopsMap[val.slug] = val;
       });
 
-      const activeOnes = items.filter(x => x.active);
-      const rev = activeOnes.reduce((s, x) => s + (x.planCode === 'start' ? 149000 : 299000), 0);
+      const activeOnes = items.filter((x) => x.active);
+      const rev = activeOnes.reduce((s, x) => s + (x.planCode === "start" ? 149000 : 299000), 0);
 
-      document.getElementById('stTotal').innerText = items.length;
-      document.getElementById('stActive').innerText = activeOnes.length;
-      document.getElementById('stBlocked').innerText = items.length - activeOnes.length;
-      document.getElementById('stRev').innerText = rev.toLocaleString() + " so'm";
+      document.getElementById("stTotal").innerText = items.length;
+      document.getElementById("stActive").innerText = activeOnes.length;
+      document.getElementById("stBlocked").innerText = items.length - activeOnes.length;
+      document.getElementById("stRev").innerText = rev.toLocaleString() + " so'm";
 
-      const sel = document.getElementById('codeShopSelect');
+      const sel = document.getElementById("codeShopSelect");
       sel.innerHTML = `<option value="">Restoran tanlang...</option>` +
-        items.map(s => `<option value="${s.slug}">${s.name} (${s.slug})</option>`).join('');
+        items.map((s) => `<option value="${s.slug}">${s.name} (${s.slug})</option>`).join("");
 
-      if (!activeShopSlug && items.length) {
-        activeShopSlug = items[0].slug;
-      }
+      if (!activeShopSlug && items.length) activeShopSlug = items[0].slug;
       if (activeShopSlug && allShopsMap[activeShopSlug]) {
         sel.value = activeShopSlug;
-        if (!document.getElementById('shopHtmlEditor').value.trim()) {
-          loadSelectedShopCode();
-        }
+        if (!document.getElementById("shopHtmlEditor").value.trim()) loadSelectedShopCode();
       }
 
-      const base = window.location.href.replace('super-admin.html', 'index.html');
-      document.getElementById('tenantsGrid').innerHTML = items.map(s => `
+      const base = window.location.href.replace("super-admin.html", "index.html");
+      document.getElementById("tenantsGrid").innerHTML = items.map((s) => `
         <div class="panel-card rounded-2xl p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="text-[10px] font-extrabold bg-white/10 text-amber-300 px-2.5 py-0.5 rounded-full">
-                ${(s.theme || 'restaurant').toUpperCase()} • ${(s.planCode || 'pro').toUpperCase()}
-              </span>
-              <h3 class="font-extrabold text-base mt-1">${s.name}</h3>
+              <h3 class="font-extrabold text-base">${s.name}</h3>
               <p class="text-xs text-white/55">Slug: <code>${s.slug}</code></p>
             </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${s.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
-              ${s.active ? 'Faol' : 'Blok'}
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${s.active ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">
+              ${s.active ? "Faol" : "Blok"}
             </span>
           </div>
-
-          <div class="bg-[#0d0a17] rounded-xl p-3 text-xs space-y-1 text-white/75">
-            <div>Login: <b>${s.login || '-'}</b> | Parol: <b>${s.password || '-'}</b></div>
-            <div>Wi-Fi: <b>${s.wifi || '-'}</b> | Muddat: <b>${s.expireDate || '-'}</b></div>
+          <div class="bg-[#0d0a17] rounded-xl p-3 text-xs text-white/75">
+            Login: <b>${s.login || "-"}</b> | Parol: <b>${s.password || "-"}</b> | Muddat: <b>${s.expireDate || "-"}</b>
           </div>
-
           <div class="flex flex-wrap gap-2">
-            <button onclick="openShopCodeInEditor('${s.slug}')" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold">
+            <button onclick="openShopCodeInEditor('${s.slug}')" class="bg-amber-400/20 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold">
               <i class="fa-solid fa-code mr-1"></i> Kodini ochish
             </button>
-            <a href="${base}?shop=${s.slug}&table=1" target="_blank" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold">
+            <a href="${base}?shop=${s.slug}&table=1" target="_blank" class="bg-purple-600 text-white px-3 py-2 rounded-xl text-xs font-bold">
               Jonli menyu
             </a>
             <button onclick="add30d('${s.slug}')" class="bg-emerald-500/20 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold">+30 kun</button>
             <button onclick="flipActiveTenant('${s.slug}', ${s.active})" class="bg-white/10 text-white px-3 py-2 rounded-xl text-xs font-bold">
-              ${s.active ? 'Bloklash' : 'Yoqish'}
+              ${s.active ? "Bloklash" : "Yoqish"}
             </button>
             <button onclick="removeTenant('${s.slug}')" class="bg-rose-500/20 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
         </div>
-      `).join('');
+      `).join("");
     });
 
     window.openShopCodeInEditor = (slug) => {
       activeShopSlug = slug;
-      document.getElementById('codeShopSelect').value = slug;
+      document.getElementById("codeShopSelect").value = slug;
       loadSelectedShopCode();
-      document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("shopHtmlEditor").scrollIntoView({ behavior: "smooth" });
     };
 
     window.loadSelectedShopCode = () => {
-      const slug = document.getElementById('codeShopSelect').value;
+      const slug = document.getElementById("codeShopSelect").value;
       activeShopSlug = slug;
       const shop = allShopsMap[slug];
       if (!shop) return;
-
-      const html = shop.customHtml || buildStarterHtmlForShop(shop);
-      document.getElementById('shopHtmlEditor').value = html;
-      document.getElementById('shopCodeStatus').innerText = `Tahrirlanmoqda: ${shop.name} (${slug})`;
-
-      const base = window.location.href.replace('super-admin.html', 'index.html');
-      document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
-      document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
+      document.getElementById("shopHtmlEditor").value = shop.customHtml || buildFoodeeFullHtml(shop);
+      document.getElementById("shopCodeStatus").innerText = `Tahrirlanmoqda: ${shop.name} (${slug})`;
+      const base = window.location.href.replace("super-admin.html", "index.html");
+      document.getElementById("editorOpenLiveLink").href = `${base}?shop=${slug}&table=1`;
+      document.getElementById("topLiveMenuBtn").href = `${base}?shop=${slug}&table=1`;
     };
 
-    window.regenerateShopDefaultCode = () => {
+    window.regenerateFoodeeTemplate = () => {
       const shop = allShopsMap[activeShopSlug];
       if (!shop) return alert("Avval restoran tanlang!");
-      document.getElementById('shopHtmlEditor').value = buildStarterHtmlForShop(shop);
-      document.getElementById('shopCodeStatus').innerText = `Shablon kodi qayta yaratildi — saqlashni bosing`;
+      document.getElementById("shopHtmlEditor").value = buildFoodeeFullHtml(shop);
+      document.getElementById("shopCodeStatus").innerText = `Foodee + Xarita + Profil shabloni yaratildi — saqlashni bosing`;
     };
 
     window.saveShopCustomCode = async () => {
       if (!activeShopSlug) return alert("Avval restoran tanlang!");
-      const newHtml = document.getElementById('shopHtmlEditor').value;
+      const newHtml = document.getElementById("shopHtmlEditor").value;
       await updateDoc(doc(db, "restaurants", activeShopSlug), {
         customHtml: newHtml,
         codeUpdatedAt: new Date().toISOString()
       });
       if (allShopsMap[activeShopSlug]) allShopsMap[activeShopSlug].customHtml = newHtml;
-      document.getElementById('shopCodeStatus').innerText = `✅ Saqlandi! "${activeShopSlug}" jonli menyusi yangi kod bilan ishlaydi.`;
-      alert("✅ Kod saqlandi! Endi jonli menyu shu yangi kod bilan ochiladi.");
+      document.getElementById("shopCodeStatus").innerText = `✅ Saqlandi! "${activeShopSlug}" jonli menyusi yangi kod bilan ishlaydi.`;
+      alert("✅ Saqlandi! Endi jonli menyuni yangilab ko‘ring.");
     };
 
     window.add30d = async (slug) => {
       const dt = new Date();
       dt.setDate(dt.getDate() + 30);
-      await updateDoc(doc(db, "restaurants", slug), { active: true, expireDate: dt.toISOString().split('T')[0] });
+      await updateDoc(doc(db, "restaurants", slug), { active: true, expireDate: dt.toISOString().split("T")[0] });
     };
 
     window.flipActiveTenant = async (slug, cur) => {
@@ -543,57 +526,30 @@
   </script>
 
   <script>
-    if (sessionStorage.getItem('nit_sa_studio') === '1') {
-      document.getElementById('saAuthBox').classList.add('hidden');
-      document.getElementById('saMain').classList.remove('hidden');
-      syncLivePreview();
+    if (sessionStorage.getItem("nit_sa_studio") === "1") {
+      document.getElementById("saAuthBox").classList.add("hidden");
+      document.getElementById("saMain").classList.remove("hidden");
     }
 
     function doSaLogin() {
-      if (document.getElementById('saPassField').value === 'admin1234') {
-        sessionStorage.setItem('nit_sa_studio', '1');
-        document.getElementById('saAuthBox').classList.add('hidden');
-        document.getElementById('saMain').classList.remove('hidden');
-        syncLivePreview();
+      if (document.getElementById("saPassField").value === "admin1234") {
+        sessionStorage.setItem("nit_sa_studio", "1");
+        document.getElementById("saAuthBox").classList.add("hidden");
+        document.getElementById("saMain").classList.remove("hidden");
       } else {
         alert("❌ Parol noto'g'ri!");
       }
     }
 
     function doSaLogout() {
-      sessionStorage.removeItem('nit_sa_studio');
+      sessionStorage.removeItem("nit_sa_studio");
       location.reload();
     }
 
     function makeSlugFromTitle() {
-      const v = document.getElementById('fTitle').value;
-      document.getElementById('fSlug').value = v.toLowerCase().trim()
-        .replace(/['‘’`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    }
-
-    function syncLivePreview() {
-      const name = document.getElementById('fTitle').value.trim() || "Rayhon Kabob";
-      const tag = document.getElementById('fTagline').value.trim() || "Issiq kaboblar va tezkor buyurtma";
-      const banner = document.getElementById('fBanner').value.trim();
-      const wifi = document.getElementById('fWifi').value.trim() || "Guest_WiFi / Kodsiz";
-      const theme = document.getElementById('fTheme').value;
-
-      document.getElementById('prevName').innerText = name;
-      document.getElementById('prevTag').innerText = tag;
-      document.getElementById('prevWifiText').innerText = wifi;
-      document.getElementById('prevStyleTag').innerText = theme.toUpperCase();
-
-      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('prevAvatar').innerText = initials || "RK";
-      document.getElementById('prevHeader').className = `prev-${theme} p-4 space-y-3`;
-
-      const banBox = document.getElementById('prevBannerBox');
-      if (banner) {
-        banBox.innerText = "✨ " + banner;
-        banBox.classList.remove('hidden');
-      } else {
-        banBox.classList.add('hidden');
-      }
+      const v = document.getElementById("fTitle").value;
+      document.getElementById("fSlug").value = v.toLowerCase().trim()
+        .replace(/['‘’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     }
   </script>
 </body>
