@@ -252,6 +252,20 @@
         || null;
     }
 
+    function numberToUzbekOrdinal(numStr) {
+      const n = parseInt(numStr, 10);
+      if (isNaN(n)) return `${numStr}-chi`;
+      const ordinals = {
+        1: "birinchi", 2: "ikkinchi", 3: "uchinchi", 4: "to'rtinchi", 5: "beshinchi",
+        6: "oltinchi", 7: "yettinchi", 8: "sakkizinchi", 9: "to'qqizinchi", 10: "o'ninchi",
+        11: "o'n birinchi", 12: "o'n ikkinchi", 13: "o'n uchinchi", 14: "o'n to'rtinchi", 15: "o'n beshinchi",
+        16: "o'n oltinchi", 17: "o'n yettinchi", 18: "o'n sakkizinchi", 19: "o'n to'qqizinchi", 20: "yigirmanchi",
+        21: "yigirma birinchi", 22: "yigirma ikkinchi", 23: "yigirma uchinchi", 24: "yigirma to'rtinchi", 25: "yigirma beshinchi",
+        30: "o'ttizinchi", 40: "qirqinchi", 50: "ellikinchi"
+      };
+      return ordinals[n] || `${n}-chi`;
+    }
+
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
@@ -262,22 +276,26 @@
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
-        const chosen = pickMaleVoice();
+        const voices = window.speechSynthesis.getVoices() || [];
+        const uzVoice = voices.find((v) => (v.lang || "").toLowerCase().includes("uz"));
+        const chosen = uzVoice || pickMaleVoice();
         if (chosen) {
           utter.voice = chosen;
-          utter.lang = chosen.lang || "uz-UZ";
+          utter.lang = uzVoice ? uzVoice.lang : "tr-TR";
         } else {
-          utter.lang = "uz-UZ";
+          utter.lang = "tr-TR";
         }
-        utter.pitch = 0.82;
-        utter.rate = 0.96;
+        utter.pitch = 0.85;
+        utter.rate = 0.95;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
 
     function speakOrderAlert(ord) {
       const isHome = ord.orderType === "home" || ord.isHomeOrder === true || !ord.tableNumber;
-      const phrase = isHome ? "zakaz" : `${ord.tableNumber}-stolga`;
+      const phrase = isHome
+        ? "uyga zakaz tushdi"
+        : `${numberToUzbekOrdinal(ord.tableNumber)} stolga zakaz tushdi`;
       speakPhraseMale(phrase);
     }
 
