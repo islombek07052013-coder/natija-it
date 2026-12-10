@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natija IT — Super Admin Code & Design Studio</title>
+  <title>Natija IT — Super Admin Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -61,16 +61,16 @@
     <header class="studio-top text-white shadow-xl border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">SaaS Code & Design Studio</span>
-          <h1 class="text-xl font-extrabold mt-1.5">Natija IT — Boshqaruv, Dizayn va Kod Markazi</h1>
-          <p class="text-xs text-white/75">Muassasa yaratish, dizayn va HTML/CSS kodlarni shu yerda o‘zgartirish</p>
+          <span class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full font-extrabold">SaaS Multi-Tenant Code Studio</span>
+          <h1 class="text-xl font-extrabold mt-1.5">Natija IT — Boshqaruv va Har Bir Restoran Kodi</h1>
+          <p class="text-xs text-white/75">Yangi restoran oching — uning HTML/CSS kodi shu yerda ochiladi, o‘zgartirsangiz jonli menyuda yangilanadi</p>
         </div>
         <div class="flex gap-2">
           <a href="admin.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
-            Oddiy Admin
+            Restoran Admin
           </a>
-          <a href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl text-xs font-bold">
-            Mijoz Sayti
+          <a id="topLiveMenuBtn" href="index.html?shop=firdavs-kabob&table=1" target="_blank" class="bg-amber-400 text-gray-950 px-3.5 py-2 rounded-xl text-xs font-extrabold">
+            Jonli Menyuni Ochish
           </a>
           <button onclick="doSaLogout()" class="bg-black/30 hover:bg-black/40 px-3.5 py-2 rounded-xl text-xs font-bold">
             Chiqish
@@ -100,21 +100,21 @@
         </div>
       </div>
 
-      <!-- CHAPDA FORMA + O'NGDA JONLI DIZAYN KO'RINISHI -->
+      <!-- CHAPDA YANGI RESTORAN + O'NGDA JONLI KO'RINISH -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form id="tenantCreateForm" oninput="syncLivePreview()" class="lg:col-span-7 panel-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <h2 class="sm:col-span-2 text-base font-extrabold flex items-center gap-2">
-            <i class="fa-solid fa-sliders text-amber-400"></i> Yangi muassasa, dizayn va funksiyalar
+            <i class="fa-solid fa-plus-circle text-amber-400"></i> Yangi restoran / muassasa ochish
           </h2>
 
           <div>
             <label class="text-[11px] font-bold text-white/65 block mb-1">Muassasa nomi *</label>
-            <input type="text" id="fTitle" required oninput="makeSlugFromTitle(); syncLivePreview();" placeholder="Masalan: Baraka Go‘sht" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="fTitle" required oninput="makeSlugFromTitle(); syncLivePreview();" placeholder="Masalan: Rayhon Kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
           <div>
             <label class="text-[11px] font-bold text-white/65 block mb-1">Manzil kodi (Slug) *</label>
-            <input type="text" id="fSlug" required placeholder="baraka-gosht" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="fSlug" required placeholder="rayhon-kabob" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
           <div>
@@ -129,12 +129,12 @@
 
           <div>
             <label class="text-[11px] font-bold text-white/65 block mb-1">Qisqa shior</label>
-            <input type="text" id="fTagline" placeholder="Yangi so‘yilgan halol go‘sht" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="fTagline" placeholder="Issiq kaboblar va tezkor buyurtma" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
           <div>
             <label class="text-[11px] font-bold text-white/65 block mb-1">Aksiya / Banner yozuvi</label>
-            <input type="text" id="fBanner" placeholder="Bugun 10% chegirma yoki Yangi partiya" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="fBanner" placeholder="Bugun 10% chegirma" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
           <div>
@@ -144,7 +144,7 @@
 
           <div>
             <label class="text-[11px] font-bold text-white/65 block mb-1">Admin Login *</label>
-            <input type="text" id="fLogin" required placeholder="baraka" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="fLogin" required placeholder="rayhon" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
           <div>
@@ -165,48 +165,18 @@
             <input type="date" id="fExpire" required class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
           </div>
 
-          <div class="sm:col-span-2 bg-[#0d0a17] border border-white/10 rounded-2xl p-4 space-y-3">
-            <div class="text-xs font-extrabold text-amber-300">Qo‘shimcha funksiyalar va bloklar (Yoqish / O‘chirish)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold text-white/85">
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optStaff" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Ofitsiant va Hisob tugmalari
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optWifi" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Wi-Fi ulanish oynasi
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optPopular" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Mashhur pozitsiyalar bloki
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optLang" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Til almashtirish (UZ/RU/EN)
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optSearch" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Menyuda qidiruv satri
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer bg-white/5 px-3 py-2 rounded-xl">
-                <input type="checkbox" id="optNote" checked onchange="syncLivePreview()" class="accent-amber-400">
-                Buyurtmada qo‘shimcha izoh
-              </label>
-            </div>
-          </div>
-
           <div class="sm:col-span-2 flex justify-end pt-1">
             <button type="submit" class="w-full sm:w-auto cta-grad text-white px-8 py-3 rounded-xl font-extrabold text-sm shadow-lg">
-              Bazaga saqlash
+              Restoranni yaratish va kodini ochish
             </button>
           </div>
         </form>
 
-        <!-- O'NG TOMON: JONLI DIZAYN KO'RINISHI -->
+        <!-- O'NG TOMON: JONLI KO'RINISH -->
         <div class="lg:col-span-5 panel-card rounded-3xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">
-              <i class="fa-solid fa-eye mr-1"></i> Jonli dizayn ko‘rinishi
+              <i class="fa-solid fa-eye mr-1"></i> Jonli ko‘rinish
             </span>
             <span id="prevStyleTag" class="text-[11px] bg-white/10 px-2.5 py-0.5 rounded-full font-bold">RESTAURANT</span>
           </div>
@@ -215,88 +185,65 @@
             <div id="prevHeader" class="prev-restaurant p-4 space-y-3">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="bg-black/25 px-2.5 py-1 rounded-lg">★ 5.0 • 09:00-23:00</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-amber-400 text-gray-950 px-2 py-1 rounded-lg font-extrabold">Stol #1</span>
-                  <span id="prevLangPill" class="bg-black/25 px-2 py-1 rounded-lg font-extrabold">UZ</span>
-                </div>
+                <span class="bg-amber-400 text-gray-950 px-2.5 py-1 rounded-lg font-extrabold">Stol #1</span>
               </div>
               <div class="flex items-center gap-3">
                 <div id="prevAvatar" class="w-12 h-12 rounded-2xl bg-black/30 border border-white/20 flex items-center justify-center font-extrabold text-base text-amber-300 shrink-0">
-                  BG
+                  RK
                 </div>
                 <div class="min-w-0">
-                  <div id="prevName" class="font-extrabold text-base truncate">Baraka Go‘sht</div>
-                  <div id="prevTag" class="text-[11px] text-white/80 truncate">Yangi so‘yilgan halol go‘sht</div>
+                  <div id="prevName" class="font-extrabold text-base truncate">Rayhon Kabob</div>
+                  <div id="prevTag" class="text-[11px] text-white/80 truncate">Issiq kaboblar va tezkor buyurtma</div>
                 </div>
               </div>
               <div id="prevBannerBox" class="hidden bg-black/25 border border-white/15 rounded-xl px-3 py-1.5 text-[11px] font-bold text-amber-200 truncate"></div>
-              <div id="prevStaffRow" class="flex gap-2">
-                <span class="bg-amber-400 text-gray-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold">Ofitsiant</span>
-                <span class="bg-black/25 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold">Hisob</span>
-              </div>
             </div>
-
             <div class="p-3.5 space-y-2.5 text-xs">
-              <div id="prevSearchBar" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-[11px] text-white/45">
-                🔍 Menyu bo‘yicha qidirish...
-              </div>
               <div class="bg-white/10 rounded-xl p-3 font-extrabold flex items-center justify-between">
                 <span>Menyu va Buyurtma</span>
                 <span>→</span>
               </div>
-              <div id="prevWifiCard" class="bg-sky-500/10 border border-sky-400/20 rounded-xl p-2.5 flex items-center justify-between">
+              <div class="bg-sky-500/10 border border-sky-400/20 rounded-xl p-2.5 flex items-center justify-between">
                 <span class="text-[11px] font-bold text-sky-300 truncate" id="prevWifiText">Guest_WiFi / Kodsiz</span>
                 <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded-md font-bold">Ulanish</span>
-              </div>
-              <div id="prevPopularCard" class="bg-white/5 border border-white/10 rounded-xl p-2.5">
-                <div class="text-[11px] font-bold text-white/80 mb-1.5">🔥 Mashhur pozitsiyalar</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="bg-white/5 rounded-lg p-2 text-[10px] text-white/70">1-pozitsiya</div>
-                  <div class="bg-white/5 rounded-lg p-2 text-[10px] text-white/70">2-pozitsiya</div>
-                </div>
-              </div>
-              <div id="prevNoteBadge" class="text-[10px] text-emerald-300/80 font-semibold px-1">
-                ✓ Buyurtmada qo‘shimcha izoh yoqilgan
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SUPER-ADMIN ICHIDAGI JONLI KOD MUHARRIRI (MIJOZ SAYTI, ODDIY ADMIN VA SUPER-ADMIN KODLARI) -->
+      <!-- HAR BIR RESTORANNING SHAXSIY HTML/CSS KODI MUHARRIRI -->
       <section class="panel-card rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-extrabold flex items-center gap-2">
-              <i class="fa-solid fa-code text-amber-400"></i> Sayt Kodlari Muharriri (Mijoz Sayti • Oddiy Admin • Super Admin)
+              <i class="fa-solid fa-code text-amber-400"></i> Tanlangan Restoran HTML / CSS Kodi
             </h2>
             <p class="text-xs text-white/60 mt-0.5">
-              Shu yerda HTML/CSS kodni o‘zgartirib saqlasangiz, rasm/sahifadagi ko‘rinish va funksiyalar o‘sha kod bo‘yicha o‘zgaradi.
+              Yangi restoran ochganingizda shu yerda uning o‘z kodi ko‘rinadi. Kodni o‘zgartirib saqlasangiz, jonli menyu darhol o‘sha kod bilan ishlaydi.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="switchCodeTarget('index')" id="ctab-index" class="ctab cta-grad text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">
-              Mijoz Sayti (index.html)
-            </button>
-            <button onclick="switchCodeTarget('admin')" id="ctab-admin" class="ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold">
-              Oddiy Admin (admin.html)
-            </button>
-            <button onclick="switchCodeTarget('super')" id="ctab-super" class="ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold">
-              Super Admin (super-admin.html)
-            </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="codeShopSelect" onchange="loadSelectedShopCode()" class="bg-[#0d0a17] border border-amber-400/40 rounded-xl px-3.5 py-2 text-xs font-extrabold text-amber-300">
+              <option value="">Restoran tanlang...</option>
+            </select>
+            <a id="editorOpenLiveLink" href="index.html" target="_blank" class="bg-purple-600 hover:bg-purple-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Jonli menyuda ko‘rish
+            </a>
           </div>
         </div>
 
-        <textarea id="codeEditorBox" rows="12" class="code-area w-full bg-[#07050e] border border-white/15 rounded-2xl p-4 text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+        <textarea id="shopHtmlEditor" rows="18" class="code-area w-full bg-[#07050e] border border-white/15 rounded-2xl p-4 text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-amber-400" placeholder="Yangi restoran oching yoki ro'yxatdan tanlang — uning HTML/CSS kodi shu yerda ko'rinadi..."></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <span id="codeStatusMsg" class="text-xs text-white/55">Tanlangan fayl kodi yuklandi</span>
+          <span id="shopCodeStatus" class="text-xs text-white/60">Restoran tanlanmagan</span>
           <div class="flex gap-2">
-            <button onclick="resetCodeTarget()" class="bg-white/10 hover:bg-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
-              Standart holatga qaytarish
+            <button onclick="regenerateShopDefaultCode()" class="bg-white/10 hover:bg-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold">
+              Shablon kodini qayta yaratish
             </button>
-            <button onclick="saveCodeTarget()" class="cta-grad text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow-lg">
-              <i class="fa-solid fa-floppy-disk mr-1"></i> Kodni saqlash va qo‘llash
+            <button onclick="saveShopCustomCode()" class="cta-grad text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow-lg">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Kodni saqlash va jonli menyuga qo‘llash
             </button>
           </div>
         </div>
@@ -307,64 +254,9 @@
     </main>
   </div>
 
-  <!-- MAVJUD MUASSASA DIZAYN & FUNKSIYALARINI TAHRIRLASH MODALI -->
-  <div id="editTenantModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="panel-card border border-white/15 max-w-lg w-full rounded-3xl p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="editModalTitle" class="text-base font-extrabold">Dizayn va Funksiyalarni Sozlash</h3>
-          <p id="editModalSlug" class="text-xs text-white/50"></p>
-        </div>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-xl bg-white/10 text-white text-xs font-bold">✕</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="text-[11px] font-bold text-white/65 block mb-1">Dizayn uslubi</label>
-          <select id="edTheme" class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="restaurant">🍽 Restoran (Binafsha + Oltin)</option>
-            <option value="butcher">🥩 Go‘sht do‘koni (Bordo + Oltin)</option>
-            <option value="cafe">☕ Kafe (Espresso + Krem)</option>
-            <option value="light">✨ Yorug‘ Zamonaviy (Indigo + Pushti)</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-[11px] font-bold text-white/65 block mb-1">Aksiya / Banner</label>
-          <input type="text" id="edBanner" placeholder="Banner matni..." class="w-full bg-[#0d0a17] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-white/85">
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edStaff" class="accent-amber-400"> Ofitsiant va Hisob
-        </label>
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edWifi" class="accent-amber-400"> Wi-Fi ulanish oynasi
-        </label>
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edPopular" class="accent-amber-400"> Mashhur pozitsiyalar
-        </label>
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edLang" class="accent-amber-400"> Til almashtirish (UZ/RU/EN)
-        </label>
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edSearch" class="accent-amber-400"> Menyuda qidiruv satri
-        </label>
-        <label class="flex items-center gap-2 bg-[#0d0a17] px-3 py-2 rounded-xl cursor-pointer">
-          <input type="checkbox" id="edNote" class="accent-amber-400"> Buyurtmada qo‘shimcha izoh
-        </label>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeEditModal()" class="bg-white/10 px-4 py-2.5 rounded-xl text-xs font-bold">Bekor qilish</button>
-        <button onclick="saveEditedTenant()" class="cta-grad text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow">Saqlash</button>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
@@ -378,91 +270,122 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const DEFAULT_SNIPPETS = {
-      index: `<!-- Mijoz sayti (index.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .hero-surface { border-bottom-left-radius: 36px; border-bottom-right-radius: 36px; }\n</style>`,
-      admin: `<!-- Oddiy admin (admin.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .top-banner { letter-spacing: 0.2px; }\n</style>`,
-      super: `<!-- Super-Admin (super-admin.html) uchun qo'shimcha CSS yoki HTML -->\n<style>\n  .studio-top { border-bottom-width: 2px; }\n</style>`
-    };
-
-    let activeCodeKey = 'index';
-    let savedCodeMap = { ...DEFAULT_SNIPPETS };
-
-    async function loadSavedCodes() {
-      try {
-        const snap = await getDoc(doc(db, "site_code_overrides", "global"));
-        if (snap.exists()) {
-          savedCodeMap = { ...DEFAULT_SNIPPETS, ...snap.data() };
-        }
-      } catch (_) {}
-      const localSuper = localStorage.getItem('nit_super_custom_code');
-      if (localSuper) savedCodeMap.super = localSuper;
-      document.getElementById('codeEditorBox').value = savedCodeMap[activeCodeKey] || '';
-    }
-
-    window.switchCodeTarget = (key) => {
-      activeCodeKey = key;
-      document.querySelectorAll('.ctab').forEach(b => {
-        b.className = 'ctab bg-white/10 text-white/80 px-4 py-2 rounded-xl text-xs font-bold';
-      });
-      const activeBtn = document.getElementById('ctab-' + key);
-      if (activeBtn) activeBtn.className = 'ctab cta-grad text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow';
-      document.getElementById('codeEditorBox').value = savedCodeMap[key] || '';
-      document.getElementById('codeStatusMsg').innerText = `Tahrirlanmoqda: ${key}`;
-    };
-
-    window.saveCodeTarget = async () => {
-      const val = document.getElementById('codeEditorBox').value;
-      savedCodeMap[activeCodeKey] = val;
-      try {
-        await setDoc(doc(db, "site_code_overrides", "global"), {
-          [activeCodeKey]: val,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (_) {}
-
-      if (activeCodeKey === 'super') {
-        localStorage.setItem('nit_super_custom_code', val);
-        applySuperCustomCode(val);
-      }
-      document.getElementById('codeStatusMsg').innerText = `✅ "${activeCodeKey}" kodi saqlandi va qo‘llandi!`;
-    };
-
-    window.resetCodeTarget = async () => {
-      const defVal = DEFAULT_SNIPPETS[activeCodeKey];
-      savedCodeMap[activeCodeKey] = defVal;
-      document.getElementById('codeEditorBox').value = defVal;
-      try {
-        await setDoc(doc(db, "site_code_overrides", "global"), {
-          [activeCodeKey]: defVal,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (_) {}
-      if (activeCodeKey === 'super') {
-        localStorage.removeItem('nit_super_custom_code');
-      }
-      document.getElementById('codeStatusMsg').innerText = `↩ "${activeCodeKey}" standart holatga qaytdi`;
-    };
-
-    function applySuperCustomCode(rawHtml) {
-      let host = document.getElementById('superCustomInjectHost');
-      if (!host) {
-        host = document.createElement('div');
-        host.id = 'superCustomInjectHost';
-        document.body.appendChild(host);
-      }
-      host.innerHTML = rawHtml || '';
-    }
-
-    loadSavedCodes().then(() => {
-      if (savedCodeMap.super) applySuperCustomCode(savedCodeMap.super);
-    });
-
     const next30 = new Date();
     next30.setDate(next30.getDate() + 30);
     document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
 
-    let allTenantsMap = {};
-    let editingSlug = null;
+    let allShopsMap = {};
+    let activeShopSlug = "";
+
+    function buildStarterHtmlForShop(shop) {
+      const palette = {
+        restaurant: { bg1: "#1d1135", bg2: "#3b1366", bg3: "#831843", accent: "#fbbf24", btn: "linear-gradient(135deg,#7c3aed,#db2777)" },
+        butcher:    { bg1: "#27070b", bg2: "#680f18", bg3: "#991b1b", accent: "#f59e0b", btn: "linear-gradient(135deg,#dc2626,#d97706)" },
+        cafe:       { bg1: "#1e130c", bg2: "#4a2915", bg3: "#92400e", accent: "#fde68a", btn: "linear-gradient(135deg,#d97706,#b45309)" },
+        light:      { bg1: "#312e81", bg2: "#6d28d9", bg3: "#db2777", accent: "#fde047", btn: "linear-gradient(135deg,#4f46e5,#ec4899)" }
+      }[shop.theme || "restaurant"];
+
+      return `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${shop.name} — Jonli Menyu</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    body { background: #0b0914; color: #fff; font-family: sans-serif; margin: 0; }
+    .hero-box { background: linear-gradient(145deg, ${palette.bg1} 0\%,${palette.bg2} 55%, ${palette.bg3} 100\%); } .main-btn { background:${palette.btn}; }
+    .gold-txt { color: ${palette.accent}; }
+  </style>
+</head>
+<body>
+  <div class="max-w-[430px] mx-auto min-h-screen bg-[#131020] pb-20">
+    <header class="hero-box p-5 rounded-b-3xl shadow-xl">
+      <div class="flex justify-between items-center text-xs font-bold mb-3">
+        <span class="bg-black/30 px-3 py-1 rounded-xl">★ 5.0 • 09:00 - 23:00</span>
+        <span class="bg-amber-400 text-black px-3 py-1 rounded-xl font-extrabold" id="tblBadge">Stol #1</span>
+      </div>
+      <h1 class="text-2xl font-extrabold">${shop.name}</h1>
+      <p class="text-xs text-white/80 mt-1">${shop.subtitle || "Tezkor xizmat va buyurtma"}</p>
+      ${shop.bannerText ? `<div class="mt-3 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold gold-txt">✨ ${shop.bannerText}</div>` : ""}
+    </header>
+
+    <main class="p-4 space-y-4">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex justify-between items-center">
+        <div>
+          <div class="text-[10px] text-sky-400 font-bold uppercase">Wi-Fi tarmoq</div>
+          <div class="text-sm font-extrabold">${shop.wifi || "Guest_WiFi / Kodsiz"}</div>
+        </div>
+        <span class="bg-sky-500/20 text-sky-300 text-xs font-bold px-3 py-1.5 rounded-xl">Ulanish</span>
+      </div>
+
+      <h2 class="text-sm font-extrabold gold-txt">🔥 Menyu ro‘yxati</h2>
+      <div id="liveDishesList" class="space-y-3 text-xs text-white/70">Taomlar yuklanmoqda...</div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, query, where, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyDTaf89Lj2L7wVi3jd1YTWTWAGcewnRgL8",
+      authDomain: "natija-it.firebaseapp.com",
+      projectId: "natija-it",
+      storageBucket: "natija-it.firebasestorage.app",
+      messagingSenderId: "629130454981",
+      appId: "1:629130454981:web:b8b0b5f2ea326697414dac"
+    });
+    const db = getFirestore(app);
+    const qs = new URLSearchParams(location.search);
+    const tableNum = Number(qs.get("table")) || 1;
+    document.getElementById("tblBadge").innerText = "Stol #" + tableNum;
+
+    onSnapshot(query(collection(db, "dishes"), where("shopSlug", "==", "${shop.slug}")), (snap) => {
+      const box = document.getElementById("liveDishesList");
+      const arr = [];
+      snap.forEach(d => { if (d.data().available !== false) arr.push({ id: d.id, ...d.data() }); });
+      if (!arr.length) {
+        box.innerHTML = '<div class="p-4 rounded-2xl bg-white/5 text-center">Admin paneldan taom/mahsulot qo‘shing</div>';
+        return;
+      }
+      box.innerHTML = arr.map(item => \`
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="\${item.img}" class="w-16 h-16 rounded-xl object-cover bg-white/10 shrink-0">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-white truncate">\${item.name_uz}</div>
+              <div class="gold-txt font-extrabold text-xs mt-1">\${Number(item.price).toLocaleString()} so'm</div>
+            </div>
+          </div>
+          <button onclick="quickOrder('\${item.name_uz.replace(/'/g, "")}', \${item.price})" class="main-btn text-white px-3.5 py-2 rounded-xl font-extrabold text-xs shrink-0">
+            Buyurtma
+          </button>
+        </div>
+      \`).join("");
+    });
+
+    window.quickOrder = async (dishName, price) => {
+      await addDoc(collection(db, "orders"), {
+        shopSlug: "${shop.slug}",
+        orderCode: "STOL" + tableNum + "-" + Math.floor(100 + Math.random() * 900),
+        tableNumber: tableNum,
+        date: new Date().toLocaleString("uz-UZ"),
+        customerName: tableNum + "-stol",
+        customerPhone: tableNum + "-stoldan buyurtma",
+        orderType: tableNum + "-stol",
+        payment: "Stolda",
+        items: [{ name: dishName, qty: 1, total: price }],
+        total: price,
+        status: "Yangi",
+        createdAt: new Date().toISOString()
+      });
+      alert("✅ " + dishName + " (" + tableNum + "-stol) adminga yuborildi!");
+    };
+  <\/script>
+</body>
+</html>`;
+    }
 
     document.getElementById('tenantCreateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -471,19 +394,15 @@
       const planCode = document.getElementById('fPlan').value;
       const wifiRaw = document.getElementById('fWifi').value.trim() || "Guest_WiFi / Kodsiz";
       const title = document.getElementById('fTitle').value.trim();
+      const subtitle = document.getElementById('fTagline').value.trim() || "Sifatli xizmat va tezkor buyurtma";
+      const bannerText = document.getElementById('fBanner').value.trim();
 
-      await setDoc(doc(db, "restaurants", slug), {
+      const newShopObj = {
         name: title,
         slug,
         theme,
-        subtitle: document.getElementById('fTagline').value.trim() || "Sifatli xizmat va tezkor buyurtma",
-        bannerText: document.getElementById('fBanner').value.trim(),
-        showStaffButtons: document.getElementById('optStaff').checked,
-        showWifiCard: document.getElementById('optWifi').checked,
-        showPopularBlock: document.getElementById('optPopular').checked,
-        enableLangSwitch: document.getElementById('optLang').checked,
-        enableSearch: document.getElementById('optSearch').checked,
-        enableOrderNote: document.getElementById('optNote').checked,
+        subtitle,
+        bannerText,
         wifiName: wifiRaw.split('/')[0].trim(),
         wifiPass: wifiRaw.split('/')[1]?.trim() || "Kodsiz",
         wifi: wifiRaw,
@@ -493,24 +412,34 @@
         expireDate: document.getElementById('fExpire').value,
         active: true,
         createdAt: new Date().toISOString()
-      });
+      };
+
+      const generatedHtml = buildStarterHtmlForShop(newShopObj);
+      newShopObj.customHtml = generatedHtml;
+
+      await setDoc(doc(db, "restaurants", slug), newShopObj);
+
+      activeShopSlug = slug;
+      document.getElementById('shopHtmlEditor').value = generatedHtml;
+      document.getElementById('shopCodeStatus').innerText = `✅ "${title}" (${slug}) yaratildi va kodi ochildi!`;
+
+      const base = window.location.href.replace('super-admin.html', 'index.html');
+      document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
+      document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
 
       document.getElementById('tenantCreateForm').reset();
       document.getElementById('fExpire').value = next30.toISOString().split('T')[0];
-      ['optStaff', 'optWifi', 'optPopular', 'optLang', 'optSearch', 'optNote'].forEach(id => {
-        document.getElementById(id).checked = true;
-      });
       syncLivePreview();
-      alert("✅ Muassasa tanlangan dizayn va qo‘shimcha funksiyalar bilan saqlandi!");
+      document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
     });
 
     onSnapshot(collection(db, "restaurants"), (snap) => {
       const items = [];
-      allTenantsMap = {};
+      allShopsMap = {};
       snap.forEach(d => {
         const val = d.data();
         items.push(val);
-        allTenantsMap[val.slug] = val;
+        allShopsMap[val.slug] = val;
       });
 
       const activeOnes = items.filter(x => x.active);
@@ -521,20 +450,27 @@
       document.getElementById('stBlocked').innerText = items.length - activeOnes.length;
       document.getElementById('stRev').innerText = rev.toLocaleString() + " so'm";
 
-      const base = window.location.href.replace('super-admin.html', 'index.html');
-      const labels = {
-        restaurant: "🍽 Restoran",
-        butcher: "🥩 Go‘sht do‘koni",
-        cafe: "☕ Kafe",
-        light: "✨ Yorug‘ Zamonaviy"
-      };
+      const sel = document.getElementById('codeShopSelect');
+      sel.innerHTML = `<option value="">Restoran tanlang...</option>` +
+        items.map(s => `<option value="${s.slug}">${s.name} (${s.slug})</option>`).join('');
 
+      if (!activeShopSlug && items.length) {
+        activeShopSlug = items[0].slug;
+      }
+      if (activeShopSlug && allShopsMap[activeShopSlug]) {
+        sel.value = activeShopSlug;
+        if (!document.getElementById('shopHtmlEditor').value.trim()) {
+          loadSelectedShopCode();
+        }
+      }
+
+      const base = window.location.href.replace('super-admin.html', 'index.html');
       document.getElementById('tenantsGrid').innerHTML = items.map(s => `
         <div class="panel-card rounded-2xl p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold bg-white/10 text-amber-300 px-2.5 py-0.5 rounded-full">
-                ${labels[s.theme] || '🍽 Restoran'} • ${(s.planCode || 'pro').toUpperCase()}
+                ${(s.theme \vert{}\vert{} 'restaurant').toUpperCase()} •${(s.planCode || 'pro').toUpperCase()}
               </span>
               <h3 class="font-extrabold text-base mt-1">${s.name}</h3>
               <p class="text-xs text-white/55">Slug: <code>${s.slug}</code></p>
@@ -545,20 +481,19 @@
           </div>
 
           <div class="bg-[#0d0a17] rounded-xl p-3 text-xs space-y-1 text-white/75">
-            <div>Login: <b>${s.login}</b> | Parol: <b>${s.password}</b></div>
-            <div>Wi-Fi: <b>${s.wifi || '-'}</b> | Muddat: <b>${s.expireDate || '-'}</b></div>
-            ${s.bannerText ? `<div>Banner: <b class="text-amber-300">${s.bannerText}</b></div>` : ''}
+            <div>Login: <b>${s.login}</b> \vert{} Parol: <b>${s.password}</b></div>
+            <div>Wi-Fi: <b>${s.wifi \vert{}\vert{} '-'}</b> \vert{} Muddat: <b>${s.expireDate || '-'}</b></div>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <a href="${base}?shop=${s.slug}&table=1" target="_blank" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold">
-              Saytni ochish
-            </a>
-            <button onclick="openEditTenantModal('${s.slug}')" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold">
-              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Dizayn & Funksiyalar
+            <button onclick="openShopCodeInEditor('${s.slug}')" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold">
+              <i class="fa-solid fa-code mr-1"></i> Kodini ochish
             </button>
+            <a href="${base}?shop=${s.slug}&table=1" target="_blank" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold">
+              Jonli menyu
+            </a>
             <button onclick="add30d('${s.slug}')" class="bg-emerald-500/20 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold">+30 kun</button>
-            <button onclick="flipActiveTenant('${s.slug}', ${s.active})" class="bg-white/10 text-white px-3 py-2 rounded-xl text-xs font-bold">
+            <button onclick="flipActiveTenant('${s.slug}',${s.active})" class="bg-white/10 text-white px-3 py-2 rounded-xl text-xs font-bold">
               ${s.active ? 'Bloklash' : 'Yoqish'}
             </button>
             <button onclick="removeTenant('${s.slug}')" class="bg-rose-500/20 text-rose-300 px-3 py-2 rounded-xl text-xs font-bold">
@@ -569,42 +504,44 @@
       `).join('');
     });
 
-    window.openEditTenantModal = (slug) => {
-      const t = allTenantsMap[slug];
-      if (!t) return;
-      editingSlug = slug;
-      document.getElementById('editModalTitle').innerText = `${t.name} — Dizayn va Funksiyalar`;
-      document.getElementById('editModalSlug').innerText = `Slug: ${slug}`;
-      document.getElementById('edTheme').value = t.theme || 'restaurant';
-      document.getElementById('edBanner').value = t.bannerText || '';
-      document.getElementById('edStaff').checked = t.showStaffButtons !== false;
-      document.getElementById('edWifi').checked = t.showWifiCard !== false;
-      document.getElementById('edPopular').checked = t.showPopularBlock !== false;
-      document.getElementById('edLang').checked = t.enableLangSwitch !== false;
-      document.getElementById('edSearch').checked = t.enableSearch !== false;
-      document.getElementById('edNote').checked = t.enableOrderNote !== false;
-      document.getElementById('editTenantModal').classList.remove('hidden');
+    window.openShopCodeInEditor = (slug) => {
+      activeShopSlug = slug;
+      document.getElementById('codeShopSelect').value = slug;
+      loadSelectedShopCode();
+      document.getElementById('shopHtmlEditor').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.closeEditModal = () => {
-      editingSlug = null;
-      document.getElementById('editTenantModal').classList.add('hidden');
+    window.loadSelectedShopCode = () => {
+      const slug = document.getElementById('codeShopSelect').value;
+      activeShopSlug = slug;
+      const shop = allShopsMap[slug];
+      if (!shop) return;
+
+      const html = shop.customHtml || buildStarterHtmlForShop(shop);
+      document.getElementById('shopHtmlEditor').value = html;
+      document.getElementById('shopCodeStatus').innerText = `Tahrirlanmoqda: ${shop.name} (${slug})`;
+
+      const base = window.location.href.replace('super-admin.html', 'index.html');
+      document.getElementById('editorOpenLiveLink').href = `${base}?shop=${slug}&table=1`;
+      document.getElementById('topLiveMenuBtn').href = `${base}?shop=${slug}&table=1`;
     };
 
-    window.saveEditedTenant = async () => {
-      if (!editingSlug) return;
-      await updateDoc(doc(db, "restaurants", editingSlug), {
-        theme: document.getElementById('edTheme').value,
-        bannerText: document.getElementById('edBanner').value.trim(),
-        showStaffButtons: document.getElementById('edStaff').checked,
-        showWifiCard: document.getElementById('edWifi').checked,
-        showPopularBlock: document.getElementById('edPopular').checked,
-        enableLangSwitch: document.getElementById('edLang').checked,
-        enableSearch: document.getElementById('edSearch').checked,
-        enableOrderNote: document.getElementById('edNote').checked
+    window.regenerateShopDefaultCode = () => {
+      const shop = allShopsMap[activeShopSlug];
+      if (!shop) return alert("Avval restoran tanlang!");
+      document.getElementById('shopHtmlEditor').value = buildStarterHtmlForShop(shop);
+      document.getElementById('shopCodeStatus').innerText = `Shablon kodi qayta yaratildi — saqlashni bosing`;
+    };
+
+    window.saveShopCustomCode = async () => {
+      if (!activeShopSlug) return alert("Avval restoran tanlang!");
+      const newHtml = document.getElementById('shopHtmlEditor').value;
+      await updateDoc(doc(db, "restaurants", activeShopSlug), {
+        customHtml: newHtml,
+        codeUpdatedAt: new Date().toISOString()
       });
-      closeEditModal();
-      alert("✅ Dizayn va qo‘shimcha funksiyalar yangilandi!");
+      document.getElementById('shopCodeStatus').innerText = `✅ Saqlandi! "${activeShopSlug}" jonli menyusi yangi kod bilan ishlaydi.`;
+      alert("✅ Kod saqlandi! Endi jonli menyu shu yangi kod bilan ochiladi.");
     };
 
     window.add30d = async (slug) => {
@@ -652,8 +589,8 @@
     }
 
     function syncLivePreview() {
-      const name = document.getElementById('fTitle').value.trim() || "Baraka Go‘sht";
-      const tag = document.getElementById('fTagline').value.trim() || "Yangi so‘yilgan halol go‘sht";
+      const name = document.getElementById('fTitle').value.trim() || "Rayhon Kabob";
+      const tag = document.getElementById('fTagline').value.trim() || "Issiq kaboblar va tezkor buyurtma";
       const banner = document.getElementById('fBanner').value.trim();
       const wifi = document.getElementById('fWifi').value.trim() || "Guest_WiFi / Kodsiz";
       const theme = document.getElementById('fTheme').value;
@@ -664,8 +601,7 @@
       document.getElementById('prevStyleTag').innerText = theme.toUpperCase();
 
       const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('prevAvatar').innerText = initials || "NI";
-
+      document.getElementById('prevAvatar').innerText = initials || "RK";
       document.getElementById('prevHeader').className = `prev-${theme} p-4 space-y-3`;
 
       const banBox = document.getElementById('prevBannerBox');
@@ -675,13 +611,6 @@
       } else {
         banBox.classList.add('hidden');
       }
-
-      document.getElementById('prevStaffRow').classList.toggle('hidden', !document.getElementById('optStaff').checked);
-      document.getElementById('prevWifiCard').classList.toggle('hidden', !document.getElementById('optWifi').checked);
-      document.getElementById('prevPopularCard').classList.toggle('hidden', !document.getElementById('optPopular').checked);
-      document.getElementById('prevLangPill').classList.toggle('hidden', !document.getElementById('optLang').checked);
-      document.getElementById('prevSearchBar').classList.toggle('hidden', !document.getElementById('optSearch').checked);
-      document.getElementById('prevNoteBadge').classList.toggle('hidden', !document.getElementById('optNote').checked);
     }
   </script>
 </body>
